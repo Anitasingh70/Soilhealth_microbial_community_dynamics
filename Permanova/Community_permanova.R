@@ -48,6 +48,20 @@ perma <- adonis2(
 )
 
 print(perma)
+#Permutation test for adonis under reduced model
+#Terms added sequentially (first to last)
+#Permutation: free
+#Number of permutations: 999
+
+#adonis2(formula = dist_bc ~ Soiltype * Treatment, data = meta, permutations = 999, by = "terms")
+#                   Df SumOfSqs      R2      F Pr(>F)    
+#Soiltype            2  0.46569 0.29292 8.1878  0.001 ***
+#Treatment           2  0.23468 0.14761 4.1261  0.001 ***
+#Soiltype:Treatment  4  0.12161 0.07649 1.0691  0.326    
+#Residual           27  0.76783 0.48297                  
+#Total              35  1.58981 1.00000                  
+#---
+#Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 # ---- Test Homogeneity of Dispersion (Beta-dispersion) ----
 # Required to confirm validity of PERMANOVA assumptions
