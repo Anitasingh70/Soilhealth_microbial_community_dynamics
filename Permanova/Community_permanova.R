@@ -69,10 +69,22 @@ print(perma)
 # Dispersion for Soiltype
 disp_st <- betadisper(dist_bc, meta$Soiltype)
 anova(disp_st)
+#Analysis of Variance Table
+
+#Response: Distances
+#          Df   Sum Sq   Mean Sq F value Pr(>F)
+#Groups     2 0.003112 0.0015561  0.7005 0.5036
+#Residuals 33 0.073311 0.0022215 
 
 # Dispersion for Treatment
 disp_tr <- betadisper(dist_bc, meta$Treatment)
 anova(disp_tr)
+#Analysis of Variance Table
+
+#Response: Distances
+#          Df   Sum Sq    Mean Sq F value Pr(>F)
+#Groups     2 0.000091 0.00004542  0.0377  0.963
+#Residuals 33 0.039762 0.00120490      
 
 # ---- Pairwise PERMANOVA: Treatment ----
 pair_treat <- pairwise.adonis(
@@ -83,6 +95,10 @@ pair_treat <- pairwise.adonis(
 )
 
 pair_treat
+# pairs Df SumsOfSqs  F.Model         R2 p.value p.adjusted sig
+#1 R vs V  1 0.0804757 1.940891 0.08107013   0.027      0.027   .
+#2 R vs J  1 0.1055275 2.561207 0.10427853   0.006      0.009   *
+#3 V vs J  1 0.1660120 4.096147 0.15696366   0.002      0.006   *
 
 # ---- Pairwise PERMANOVA: Soiltype ----
 pair_soil <- pairwise.adonis(
@@ -93,4 +109,8 @@ pair_soil <- pairwise.adonis(
 )
 
 pair_soil
+#pairs Df SumsOfSqs  F.Model        R2 p.value p.adjusted sig
+#1 C vs O  1 0.1829639 5.141814 0.1894425   0.001      0.001  **
+#2 C vs N  1 0.2162339 6.740131 0.2345198   0.001      0.001  **
+#3 O vs N  1 0.2993442 8.669694 0.2826795   0.001      0.001  **
 
