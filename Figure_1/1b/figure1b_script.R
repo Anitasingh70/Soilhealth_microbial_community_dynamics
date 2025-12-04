@@ -1,10 +1,8 @@
-# Environment setup
-# ------------------------------------------
-rm(list = ls())  # Clear environment
-
 # ============================================================
 #     Divergence Plot: Shoot vs Root Dry Weight (± SE)
 # ============================================================
+# Environment setup
+rm(list = ls())  # Clear environment
 
 # ------------------------------------------------------------
 # Load required library
@@ -14,7 +12,7 @@ library(tidyverse)
 # ------------------------------------------------------------
 # Read input CSV file
 # ------------------------------------------------------------
-df <- read.csv("/home/student7/AnitaSingh/Shoot_Rootdryweight.csv")
+df <- read.csv("/home/student7/Documents/AnitaSingh/Shoot_Rootdryweight.csv")
 
 # ------------------------------------------------------------
 # Data preparation
