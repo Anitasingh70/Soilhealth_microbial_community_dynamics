@@ -10,7 +10,7 @@ library(tidyverse)
 # ------------------------------------------------------------
 # Load dataset
 # ------------------------------------------------------------
-data <- read.csv("/home/student7/Documents/AnitaSingh/edaphicmetadata.csv")
+data <- read.csv("/home/student7/Documents/AnitaSingh/tillers.csv")
 
 # ------------------------------------------------------------
 # Recode factors (set custom order for plotting)
