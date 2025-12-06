@@ -9,9 +9,6 @@ library(reshape2)
 library(ggplot2)
 
 # ---------------------- Load Input Table -----------------------------
-# The table should contain:
-#   - Taxonomy columns including "Class"
-#   - Relative abundance (%) values for each sample
 tax <- read.csv(
   "/home/student7/Documents/AnitaSingh/ASVtaxonomy relative abundance.csv",
   row.names = 1,
@@ -20,41 +17,34 @@ tax <- read.csv(
 head(tax)
 
 # ---------------------- Aggregate at Class Level ----------------------
-# Sum abundances of all ASVs belonging to each Class
 class_tab <- tax %>%
   group_by(Class) %>%
   summarise(across(where(is.numeric), sum))
 
 # ----------------------- Select Top 30 Classes ------------------------
-# Calculate total abundance across all samples, sort, and select top 30
 top30 <- class_tab %>%
   mutate(total = rowSums(across(where(is.numeric)))) %>%
   arrange(desc(total)) %>%
   slice(1:30) %>%
   pull(Class)
 
-# Replace non-top classes with “Others” and re-aggregate
 class_top <- class_tab %>%
   mutate(Class = ifelse(Class %in% top30, Class, "Others")) %>%
   group_by(Class) %>%
   summarise(across(where(is.numeric), sum))
 
 # ------------------- Average Replicates by Group ----------------------
-# Automatically extract group names from sample names
-# Groups = first two parts of the sample name (e.g., T1_R1 → T1_R)
 sample_groups <- sapply(colnames(class_top)[-1], function(x) {
   paste(strsplit(x, "_")[[1]][1:2], collapse = "_")
 })
 
 unique_groups <- unique(sample_groups)
 
-# Average abundances for replicates belonging to same group
 avg_mat <- sapply(unique_groups, function(g) {
   cols <- which(sample_groups == g)
   rowMeans(class_top[, cols + 1])
 })
 
-# Combine with Class column
 class_avg <- data.frame(
   Class = class_top$Class,
   avg_mat,
@@ -62,7 +52,6 @@ class_avg <- data.frame(
 )
 
 # --------------------------- Reshape Data -----------------------------
-# Convert to long format for ggplot
 class_long <- melt(
   class_avg,
   id = "Class",
@@ -70,37 +59,39 @@ class_long <- melt(
   value.name = "Abundance"
 )
 
-# Order factor levels so top 30 appear first, then "Others"
 class_long$Class <- factor(
   class_long$Class,
   levels = c(top30, "Others")
 )
 
+# ------------------- Set custom order for sample groups ---------------
+class_long$Sample <- factor(
+  class_long$Sample,
+  levels = c("C_J", "C_R", "C_V",
+             "N_J", "N_R", "N_V",
+             "O_J", "O_R", "O_V")
+)
+
 # --------------------------- Colors -----------------------------------
-# Create color palette for classes
 n_classes <- length(unique(class_long$Class))
 my_cols <- colorRampPalette(brewer.pal(12, "Set3"))(n_classes)
 
 # --------------------------- Bubble Plot -------------------------------
 p <- ggplot(class_long, aes(x = Sample, y = Class)) +
   
-  # Bubble points sized by abundance
   geom_point(
     aes(size = Abundance, fill = Class),
     alpha = 0.75,
     shape = 21
   ) +
   
-  # Bubble size scaling
   scale_size_continuous(
     range = c(1, 15),
     name = "Relative Abundance (%)"
   ) +
   
-  # Manual colors & remove class legend
   scale_fill_manual(values = my_cols, guide = "none") +
   
-  # Minimal theme with enhanced text & border
   theme_minimal() +
   theme(
     text = element_text(color = "black", face = "bold", size = 16),
@@ -117,11 +108,9 @@ p <- ggplot(class_long, aes(x = Sample, y = Class)) +
     axis.title.y = element_text(color = "black", face = "bold", size = 16)
   ) +
   
-  # Labels
   xlab("Group") +
   ylab("Class")
 
-# Print plot
 p
 
 # ---------------------------- Save Plot -------------------------------
@@ -132,5 +121,5 @@ ggsave(
   height = 10,
   dpi = 600
 )
-#######################################################################
 
+#######################################################################
