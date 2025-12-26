@@ -1,0 +1,32 @@
+Substrate,Group,Code
+Phenylethylamine,Amines,AM1
+Putrescine,Amines,AM2
+Glycyl-L-Glutamic Acid,Amino acids,AA1
+L-Arginine,Amino acids,AA2
+L-Asparagine,Amino acids,AA3
+L-Phenylalanine,Amino acids,AA4
+L-Serine,Amino acids,AA5
+L-Threonine,Amino acids,AA6
+D-Cellobiose,Carbohydrates,CH1
+D-Mannitol,Carbohydrates,CH2
+D-Xylose,Carbohydrates,CH3
+"D,L-a-Glycerol-Phosphate",Carbohydrates,CH4
+Glucose-1-Phosphate,Carbohydrates,CH5
+i-Erythritol,Carbohydrates,CH6
+N-Acetyl-D-Glucosamine,Carbohydrates,CH7
+D-Galactonic Acid y-Lactone,Carbohydrates,CH8
+a-D-Lactose,Carbohydrates,CH9
+B-Methyl-D-Glucoside,Carbohydrates,CH10
+2-Hydroxy-Benzoic Acid,Phenolic compounds,PH1
+4-Hydroxy-Benzoic Acid,Phenolic compounds,PH2
+Pyruvic Acid Methyl Ester,Carboxylic and acetic acids,CX1
+D-Galacturonic Acid,Carboxylic and acetic acids,CX2
+D-Glucosaminic Acid,Carboxylic and acetic acids,CX3
+D-Malic Acid,Carboxylic and acetic acids,CX4
+Itaconic Acid,Carboxylic and acetic acids,CX5
+a-Keto-Butyric Acid,Carboxylic and acetic acids,CX6
+y-Amino-Butyric Acid,Carboxylic and acetic acids,CX7
+Glycogen,Polymers,P1
+Tween 40,Polymers,P2
+Tween 80,Polymers,P3
+a-Cyclodextrin,Polymers,P4
