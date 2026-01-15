@@ -12,7 +12,7 @@ library(tibble)
 
 # -------------------- File Paths --------------------
 asv_path  <- "/home/student7/Documents/AnitaSingh/ASV plus taxonomy.csv"
-meta_path <- "/home/student7/Documents/AnitaSingh/soilmetadata.csv"
+meta_path <- "/home/student7/Downloads/soilmetadata.csv"
 
 # -------------------- Load Data --------------------
 otu_tab  <- read.csv(asv_path, row.names = 1)
@@ -136,18 +136,18 @@ envfit_res <- envfit(
 head(envfit_res)
 #$vectors
 #                  CAP1     CAP2     r2 Pr(>r)    
-#pH             0.87135  0.49067 0.1835  0.030 *  
-#EC            -0.39581 -0.91833 0.0233  0.762    
-#ORP           -0.89327 -0.44953 0.1068  0.128    
-#Fe            -0.47898  0.87783 0.0062  0.975    
+#pH             0.87135  0.49067 0.1835  0.029 *  
+#EC            -0.39581 -0.91833 0.0233  0.733    
+#ORP           -0.89327 -0.44953 0.1068  0.141    
+#Fe            -0.47898  0.87783 0.0062  0.974    
 #AP            -0.25752  0.96627 0.6383  0.001 ***
-#NitrateN       0.81584 -0.57827 0.0173  0.761    
-#AmmoniaN       0.54213  0.84030 0.0614  0.325    
-#TotalN         0.11981 -0.99280 0.0120  0.835    
+#NitrateN       0.81584 -0.57827 0.0173  0.728    
+#AmmoniaN       0.54213  0.84030 0.0614  0.295    
+#TotalN         0.11981 -0.99280 0.0120  0.812    
 #SOC           -0.93134  0.36415 0.4651  0.001 ***
-#Dehydrogenase -0.38744  0.92190 0.3963  0.002 ** 
+#Dehydrogenase -0.38744  0.92190 0.3963  0.001 ** 
 #Phosphatase   -0.78082  0.62476 0.5155  0.001 ***
-#Urease        -0.01192 -0.99993 0.1644  0.065 .  
+#Urease        -0.01192 -0.99993 0.1644  0.055 .  
 #---
 #Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #Permutation: free
@@ -187,42 +187,59 @@ rda_var <- summary(rda_obj)$concont$importance[2, 1:2] * 100
 rda1_var <- round(rda_var[1], 1)
 rda2_var <- round(rda_var[2], 1)
 
-# -------------------- RDA Plot --------------------
-ggplot(site_df, aes(x = CAP1, y = CAP2, color = Soiltype, shape = Treatment)) +
-  geom_point(size = 3, alpha = 0.9) +
 
-  # OTU arrows
-  geom_segment(
-    data = spec_df,
-    aes(x = 0, y = 0, xend = CAP1, yend = CAP2),
-    arrow = arrow(length = unit(0.35, "cm")),
-    color = "black",
-    linewidth = 0.6,
-    inherit.aes = FALSE
-  ) +
+# -------------------- RDA Plot --------------------
+ggplot(site_df, aes(x = CAP1, y = CAP2,
+                    color = Soiltype,
+                    shape = Treatment)) +
+  
+  # Sample points
+  geom_point(size = 3, alpha = 0.9) +
+  
+  # -------------------- Genus arrows --------------------
+geom_segment(
+  data = spec_df,
+  aes(x = 0, y = 0, xend = CAP1, yend = CAP2),
+  arrow = arrow(length = unit(0.35, "cm")),
+  color = "black",
+  linewidth = 0.6,
+  inherit.aes = FALSE
+) +
+  
   geom_text_repel(
     data = spec_df,
     aes(x = CAP1 * 1.1, y = CAP2 * 1.1, label = Genus),
-    size = 5, fontface = "bold", color = "black",
-    max.overlaps = 100, box.padding = 0.5,
-    segment.color = NA
+    size = 5,
+    fontface = "bold",
+    color = "black",
+    max.overlaps = 100,
+    box.padding = 0.5,
+    segment.color = NA,
+    inherit.aes = FALSE   # 🔑 FIX
   ) +
-
-  # Significant environmental vectors
-  geom_segment(
-    data = sig_env,
-    aes(x = 0, y = 0, xend = CAP1, yend = CAP2),
-    arrow = arrow(length = unit(0.35, "cm")),
-    color = "blue", linewidth = 0.6
-  ) +
+  
+  # -------------------- Significant environmental vectors --------------------
+geom_segment(
+  data = sig_env,
+  aes(x = 0, y = 0, xend = CAP1, yend = CAP2),
+  arrow = arrow(length = unit(0.35, "cm")),
+  color = "blue",
+  linewidth = 0.6,
+  inherit.aes = FALSE
+) +
+  
   geom_text_repel(
     data = sig_env,
     aes(x = CAP1 * 1.1, y = CAP2 * 1.1, label = Variable),
-    size = 5, fontface = "bold", color = "blue",
-    max.overlaps = 100, box.padding = 0.5,
-    segment.color = NA
+    size = 5,
+    fontface = "bold",
+    color = "blue",
+    max.overlaps = 100,
+    box.padding = 0.5,
+    segment.color = NA,
+    inherit.aes = FALSE   # 🔑 FIX
   ) +
-
+  
   theme_bw(base_size = 14) +
   labs(
     x = paste0("RDA1 (", rda1_var, "%)"),
@@ -231,8 +248,10 @@ ggplot(site_df, aes(x = CAP1, y = CAP2, color = Soiltype, shape = Treatment)) +
   theme(
     plot.title = element_text(size = 16, face = "bold"),
     axis.title = element_text(size = 14, face = "bold"),
-    axis.text = element_text(size = 12, face = "bold")
+    axis.text  = element_text(size = 12, face = "bold")
   )
+
+
 
 # -------------------- Save Plot --------------------
 ggsave(
@@ -246,6 +265,8 @@ ggsave(
 #######################################################################
 # End of Script
 #######################################################################
+
+
 
 
 
