@@ -34,7 +34,7 @@ meta <- read.csv(
 # Taxonomy table
 # Rows = ASVs, Columns = taxonomic ranks
 tax <- read.csv(
-  "/home/student7/Documents/AnitaSingh/ASV plus taxonomy.csv",
+  "/home/student7/Documents/AnitaSingh/Taxonomy.csv",
   row.names = 1,
   check.names = FALSE
 )
