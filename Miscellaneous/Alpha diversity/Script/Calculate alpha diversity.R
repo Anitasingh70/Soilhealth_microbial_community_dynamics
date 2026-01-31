@@ -141,3 +141,122 @@ write.csv(
   "alpha_diversity_mean_SE.csv",
   row.names = FALSE
 )
+
+
+
+
+
+
+
+
+# ============================================================
+# Environment setup
+# ============================================================
+rm(list = ls())  # Clear environment
+
+# --- Load required libraries ---
+library(tidyverse)
+
+# ============================================================
+# Load dataset
+# ============================================================
+data <- read.csv("/home/student7/Downloads/alpha.csv")
+head(data)
+
+# ============================================================
+# Recode factors (custom order for plotting)
+# ============================================================
+data <- data %>%
+  mutate(
+    Treatment = factor(Treatment, levels = c("J", "R", "V")),  # J, R, V order
+    Soil.type = factor(Soil.type, levels = c("C", "N", "O"))   # C, N, O order
+  )
+
+# ============================================================
+# Convert to long format for faceting
+# ============================================================
+alpha_long <- data %>%
+  pivot_longer(
+    cols = c(Observed.ASVs, Shannon.Index, Evenness.Index),
+    names_to = "Metric",
+    values_to = "Value"
+  )
+
+# Rename metrics for clean facet labels
+alpha_long$Metric <- factor(
+  alpha_long$Metric,
+  levels = c("Observed.ASVs", "Shannon.Index", "Evenness.Index"),
+  labels = c("Observed ASVs", "Shannon Index", "Evenness Index")
+)
+
+# ============================================================
+# Create multi-panel boxplot
+# ============================================================
+p_box <- ggplot(alpha_long, aes(x = Treatment, y = Value)) +
+  
+  # Boxplot
+  geom_boxplot(aes(fill = Soil.type),
+               outlier.shape = NA,
+               alpha = 0.6) +
+  
+  # Jittered points
+  geom_jitter(
+    aes(shape = Treatment),
+    width = 0.2,
+    height = 0,
+    size = 2.3,
+    alpha = 0.9,
+    color = "black"
+  ) +
+  
+  # Facet into 3 sub-figures
+  facet_wrap(~Metric, scales = "free_y", nrow = 1) +
+  
+  # Soil type colors
+  scale_fill_manual(
+    name = "Soil Type",
+    values = c("C" = "#F8766D", "N" = "#00BA38", "O" = "#619CFF"),
+    labels = c("C - Conventional", "N - Natural", "O - Organic")
+  ) +
+  
+  # Treatment shapes
+  scale_shape_manual(
+    name = "Treatment",
+    values = c("J" = 16, "R" = 17, "V" = 15),
+    labels = c("J - Jeevamrit", "R - 100% RDF", "V - Vermicompost")
+  ) +
+  
+  # Labels
+  labs(
+    x = "Group",
+    y = "Alpha diversity"
+  ) +
+  
+  # Theme styling
+  theme_minimal(base_size = 18) +
+  theme(
+    strip.text = element_text(face = "bold", size = 16),   # facet titles
+    axis.text.x = element_text(face = "bold", angle = 45, hjust = 1),
+    axis.text.y = element_text(face = "bold"),
+    axis.title = element_text(face = "bold"),
+    legend.title = element_text(face = "bold", color = "black"),
+    legend.text = element_text(face = "bold", color = "black"),
+    panel.border = element_rect(color = "black", fill = NA, size = 1),
+    legend.position = "right"
+  )
+
+# ============================================================
+# Display plot
+# ============================================================
+print(p_box)
+
+# ============================================================
+# Save figure (publication quality)
+# ============================================================
+ggsave(
+  "AlphaDiversity_Observed_Shannon_Evenness_Boxplot.png",
+  p_box,
+  width = 16,
+  height = 6,
+  dpi = 600
+)
