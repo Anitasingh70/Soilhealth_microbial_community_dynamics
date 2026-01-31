@@ -133,4 +133,11 @@ alpha_summary <- alpha %>%
   )
 View(alpha_summary)
 
-
+# ==========================================================
+# 10. Export the alpha summary results
+# ==========================================================
+write.csv(
+  alpha_summary,
+  "alpha_diversity_mean_SE.csv",
+  row.names = FALSE
+)
