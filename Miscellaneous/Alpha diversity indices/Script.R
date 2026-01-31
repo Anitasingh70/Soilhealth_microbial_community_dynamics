@@ -1,7 +1,6 @@
 ############################################################
 # Alpha Diversity Analysis using microeco
-# This script calculates alpha diversity indices from
-# ASV/OTU count data using the microeco package.
+# This script calculates alpha diversity indices
 ############################################################
 
 # ==========================================================
