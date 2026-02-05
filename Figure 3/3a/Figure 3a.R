@@ -108,26 +108,6 @@ p_cladogram_combo <- t_lefse_combo$plot_diff_cladogram(
 
 print(p_cladogram_combo)
 
-# Your desired class-level labels
-my_class_labels <- c(
-  "c__Gammaproteobacteria",
-  "c__Rubrobacteria",
-  "c__Limnochordia",
-  "c__Acidobacteriae",
-  "c__AKAU4049",
-  "p__Chloroflexota"     # optional if already visible
-)
-
-# Plot cladogram with forced labels
-p_cladogram_combo <- t_lefse_combo$plot_diff_cladogram(
-  use_taxa_num = 500,
-  use_feature_num = 70,
-  select_show_labels = my_class_labels,     # <-- KEY LINE
-  group_order = c("C_R", "C_V", "O_R", "O_J", "O_V", "N_R", "N_J", "N_V")
-)
-
-print(p_cladogram_combo)
-
 ggsave(
   filename = "p_cladogram_combo.png",
   plot = p_cladogram_combo,
