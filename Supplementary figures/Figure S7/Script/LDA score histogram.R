@@ -10,14 +10,14 @@
 
 
 # -----------------------------
-# 1️⃣ Load required libraries
+# 1️ Load required libraries
 # -----------------------------
 library(tidyverse)
 library(ggplot2)
 
 
 # -----------------------------
-# 2️⃣ Define consistent group colors and order
+# 2️ Define consistent group colors and order
 # -----------------------------
 group_colors <- c(
   "C_R" = "#1b9e77",
@@ -40,7 +40,7 @@ group_order <- c(
 
 
 # -----------------------------
-# 3️⃣ Load LEfSe genus results
+# 3️ Load LEfSe genus results
 # -----------------------------
 lefse_genus <- read.csv(
   "/home/student7/Downloads/LEfSe_Genus_Results.csv",
@@ -49,7 +49,7 @@ lefse_genus <- read.csv(
 
 
 # -----------------------------
-# 4️⃣ Filter and prepare data
+# 4️ Filter and prepare data
 # -----------------------------
 lefse_genus <- lefse_genus %>%
   filter(!is.na(Genus), Genus != "") %>%          # keep valid genera
@@ -61,7 +61,7 @@ lefse_genus <- lefse_genus %>%
 
 
 # -----------------------------
-# 5️⃣ Create LEfSe LDA barplot
+# 5️ Create LEfSe LDA barplot
 # -----------------------------
 p <- ggplot(lefse_genus, aes(x = Genus, y = LDA, fill = Group)) +
   geom_bar(
@@ -97,13 +97,13 @@ p <- ggplot(lefse_genus, aes(x = Genus, y = LDA, fill = Group)) +
 
 
 # -----------------------------
-# 6️⃣ Display plot
+# 6️ Display plot
 # -----------------------------
 print(p)
 
 
 # -----------------------------
-# 7️⃣ Save high-resolution figure
+# 7️ Save high-resolution figure
 # -----------------------------
 ggsave(
   filename = "LEfSe_Genus_LDA_Barplot.png",
