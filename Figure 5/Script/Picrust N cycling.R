@@ -1,3 +1,4 @@
+
 # ============================================================
 # PICRUSt2 Nitrogen Cycling Gene Analysis
 # ============================================================
@@ -182,7 +183,13 @@ summary_df <- summary_df %>%
 # ----------------------------
 summary_df <- summary_df %>%
   left_join(letter_df, by = c("Pathway", "Gene", "Group")) %>%
-  mutate(label_y = ymax + 0.08)
+  mutate(
+    label_y = ifelse(
+      log10_FC >= 0,
+      ymax + 0.05,   # above positive bars
+      ymin - 0.05    # below negative bars
+    )
+  )
 
 # ----------------------------
 # 13. Biological factor order
@@ -212,16 +219,33 @@ summary_df <- summary_df %>%
   )
 
 # ----------------------------
-# 14. Colors
+# 14. Colors 
 # ----------------------------
-group_levels <- unique(summary_df$Group)
-palette_set3 <- brewer.pal(length(group_levels), "Set3")
-names(palette_set3) <- group_levels
+group_colors <- c(
+  "C_J" = "#1f78b4",  # blue
+  "C_R" = "#1b9e77",
+  "C_V" = "#d95f02",
+ 
+  "N_J" = "#a6761d",
+  "N_R" = "#e6ab02",
+  "N_V" = "#666666",
+  
+  "O_J" = "#e7298a",
+  "O_R" = "#7570b3",
+  "O_V" = "#66a61e"
+)
+
+group_order <- c(
+  "C_J", "C_R", "C_V",
+  "N_J", "N_R", "N_V",
+  "O_J", "O_R", "O_V"
+)
+
+summary_df$Group <- factor(summary_df$Group, levels = group_order)
 
 # ============================================================
 # FINAL PLOT
 # ============================================================
-
 p <- ggplot(summary_df, aes(x = Gene, y = log10_FC, fill = Group)) +
   
   geom_col(position = position_dodge(width = 0.8), width = 0.7) +
@@ -248,16 +272,19 @@ p <- ggplot(summary_df, aes(x = Gene, y = log10_FC, fill = Group)) +
     space = "free_x",
     drop = FALSE
   ) +
-  
   scale_y_continuous(
-    limits = c(-1.2, 1.2),
-    breaks = seq(-1, 1, 0.5),
-    oob = squish,
-    expand = expansion(mult = c(0.05, 0.15))
+    limits = c(-1.4, 0.5),
+    breaks = c(
+      -1.4, -1.2, -1.0, -0.75, -0.5, -0.25, 0, 0.25, 0.5
+    ),
+    expand = expansion(mult = c(0.02, 0.08))
   ) +
-  
-  scale_fill_manual(values = palette_set3, name = "Group") +
-  
+  coord_cartesian(ylim = c(-1.4, 0.5)) +
+  scale_fill_manual(
+    values = group_colors,
+    limits = group_order,
+    name = "Group"
+  ) +
   labs(
     x = "Gene related to nitrogen metabolism",
     y = expression(Log[10]~"fold change relative to C_R")
@@ -282,9 +309,10 @@ print(p)
 # 15. Save figure
 # ----------------------------
 ggsave(
-  "PICRUSt_Log10_FoldChange_vs_CR2_Nitrogen_Genes.png",
+  "PICRUSt_Log10_FoldChange_vs_CR_Nitrogen_Genes.png",
   plot = p,
   width = 20,
   height = 10,
   dpi = 600
 )
+
