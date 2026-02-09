@@ -292,15 +292,42 @@ p <- ggplot(summary_df, aes(x = Gene, y = log10_FC, fill = Group)) +
   
   theme_bw() +
   theme(
-    text = element_text(face = "bold"),
-    axis.title.x = element_text(face = "bold"),
-    axis.title.y = element_text(face = "bold"),
-    axis.text.x = element_text(angle = 45, hjust = 1),
+    axis.text.x = element_text(
+      color = "black",
+      face = "bold",
+      angle = 45,
+      hjust = 1
+    ),
+    axis.text.y = element_text(
+      color = "black",
+      face = "bold"
+    ),
+    
+    axis.title.x = element_text(
+      color = "black",
+      face = "plain"
+    ),
+    axis.title.y = element_text(
+      color = "black",
+      face = "plain"
+    ),
+    
+    legend.title = element_text(
+      color = "black",
+      face = "bold"
+    ),
+    legend.text = element_text(
+      color = "black",
+      face = "bold"
+    ),
+    
+    strip.text = element_text(
+      color = "black",
+      face = "bold"
+    ),
+    
     panel.grid = element_blank(),
-    strip.background = element_rect(fill = "white", color = "black"),
-    panel.border = element_rect(color = "black"),
-    legend.title = element_text(face = "bold"),
-    panel.spacing = unit(1, "lines")
+    panel.border = element_rect(color = "black")
   )
 
 print(p)
@@ -309,10 +336,9 @@ print(p)
 # 15. Save figure
 # ----------------------------
 ggsave(
-  "PICRUSt_Log10_FoldChange_vs_CR_Nitrogen_Genes.png",
+  "PICRUSt_Log10_FoldChange_vs_CR3_Nitrogen_Genes.png",
   plot = p,
   width = 20,
   height = 10,
   dpi = 600
 )
-
