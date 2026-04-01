@@ -10,7 +10,7 @@ library(tidyverse)
 # Read EcoPlate growth data
 # -----------------------------
 df <- read.csv(
-  "/home/student7/Downloads/ecoplate maximum growth rates.csv",
+  "Supplementary figures/Figure S11/Raw file/ecoplate maximum growth rates.csv",
   check.names = FALSE
 )
 
