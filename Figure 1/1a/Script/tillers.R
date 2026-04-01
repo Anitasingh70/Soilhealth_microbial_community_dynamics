@@ -2,7 +2,7 @@
 #               Boxplot of Tillers by Treatment & Soil Type
 # ============================================================
 # Environment setup
-rm(list = ls())  # Clear environment
+# rm(list = ls())  # Clear environment
 
 # --- Load required libraries ---
 library(tidyverse)
@@ -10,7 +10,7 @@ library(tidyverse)
 # ------------------------------------------------------------
 # Load dataset
 # ------------------------------------------------------------
-data <- read.csv("/home/student7/Documents/AnitaSingh/tillers.csv")
+data <- read.csv("Figure 1/1a/Raw file/tillers.csv")
 
 # ------------------------------------------------------------
 # Recode factors (set custom order for plotting)
@@ -18,7 +18,7 @@ data <- read.csv("/home/student7/Documents/AnitaSingh/tillers.csv")
 data <- data %>%
   mutate(
     Treatment = factor(Treatment, levels = c("J", "R", "V")),     # J, R, V order
-    Soil.type = factor(Soiltype, levels = c("C", "N", "O"))       # C, N, O order
+    Soil.type = factor(Soil.type, levels = c("C", "N", "O"))       # C, N, O order
   )
 
 # ------------------------------------------------------------
@@ -74,9 +74,9 @@ p_box <- ggplot(data, aes(x = Treatment, y = No..of.tillers)) +
     axis.title = element_text(face = "bold"),
     legend.title = element_text(face = "bold", color = "black"),
     legend.text = element_text(face = "bold", color = "black"),
-    panel.border = element_rect(color = "black", fill = NA, size = 1),
+    panel.border = element_rect(color = "black", fill = NA),
     legend.position = "right"
-  )
+    )
 
 # ------------------------------------------------------------
 # Display plot
@@ -87,7 +87,7 @@ print(p_box)
 # Save figure (high resolution 600 dpi)
 # ------------------------------------------------------------
 ggsave(
-  "Boxplot_Tillers.png",
+  "Figures/1a_Boxplot_Tillers.png",
   p_box,
   width = 10,
   height = 6,
