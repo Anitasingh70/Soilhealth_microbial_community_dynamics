@@ -1,20 +1,11 @@
 # ============================================================
 # LEfSe LDA Barplot – Genus Level
 # ============================================================
-# Author: Anita
-# Description:
-# This script generates a LEfSe LDA barplot at the genus level
-# using consistent group colors and ordering for publication
-# and GitHub documentation.
-# ============================================================
-
-
 # -----------------------------
 # 1️ Load required libraries
 # -----------------------------
 library(tidyverse)
 library(ggplot2)
-
 
 # -----------------------------
 # 2️ Define consistent group colors and order
@@ -38,15 +29,13 @@ group_order <- c(
   "O_J", "O_R", "O_V"
 )
 
-
 # -----------------------------
 # 3️ Load LEfSe genus results
 # -----------------------------
 lefse_genus <- read.csv(
-  "/home/student7/Downloads/LEfSe_Genus_Results.csv",
+  "Supplementary figures/Figure S8/Raw file/LEfSe_Genus_Results.csv",
   stringsAsFactors = FALSE
 )
-
 
 # -----------------------------
 # 4️ Filter and prepare data
@@ -58,7 +47,6 @@ lefse_genus <- lefse_genus %>%
     Genus = factor(Genus, levels = unique(Genus)),
     Group = factor(Group, levels = group_order)
   )
-
 
 # -----------------------------
 # 5️ Create LEfSe LDA barplot
@@ -95,18 +83,16 @@ p <- ggplot(lefse_genus, aes(x = Genus, y = LDA, fill = Group)) +
     panel.grid.minor.y = element_blank()
   )
 
-
 # -----------------------------
 # 6️ Display plot
 # -----------------------------
 print(p)
 
-
 # -----------------------------
 # 7️ Save high-resolution figure
 # -----------------------------
 ggsave(
-  filename = "LEfSe_Genus_LDA_Barplot.png",
+  filename = "Figures/S8_LEfSe_Genus_LDA_Barplot.png",
   plot = p,
   width = 12,
   height = 10,
