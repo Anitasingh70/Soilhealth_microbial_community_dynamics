@@ -1,6 +1,6 @@
-###############################################################################
+# ============================================================
 # PCA BIPLOT OF SOIL PROPERTIES & ENZYME ACTIVITY
-###############################################################################
+# ============================================================
 
 # Load required libraries
 library(tidyverse)
@@ -11,7 +11,7 @@ library(ggrepel)
 ###############################################################################
 
 # File path (modify if needed)
-meta_path <- "/home/student7/Documents/AnitaSingh/soilmetadata.csv"
+meta_path <- "Figure 1/1c/Raw file/soilmetadata.csv"
 
 # Read metadata
 soil <- read.csv(meta_path)
@@ -23,7 +23,7 @@ head(soil)
 
 soil_props <- soil %>%
   select(
-    pH, EC, ORP, Fe, AP, NitrateN, AmmoniaN, TotalN, SOC,
+    pH, EC, ORP, Fe, AP, NitrateN, AmmoniaN, Total.N, SOC,
     Dehydrogenase, Phosphatase, Urease
   )
 
@@ -114,11 +114,11 @@ print(p)
 ###############################################################################
 
 ggsave(
-  filename = "PCA_biplot.png",
+  filename = "Figures/1c_PCA_biplot.png",
   plot = p,
   width = 12,
   height = 8,
   dpi = 600
 )
 
-###############################################################################
+1###############################################################################
