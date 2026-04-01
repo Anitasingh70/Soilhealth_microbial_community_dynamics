@@ -7,7 +7,7 @@ library(tidyverse)
 # Read data
 # -----------------------------
 df <- read.csv(
-  "/home/student7/Documents/AWCD.csv",
+  "Supplementary figures/Figure S9/Raw file/AWCD.csv",
   check.names = FALSE
 )
 
@@ -150,7 +150,7 @@ library(tidyverse)
 # Read data
 # -----------------------------
 df <- read.csv(
-  "/home/student7/Documents/AWCD.csv",
+  "Supplementary figures/Figure S9/Raw file/AWCD.csv",
   check.names = FALSE
 )
 
