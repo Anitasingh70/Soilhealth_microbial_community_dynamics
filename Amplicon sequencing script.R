@@ -1,67 +1,3 @@
-
-# To concatenate the forward reads into a single file and concatenate the reverse reads into a single file #  before processing
-# Merge FASTQ Reads Properly
-# ----------------------------
-
-# Set the base directory containing sample folders
-base_path <- "/home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData"
-
-# List all first-level directories (samples)
-sample_dirs <- list.dirs(base_path, full.names = TRUE, recursive = FALSE)
-
-# Loop through each sample folder
-for (sample_dir in sample_dirs) {
-  # Extract sample name from folder name
-  sample <- basename(sample_dir)
-  message("\n📦 Processing sample: ", sample)
-
-  # Find all forward (_1.fq.gz) and reverse (_2.fq.gz) files
-  forward_files <- list.files(sample_dir, pattern = "_1\\.fq\\.gz$", full.names = TRUE)
-  reverse_files <- list.files(sample_dir, pattern = "_2\\.fq\\.gz$", full.names = TRUE)
-
-  # Create output paths
-  forward_out <- file.path(base_path, paste0(sample, "_R1_combined.fq.gz"))
-  reverse_out <- file.path(base_path, paste0(sample, "_R2_combined.fq.gz"))
-
-  # Merge forward reads (safely decompress first)
-  if (length(forward_files) > 0) {
-    cmd_fwd <- paste("zcat", paste(shQuote(forward_files), collapse = " "), "| gzip >", shQuote(forward_out))
-    system(cmd_fwd)
-    message("✅ Forward reads merged into: ", forward_out)
-  } else {
-    message("⚠️ No forward reads found for ", sample)
-  }
-
-  # Merge reverse reads
-  if (length(reverse_files) > 0) {
-    cmd_rev <- paste("zcat", paste(shQuote(reverse_files), collapse = " "), "| gzip >", shQuote(reverse_out))
-    system(cmd_rev)
-    message("✅ Reverse reads merged into: ", reverse_out)
-  } else {
-    message("⚠️ No reverse reads found for ", sample)
-  }
-}
-
-message("\n✅ All samples processed.\n")
-
-# ----------------------------
-# Count all combined files
-# ----------------------------
-
-# List all combined files generated
-combined_files <- list.files(base_path, pattern = "combined\\.fq\\.gz$", full.names = TRUE)
-num_combined_files <- length(combined_files)
-
-# Show result
-message("📁 Number of combined files created: ", num_combined_files)
-
-# To check the content of a merged file:
-# Do this step in terminal
-zcat /home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData/T1R1_R1_combined.fq.gz | head -n 4
-
-# You should now see valid FASTQ text starting with @, not corrupted binary.
-
-
 # ------------------------------------------
 # Step 1: Environment setup
 # ------------------------------------------
@@ -94,7 +30,7 @@ library(beepr)
 # ------------------------------------------
 
 # Use the full absolute path to your merged FASTQ directory
-path <- "/home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData"
+path <- "Amplicon sequencing/Raw file/16SRawData"
 list.files(path)
 
 # ------------------------------------------
@@ -131,20 +67,12 @@ beep(sound = 1)
 # ------------------------------------------
 # Step 5: Primer Sequences (ITS, 18S, 16S)
 # ------------------------------------------
-
-FWDits <- "GTGARTCATCGARTCTTTG"   # ITS: gITS7
-REVits <- "TCCTCCGCTTATTGATATGC"  # ITS: ITS4
-
-FWD18s <- "CGCGGTAATTCCAGCTCCA"   # 18S: NSF573
-REV18s <- "TTGGYRAATGCTTTCGC"     # 18S: NSR951
-
 FWD16s <- "GTGYCAGCMGCCGCGGTAA"   # 16S: 515f
 REV16s <- "GGACTACNVGGGTWTCTAAT" # 16S: 806r
 
 # ------------------------------------------
 # Step 6: Primer Orientation Utility
 # ------------------------------------------
-
 allOrients <- function(primer) {
   dna <- DNAString(primer)
   orients <- c(Forward = dna,
@@ -154,10 +82,6 @@ allOrients <- function(primer) {
   return(sapply(orients, toString))
 }
 
-FWDits.orients <- allOrients(FWDits)
-REVits.orients <- allOrients(REVits)
-FWD18s.orients <- allOrients(FWD18s)
-REV18s.orients <- allOrients(REV18s)
 FWD16s.orients <- allOrients(FWD16s)
 REV16s.orients <- allOrients(REV16s)
 
@@ -170,22 +94,6 @@ primerHits <- function(primer, fn) {
   return(sum(nhits > 0))
 }
 
-# Check hits for ITS primers
-rbind(
-  FWD.ForwardReads = sapply(FWDits.orients, primerHits, fn = fnFs.filtN[[1]]),
-  FWD.ReverseReads = sapply(FWDits.orients, primerHits, fn = fnRs.filtN[[1]]),
-  REV.ForwardReads = sapply(REVits.orients, primerHits, fn = fnFs.filtN[[1]]),
-  REV.ReverseReads = sapply(REVits.orients, primerHits, fn = fnRs.filtN[[1]])
-)
-
-# Check hits for 18S primers
-rbind(
-  FWD.ForwardReads = sapply(FWD18s.orients, primerHits, fn = fnFs.filtN[[1]]),
-  FWD.ReverseReads = sapply(FWD18s.orients, primerHits, fn = fnRs.filtN[[1]]),
-  REV.ForwardReads = sapply(REV18s.orients, primerHits, fn = fnFs.filtN[[1]]),
-  REV.ReverseReads = sapply(REV18s.orients, primerHits, fn = fnRs.filtN[[1]])
-)
-
 # Check hits for 16S primers
 rbind(
   FWD.ForwardReads = sapply(FWD16s.orients, primerHits, fn = fnFs.filtN[[1]]),
@@ -194,8 +102,7 @@ rbind(
   REV.ReverseReads = sapply(REV16s.orients, primerHits, fn = fnRs.filtN[[1]])
 )
 
-
-# To download cutadapt in linux (Do all this steps in terminal)
+# To download cutadapt in linux (Do all this steps in Ubuntu terminal)
 
 # Download Miniconda Installer using wget in your terminal
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
@@ -228,9 +135,6 @@ which cutadapt
 
 # Update the path in your R script with the correct location
 cutadapt <- "/path/to/cutadapt"  # Replace with the correct path
-cutadapt <- "/home/anitasingh/miniconda3/envs/myenv/bin/cutadapt" #This is the correct path to load cutadapt
-
-
 #pre-cutadapt checking complete (Again back to RStudio)
 
 #************************************************
@@ -238,18 +142,15 @@ cutadapt <- "/home/anitasingh/miniconda3/envs/myenv/bin/cutadapt" #This is the c
 #************************************************
 
 #for sorting by primer and removing primer seq
-
-#ensure cutadapt is loaded (I use miniconda and can only get it to run on a mac)
+#ensure cutadapt is loaded 
 
 # Load Cutadapt
-cutadapt <- "/home/anitasingh/miniconda3/envs/myenv/bin/cutadapt" #write the correct path
+cutadapt <- "/path/to/cutadapt" #write the correct path
 
 #check cutadapt can be called by checking the version number
 system2(cutadapt, args = "--version") 
 
-
 #*******16s CUTADAPT PART (1 of 3) *********************************************
-#*
 #make the folder in "path" called cutadapt and store this path as a new variable
 path.cut <- file.path(path, "cutadapt.16s")
 if(!dir.exists(path.cut)) dir.create(path.cut)
@@ -296,54 +197,6 @@ cutFs16s <- sort(list.files(path.cut, pattern = "_1.fq.gz", full.names = TRUE))
 cutRs16s <- sort(list.files(path.cut, pattern = "_2.fq.gz", full.names = TRUE))
 beep(sound = 9)
 #*******16s CUTADAPT PART END **************************************************
-
-#*******18s CUTADAPT PART (2 of 3) *********************************************
-#make the folder in "path" called cutadapt and store this path as a new variable
-path.cut <- file.path(path, "cutadapt.18s")
-if(!dir.exists(path.cut)) dir.create(path.cut)
-
-fnFs18s.cut <- file.path(path.cut, basename(fnFs)) 
-fnRs18s.cut <- file.path(path.cut, basename(fnRs))
-
-fnFs.its <- file.path(path.cut, paste0(sample.names, "_F_its.fastq.gz"))
-fnRs.its <- file.path(path.cut, paste0(sample.names, "_R_its.fastq.gz"))
-
-#reverse complement 18s primers
-FWD18s.RC <- dada2:::rc(FWD18s)
-REV18s.RC <- dada2:::rc(REV18s)
-
-# define the flags for cutadapt
-R1.flags <- paste("-g", FWD18s, "-a", REV18s.RC)
-R2.flags <- paste("-G", REV18s, "-A", FWD18s.RC) 
-
-#cutadapt function 1
-# cut 18s primers
-# put untrimmed in _18s folder for next round of cutadapt
-for(i in seq_along(fnFs)) {
-  system2(cutadapt, 
-          args = c(R1.flags,                      #F and rc R 18s primers
-                   R2.flags,                      #R and rc F 18s primers
-                   "-n 2",                        #no. permitted mismatches
-                   "-o", fnFs18s.cut[i],          #output file for R1
-                   "-p", fnRs18s.cut[i],          #output file for R2
-                   fnFs.filtN[i],                 #input file R1
-                   fnRs.filtN[i],                 #input file R2
-                   "--untrimmed-o", fnFs.18s[i],  #output for untrimmed R1
-                   "--untrimmed-p", fnRs.18s[i])) #output for untrimmed R2
-}
-
-#check how many times the primer appears in the sequences
-rbind(FWD.ForwardReads = sapply(FWD18s.orients, primerHits, fn = fnFs.filtN[[1]]), 
-      FWD.ReverseReads = sapply(FWD18s.orients, primerHits, fn = fnRs.filtN[[1]]), 
-      REV.ForwardReads = sapply(REV18s.orients, primerHits, fn = fnFs.filtN[[1]]), 
-      REV.ReverseReads = sapply(REV18s.orients, primerHits, fn = fnRs.filtN[[1]]))
-
-
-#get cut 18s files back into R
-cutFs18s <- sort(list.files(path.cut, pattern = "_1.fq.gz", full.names = TRUE))
-cutRs18s <- sort(list.files(path.cut, pattern = "_2.fq.gz", full.names = TRUE))
-beep(sound = 9)
-#*******18s CUTADAPT PART end***************************************************
 
 
 #******* ITS CUTADAPT PART (3 of 3) ********************************************
@@ -413,7 +266,6 @@ length(fnFs)
 length(fnRs)
 head(fnFs)
 
-
 source("/home/anitasingh/Sequencing/functions/thdada2.R")  #or the correct filenme
 
 #******# SLOW step ahead!
@@ -443,7 +295,6 @@ x16s.final <- taxonomy(taxa = taxa.x16s,
 
 dir.create("rdata_files", showWarnings = FALSE)
 save.image("rdata_files/dada2.RData")
-
 
 #-----------------------------------------
 save.image("rdata_files/dada2.RData") 
@@ -587,7 +438,6 @@ sample_names(samples)
 # Read the metadata file
 metadata <- read.csv("anita_meta.csv", stringsAsFactors = FALSE)
 
-
 sample_names(samples) <- paste0(sample_names(samples), "_x16s")
 x16s <- phyloseq(OTU, TAX, samples, physeq)
 
@@ -627,7 +477,6 @@ save.image("rdata_files/dada2_anita_clust_x16s_ps.RData")
 
 #-------------------------------------------------------------------------------
 # 3. filter
-
 
 # get clustered otu table out of phyloseq
 #clust_x16s_otu <- data.frame(otu_table(clust_x16s)) %>% t()
@@ -691,10 +540,4 @@ filt_clust_x16s_allthedata<- within(filt_clust_x16s_allthedata,
 
 write.csv(filt_clust_x16s_allthedata, 
           "output_files/3_filt_clust_output/clust_x16s_allthedata.csv")
-
-
-
-
-
-
 
