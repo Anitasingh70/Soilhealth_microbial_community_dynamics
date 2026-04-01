@@ -25,21 +25,21 @@ library(ggrepel)
 # ------------------------------
 # ASV / OTU table (rows = taxa, columns = samples)
 asv <- read.csv(
-  "/home/student7/Documents/AnitaSingh/OTU.csv",
+  "Supplementary figures/Figure S6/Raw file/OTU.csv",
   row.names = 1,
   check.names = FALSE
 )
 
 # Sample metadata
 meta <- read.csv(
-  "/home/student7/Documents/AnitaSingh/metadata.csv",
+  "Supplementary figures/Figure S6/Raw file/metadata.csv",
   row.names = 1,
   check.names = FALSE
 )
 
 # Taxonomy table
 tax <- read.csv(
-  "/home/student7/Documents/AnitaSingh/ASV plus taxonomy.csv",
+  "Supplementary figures/Figure S6/Raw file/ASV plus taxonomy.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -176,7 +176,7 @@ print(bar_phylum)
 # 14. Save high-resolution figure
 # ------------------------------
 ggsave(
-  filename = "top10phylum_barplot_faceted.png",
+  filename = "Figures/S6_top10phylum_barplot_faceted.png",
   plot     = bar_phylum,
   width    = 15,
   height   = 8,
