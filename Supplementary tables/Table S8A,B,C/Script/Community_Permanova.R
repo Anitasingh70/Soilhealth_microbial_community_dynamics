@@ -13,13 +13,13 @@ library(pairwiseAdonis) # For pairwise PERMANOVA comparisons
 
 # ---- Load ASV and Metadata ----
 asv <- read.csv(
-  "/home/student7/Documents/AnitaSingh/OTU.csv",
+  "Supplementary tables/Table S8A,B,C/Raw file/OTU.csv",
   row.names = 1, 
   check.names = FALSE
 )
 
 meta <- read.csv(
-  "/home/student7/Documents/AnitaSingh/metadata.csv"
+  "Supplementary tables/Table S8A,B,C/Raw file/metadata.csv"
 )
 
 # Ensure sample order in metadata matches ASV table
@@ -33,10 +33,8 @@ all(colnames(asv) == meta$Code)
 asv_mat <- t(asv)                           # Transpose: samples as rows
 asv_rel <- decostand(asv_mat, method = "total")  # Normalize by total reads per sample
 
-
 # ---- Compute Bray–Curtis Distance Matrix ----
 dist_bc <- vegdist(asv_rel, method = "bray")
-
 
 # ---- Run Main PERMANOVA (Two-factor model) ----
 # Tests the effects of Soiltype, Treatment, and their interaction
