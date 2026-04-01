@@ -150,107 +150,53 @@ cutadapt <- "/path/to/cutadapt" #write the correct path
 #check cutadapt can be called by checking the version number
 system2(cutadapt, args = "--version") 
 
-#*******16s CUTADAPT PART (1 of 3) *********************************************
-#make the folder in "path" called cutadapt and store this path as a new variable
+#******* 16S CUTADAPT *******************************************************
+
+# Create output directory
 path.cut <- file.path(path, "cutadapt.16s")
 if(!dir.exists(path.cut)) dir.create(path.cut)
 
-fnFs16s.cut <- file.path(path.cut, basename(fnFs)) 
-fnRs16s.cut <- file.path(path.cut, basename(fnRs))
-
-fnFs.18s <- file.path(path.cut, paste0(sample.names, "_F_18s.fastq.gz"))
-fnRs.18s <- file.path(path.cut, paste0(sample.names, "_R_18s.fastq.gz"))
-
-#reverse complement 16s primers
-FWD16s.RC <- dada2:::rc(FWD16s)
-REV16s.RC <- dada2:::rc(REV16s)
-
-# define the flags for cutadapt
-R1.flags <- paste("-g", FWD16s, "-a", REV16s.RC)
-R2.flags <- paste("-G", REV16s, "-A", FWD16s.RC) 
-
-#cutadapt function 1
-# cut 16s primers
-# put untrimmed in _18s folder for next round of cutadapt
-for(i in seq_along(fnFs)) {
-  system2(cutadapt, 
-          args = c(R1.flags,                     #F and rc R 16s primers
-                   R2.flags,                     #R and rc F 16s primers
-                   "-n 2",                       #no. permitted mismatches
-                   "-o", fnFs16s.cut[i],         #output file for R1
-                   "-p", fnRs16s.cut[i],         #output file for R2
-                   fnFs.filtN[i],                #input file R1
-                   fnRs.filtN[i],                #input file R2
-                   "--untrimmed-o", fnFs.18s[i],  #output for untrimmed R1
-                   "--untrimmed-p", fnRs.18s[i])) #output for untrimmed R2
-}
-
-#check how many times the primer appears in the sequences
-rbind(FWD.ForwardReads = sapply(FWD16s.orients, primerHits, fn = fnFs.filtN[[1]]), 
-      FWD.ReverseReads = sapply(FWD16s.orients, primerHits, fn = fnRs.filtN[[1]]), 
-      REV.ForwardReads = sapply(REV16s.orients, primerHits, fn = fnFs.filtN[[1]]), 
-      REV.ReverseReads = sapply(REV16s.orients, primerHits, fn = fnRs.filtN[[1]]))
-
-
-#get cut 16s files back into R
-cutFs16s <- sort(list.files(path.cut, pattern = "_1.fq.gz", full.names = TRUE))
-cutRs16s <- sort(list.files(path.cut, pattern = "_2.fq.gz", full.names = TRUE))
-beep(sound = 9)
-#*******16s CUTADAPT PART END **************************************************
-
-
-#******* ITS CUTADAPT PART (3 of 3) ********************************************
-
-# Define path for ITS cutadapt output
-path.cut <- file.path(path, "cutadapt.its")
-if(!dir.exists(path.cut)) dir.create(path.cut)
-
-# Use untrimmed reads from 18S cutadapt step as input
-fnFs.its <- fnFs.18s  # these were created by --untrimmed-o in the 18S step
-fnRs.its <- fnRs.18s  # these were created by --untrimmed-p in the 18S step
-
-# Define output filenames for ITS-trimmed files (clearly named)
-fnFsits.cut <- file.path(path.cut, paste0(sample.names, "_R1_ITS_trimmed.fastq.gz"))
-fnRsits.cut <- file.path(path.cut, paste0(sample.names, "_R2_ITS_trimmed.fastq.gz"))
+# Define output file names
+fnFs.cut <- file.path(path.cut, paste0(sample.names, "_R1_16S_trimmed.fastq.gz"))
+fnRs.cut <- file.path(path.cut, paste0(sample.names, "_R2_16S_trimmed.fastq.gz"))
 
 # Reverse complement primers
-FWDits.RC <- dada2:::rc(FWDits)
-REVits.RC <- dada2:::rc(REVits)
+FWD.RC <- dada2:::rc(FWD16s)
+REV.RC <- dada2:::rc(REV16s)
 
 # Define cutadapt flags
-R1.flags <- paste("-g", FWDits, "-a", REVits.RC)  # Forward and rev-comp reverse primer
-R2.flags <- paste("-G", REVits, "-A", FWDits.RC)  # Reverse and rev-comp forward primer
+R1.flags <- paste("-g", FWD16s, "-a", REV.RC)  # Forward primer + rc reverse
+R2.flags <- paste("-G", REV16s, "-A", FWD.RC)  # Reverse primer + rc forward
 
-# Run cutadapt to trim ITS primers (final step, discard untrimmed reads)
-for(i in seq_along(fnFs)) {
+# Run cutadapt
+for(i in seq_along(fnFs.filtN)) {
   system2(cutadapt,
-          args = c(R1.flags,                   # Forward primer + rc reverse primer
-                   R2.flags,                   # Reverse primer + rc forward primer
-                   "-n 2",                     # Allow 2 mismatches
-                   "-o", fnFsits.cut[i],       # Output R1 file
-                   "-p", fnRsits.cut[i],       # Output R2 file
-                   fnFs.its[i],                # Input R1 from 18S untrimmed
-                   fnRs.its[i],                # Input R2 from 18S untrimmed
-                   "--discard-untrimmed"))     # Discard reads that don't match both primers
+          args = c(R1.flags,
+                   R2.flags,
+                   "-n 2",                     # Allow up to 2 mismatches
+                   "-o", fnFs.cut[i],          # Output forward reads
+                   "-p", fnRs.cut[i],          # Output reverse reads
+                   fnFs.filtN[i],              # Input forward reads
+                   fnRs.filtN[i],              # Input reverse reads
+                   "--discard-untrimmed"))     # Keep only properly trimmed reads
 }
 
-# Confirm no primers remain in output
+# Check primer removal (sanity check)
 rbind(
-  FWD.ForwardReads  = sapply(FWDits.orients, primerHits, fn = fnFsits.cut[[1]]),
-  FWD.ReverseReads  = sapply(FWDits.orients, primerHits, fn = fnRsits.cut[[1]]),
-  REV.ForwardReads  = sapply(REVits.orients, primerHits, fn = fnFsits.cut[[1]]),
-  REV.ReverseReads  = sapply(REVits.orients, primerHits, fn = fnRsits.cut[[1]])
+  FWD.ForwardReads = sapply(FWD16s.orients, primerHits, fn = fnFs.cut[[1]]),
+  FWD.ReverseReads = sapply(FWD16s.orients, primerHits, fn = fnRs.cut[[1]]),
+  REV.ForwardReads = sapply(REV16s.orients, primerHits, fn = fnFs.cut[[1]]),
+  REV.ReverseReads = sapply(REV16s.orients, primerHits, fn = fnRs.cut[[1]])
 )
 
-# List ITS-trimmed output files
-cutFsits <- sort(list.files(path.cut, pattern = "_R1_ITS_trimmed.fastq.gz", full.names = TRUE))
-cutRsits <- sort(list.files(path.cut, pattern = "_R2_ITS_trimmed.fastq.gz", full.names = TRUE))
+# Load trimmed files back into R
+cutFs <- sort(list.files(path.cut, pattern = "_R1_16S_trimmed.fastq.gz", full.names = TRUE))
+cutRs <- sort(list.files(path.cut, pattern = "_R2_16S_trimmed.fastq.gz", full.names = TRUE))
 
-# Notify when done
-beep(sound = 10)
+# Completion notification
+beep(sound = 9)
 
-#******* ITS CUTADAPT PART END *************************************************
-
+#******* END *****************************************************************
 list.files("/home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData/cutadapt.16s")
 list.files("/home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData/cutadapt.16s", full.names = TRUE)
 
@@ -273,7 +219,6 @@ source("/home/anitasingh/Sequencing/functions/thdada2.R")  #or the correct filen
 Sys.time()
 x16s.asv = thdada2(fnFs, fnRs, subname = "x16s")
 Sys.time()
-
 
 # #If assigning taxonomy for 16s:
 # #assign taxonomy
