@@ -12,12 +12,12 @@ library(tidyverse)
 # 1. Load input data
 # -----------------------------
 lefse_genus <- read.csv(
-  "/home/student7/Downloads/LEfSe_Genus_Results.csv",
+  "Figure 3/3b/Raw file/LEfSe_Genus_Results.csv",
   stringsAsFactors = FALSE
 )
 
 asv_abund <- read.csv(
-  "/home/student7/Downloads/lefsegenera_otu.csv",
+  "Figure 3/3b/Raw file/lefsegenera_otu.csv",
   stringsAsFactors = FALSE
 )
 
@@ -123,7 +123,7 @@ print(p)
 # 7. Save figure
 # -----------------------------
 ggsave(
-  filename = "lefse_foldchange_bubbleplot.png",
+  filename = "Figures/3b_lefse_foldchange_bubbleplot.png",
   plot = p,
   width = 25,
   height = 15,
