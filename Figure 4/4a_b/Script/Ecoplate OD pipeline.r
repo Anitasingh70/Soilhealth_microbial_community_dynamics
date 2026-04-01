@@ -30,19 +30,19 @@ library(ggpubr)
 library(ggrepel)
 
 # --- Paths (edit if your project uses different locations) ----------
-PATH_XLSX    <- "data_raw/all_od.xlsx"                 # wide input OD data
-PATH_GROUPS  <- "data_raw/Biolog substrate groups.csv" # Substrate & Group/Code map
-PATH_META    <- "data_raw/anita_meta.csv"              # meta data including sample code
-OUT_TIDY     <- "data_processed/all_od_tidy.csv"
-OUT_PARAMS   <- "data_processed/ecoplate growth curve parameters.csv"
-OUT_PROBLEMS <- "data_processed/ecoplate problem wells.csv"
-OUT_KMAX     <- "data_processed/ecoplate maximum growth rates.csv"
-OUT_KMAX_MATRIX <- "data_processed/sample substrate matrix.csv"
+PATH_XLSX    <- "Figure 4/4a_b/data_raw/all_od.xlsx"                 # wide input OD data
+PATH_GROUPS  <- "Figure 4/4a_b/data_raw/Biolog substrate groups.csv" # Substrate & Group/Code map
+PATH_META    <- "Figure 4/4a_b/data_raw/anita_meta.csv"              # meta data including sample code
+OUT_TIDY     <- "Figure 4/4a_b/data_processed/all_od_tidy.csv"
+OUT_PARAMS   <- "Figure 4/4a_b/data_processed/ecoplate growth curve parameters.csv"
+OUT_PROBLEMS <- "Figure 4/4a_b/data_processed/ecoplate problem wells.csv"
+OUT_KMAX     <- "Figure 4/4a_b/data_processed/ecoplate maximum growth rates.csv"
+OUT_KMAX_MATRIX <- "Figure 4/4a_b/data_processed/sample substrate matrix.csv"
 FIG_DIR         <- "figures"
-FIG_GROWTH      <- file.path(FIG_DIR, "Growth curves all substrates.png")
-FIG_GROWTH_CODE <- file.path(FIG_DIR, "Growth curves all substrates with code.png")
-FIG_KMAX        <- file.path(FIG_DIR, "Max growth rates.png")
-FIG_PCA         <-file.path(FIG_DIR,  "Ecoplate PCA.png") 
+FIG_GROWTH      <- file.path(FIG_DIR, "4a_b_Growth curves all substrates.png")
+FIG_GROWTH_CODE <- file.path(FIG_DIR, "4a_b_Growth curves all substrates with code.png")
+FIG_KMAX        <- file.path(FIG_DIR, "4a_b_Max growth rates.png")
+FIG_PCA         <-file.path(FIG_DIR,  "4a_b_Ecoplate PCA.png") 
 
 # Create output folders if needed
 invisible(dir.create(dirname(OUT_TIDY), recursive = TRUE, showWarnings = FALSE))
