@@ -12,17 +12,17 @@ library(ggrepel)
 ## 1. Read your files
 ## ------------------------------
 asv <- read.csv(
-  "/home/student7/Documents/AnitaSingh/OTU.csv",
+  "Figure 3/3a/Raw file/OTU.csv",
   row.names = 1, check.names = FALSE
 )
 
 meta <- read.csv(
-  "/home/student7/Documents/AnitaSingh/metadata.csv",
+  "Figure 3/3a/Raw file/metadata.csv",
   row.names = 1, check.names = FALSE
 )
 
 tax <- read.csv(
-  "/home/student7/Downloads/LefseTaxo.csv",
+  "Figure 3/3a/Raw file/LefseTaxo.csv",
   row.names = 1, check.names = FALSE
 )
 
@@ -109,7 +109,7 @@ p_cladogram_combo <- t_lefse_combo$plot_diff_cladogram(
 print(p_cladogram_combo)
 
 ggsave(
-  filename = "p_cladogram_combo.png",
+  filename = "Figures/3a_p_cladogram_combo.png",
   plot = p_cladogram_combo,
   width = 25,
   height = 15,
