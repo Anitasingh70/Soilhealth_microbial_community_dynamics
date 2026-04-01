@@ -1,17 +1,20 @@
-
+# ============================================================
 # Bray-Curtis based dendrogram 
+# ============================================================
+
 # ------------------------------
 # Load libraries
 # ------------------------------
 library(vegan)
 library(ggplot2)
 library(ggdendro)
+library(ggh4x)
 
 # ------------------------------
 # 1. Read data
 # ------------------------------
 tax <- read.csv(
-  "/home/student7/Documents/AnitaSingh/ASVtaxonomy relative abundance.csv",
+  "Figure 2/2a/Raw file/ASVtaxonomy relative abundance.csv",
   row.names = 1,
   check.names = FALSE,
   stringsAsFactors = FALSE
@@ -75,8 +78,10 @@ dend <- as.dendrogram(hc)
 ddata <- dendro_data(dend, type = "rectangle")
 
 ggplot(segment(ddata)) +
-  geom_segment(aes(x=x, y=y, xend=xend, yend=yend), size=0.7) +
-  geom_text(data=label(ddata), aes(x=x, y=0, label=label), angle=90, hjust=1, size=4) +
+  geom_segment(aes(x = x, y = y, xend = xend, yend = yend), 
+               linewidth = 0.7) +
+  geom_text(data = label(ddata), aes(x = x, y = 0, label = label),
+            angle = 90, hjust = 1, size = 4) +
   theme_minimal() +
   labs(title="Bray-Curtis Dendrogram (Top30 Classes)", 
        y="Bray-Curtis distance", x="") +
@@ -98,13 +103,13 @@ library(ggplot2)
 # ------------------------------
 # 1. Read input files
 # ------------------------------
-asv <- read.csv("/home/student7/Documents/AnitaSingh/OTU.csv",
+asv <- read.csv("Figure 2/2a/Raw file/OTU.csv",
                 row.names = 1, check.names = FALSE)
 
-meta <- read.csv("/home/student7/Documents/AnitaSingh/metadata.csv",
+meta <- read.csv("Figure 2/2a/Raw file/metadata.csv",
                  row.names = 1, check.names = FALSE)
 
-tax <- read.csv("/home/student7/Documents/AnitaSingh/ASV plus taxonomy.csv",
+tax <- read.csv("Figure 2/2a/Raw file/ASV plus taxonomy.csv",
                 row.names = 1, check.names = FALSE)
 
 # ------------------------------
@@ -230,7 +235,7 @@ print(bar_class)
 # 11. Save figure
 # ------------------------------
 ggsave(
-  filename = "Class_Relative_Abundance_GroupMean_Top30.png",
+  filename = "Figures/2a_Class_Relative_Abundance_GroupMean_Top30.png",
   plot = bar_class,
   width = 12,          # in inches
   height = 9,
