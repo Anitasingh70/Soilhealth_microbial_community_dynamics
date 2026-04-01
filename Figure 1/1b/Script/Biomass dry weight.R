@@ -1,4 +1,3 @@
-
 # ============================================================
 #     Divergence Plot: Shoot vs Root Dry Weight (± SE)
 # ============================================================
@@ -13,7 +12,7 @@ library(tidyverse)
 # ------------------------------------------------------------
 # Read input CSV file
 # ------------------------------------------------------------
-df <- read.csv("/home/student7/Documents/AnitaSingh/Shoot_Rootdryweight.csv")
+df <- read.csv("Figure 1/1b/Raw file/Shoot_Rootdryweight.csv")
 
 # ------------------------------------------------------------
 # Data preparation
@@ -106,5 +105,5 @@ ggplot(summary_df, aes(x = Group)) +
 # ------------------------------------------------------------
 # Save the final figure (600 dpi)
 # ------------------------------------------------------------
-ggsave("Divergence_Shootroot_dryweight.png",
+ggsave("Figures/1b_Divergence_Shootroot_dryweight.png",
        width = 10, height = 6, dpi = 600)
