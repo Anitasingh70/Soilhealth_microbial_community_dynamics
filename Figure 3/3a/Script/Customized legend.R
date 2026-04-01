@@ -31,7 +31,7 @@ group_order <- c(
 # 2. Read and clean LEfSe labels
 # --------------------------------------------------
 lefse_legend <- read.csv(
-  "/home/student7/Downloads/cladolabels.csv",
+  "Figure 3/3a/Raw file/cladolabels.csv",
   stringsAsFactors = FALSE
 ) %>%
   mutate(
@@ -106,7 +106,7 @@ p_legend <- ggplot(
 # 5. Save
 # --------------------------------------------------
 ggsave(
-  filename = "LEfSe_custom_legend_grouped.png",
+  filename = "Figures/3a_LEfSe_custom_legend_grouped.png",
   plot     = p_legend,
   width    = 30,
   height   = 28,
@@ -205,7 +205,7 @@ print(p_group_legend)
 # 4. Save
 # --------------------------------------------------
 ggsave(
-  "Group_colour_legend.png",
+  "Figures/3a_Group_colour_legend.png",
   p_group_legend,
   width  = 6,
   height = 8,
