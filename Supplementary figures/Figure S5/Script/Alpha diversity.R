@@ -154,7 +154,7 @@ library(tidyverse)
 # ============================================================
 # Load dataset
 # ============================================================
-data <- read.csv("Supplementary figures/Figure S5/Processed data file/alpha_diversity_indices.csv")
+data <- read.csv("Supplementary figures/Figure S5/Processed data file/alpha.csv")
 head(data)
 
 # ============================================================
