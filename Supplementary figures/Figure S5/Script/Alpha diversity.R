@@ -17,7 +17,7 @@ library(ggplot2)
 # ASV/OTU abundance table
 # Rows = ASVs, Columns = Samples
 asv <- read.csv(
-  "/home/student7/Documents/AnitaSingh/OTU.csv",
+  "Supplementary figures/Figure S5/Raw file/OTU.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -25,7 +25,7 @@ asv <- read.csv(
 # Sample metadata
 # Rows = Samples, Columns = experimental variables
 meta <- read.csv(
-  "/home/student7/Documents/AnitaSingh/metadata.csv",
+  "Supplementary figures/Figure S5/Raw file/metadata.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -33,7 +33,7 @@ meta <- read.csv(
 # Taxonomy table
 # Rows = ASVs, Columns = taxonomic ranks
 tax <- read.csv(
-  "/home/student7/Documents/AnitaSingh/Taxonomy.csv",
+  "Supplementary figures/Figure S5/Raw file/Taxonomy.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -104,7 +104,7 @@ write.csv(
 # 9. Calculate mean and standard error of alpha diversity 
 # ==========================================================
 alpha <- read.csv(
-  "/home/student7/Documents/AnitaSingh/alpha_diversity_indices.csv",
+  "Tables/alpha_diversity_indices.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -138,7 +138,7 @@ View(alpha_summary)
 # ==========================================================
 write.csv(
   alpha_summary,
-  "alpha_diversity_mean_SE.csv",
+  "Tables/alpha_diversity_mean_SE.csv",
   row.names = FALSE
 )
 
@@ -154,7 +154,7 @@ library(tidyverse)
 # ============================================================
 # Load dataset
 # ============================================================
-data <- read.csv("/home/student7/Downloads/alpha.csv")
+data <- read.csv("Supplementary figures/Figure S5/Processed data file/alpha_diversity_indices.csv")
 head(data)
 
 # ============================================================
@@ -248,7 +248,7 @@ print(p_box)
 # Save figure (publication quality)
 # ============================================================
 ggsave(
-  "AlphaDiversity_Observed_Shannon_Evenness_Boxplot.png",
+  "Figures/S5_AlphaDiversity_Observed_Shannon_Evenness_Boxplot.png",
   p_box,
   width = 16,
   height = 6,
