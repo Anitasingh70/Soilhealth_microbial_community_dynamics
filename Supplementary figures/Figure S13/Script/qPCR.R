@@ -13,7 +13,7 @@ library(scales)
 # 1. Read qPCR data
 # ----------------------------
 qPCRdata <- read_csv(
-  "Supplementary figures/Figure S13/Raw file/qPCR results.csv",
+  "Supplementary figures/Figure S13/Raw file/qPCR values.csv",
   show_col_types = FALSE
 )
 
