@@ -14,7 +14,7 @@ library(corrplot)
 # -------------------------------
 # Load Data
 # -------------------------------
-data <- read.csv("Spearman.csv", check.names = FALSE)
+data <- read.csv("Supplementary figures/Figure S4/Raw file/edaphic metadata.csv", check.names = FALSE)
 
 # Clean column names
 colnames(data) <- make.names(colnames(data))
