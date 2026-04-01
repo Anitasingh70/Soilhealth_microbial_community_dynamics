@@ -3,7 +3,7 @@ library(tidyverse)
 library(RColorBrewer)
 
 # Read data
-df <- read.csv("/home/student7/Documents/genus rda.csv", check.names = FALSE)
+df <- read.csv("Supplementary figures/Figure S7/Raw file/RDA genera.csv", check.names = FALSE)
 
 # Pivot longer
 df_long <- df %>%
@@ -96,7 +96,7 @@ p <- ggplot(df_mean, aes(x = Group, y = MeanRelAbundance, fill = Genus_Class)) +
 
 # Save plot
 ggsave(
-  filename = "Genus_mean_relative_abundance.png",
+  filename = "Figures/S7_Genus_mean_relative_abundance.png",
   plot = p,
   width = 8,
   height = 6,
