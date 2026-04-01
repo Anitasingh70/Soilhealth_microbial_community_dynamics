@@ -5,8 +5,8 @@ library(vegan)
 library(tidyverse)
 
 # --- File paths ---
-asv_path  <- "/home/student7/Documents/AnitaSingh/Average relative abundance.csv"
-eco_path  <- "/home/student7/Documents/AnitaSingh/Biolog ecoplate max growth rate.csv"
+asv_path  <- "Figure 4/4c/Raw file/Average relative abundance.csv"
+eco_path  <- "Figure 4/4c/Raw file/Biolog ecoplate max growth rate.csv"
 
 # --- Step 1: Read files ---
 asv <- read.csv(asv_path, header = TRUE, row.names = 1, check.names = FALSE)
@@ -64,7 +64,7 @@ ggplot(mantel_df, aes(x = BrayCurtis, y = Euclidean)) +
 
 # --- Save Mantel correlation scatterplot ---
 ggsave(
-  filename = "/home/student7/Documents/AnitaSingh/Mantel_correlation_plot.png",
+  filename = "Figures/4c_Mantel_correlation_plot.png",
   plot = last_plot(),           # saves the most recent ggplot (your Mantel plot)
   width = 10, height = 6,        # size in inches
   dpi = 600                     # high-resolution output
