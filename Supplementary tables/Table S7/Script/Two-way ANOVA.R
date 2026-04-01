@@ -5,9 +5,9 @@ library(car)
 library(broom)
 library(purrr)
 
-class_tab <- read.csv("/home/student7/Documents/class.csv",
+class_tab <- read.csv("Supplementary tables/Table S7/Raw file/class.csv",
                       check.names = FALSE, stringsAsFactors = FALSE)
-meta <- read.csv("/home/student7/Documents/AnitaSingh/metadata.csv",
+meta <- read.csv("Supplementary tables/Table S7/Raw file/metadata.csv",
                  stringsAsFactors = FALSE)
 head(class_tab)
 head(meta)
@@ -92,7 +92,7 @@ print(assumptions, n = Inf)
 # Save results
 write.csv(
   assumptions,
-  "/home/student7/Documents/ANOVA_Assumptions_Class.csv",
+  "Tables/S7_ANOVA_Assumptions_Class.csv",
   row.names = FALSE
 )
 
