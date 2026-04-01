@@ -23,7 +23,7 @@ library(emmeans)
 # 1. Load plant metadata
 # ------------------------------
 df <- read.csv(
-  "/home/student7/Downloads/plantmetadata.csv",
+  "Supplementary tables/Table S6/Raw file/plantmetadata.csv",
   check.names = FALSE
 )
 
