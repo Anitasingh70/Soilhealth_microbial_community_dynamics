@@ -1,7 +1,6 @@
 # ============================================================
 # Spearman Correlation Heatmap
 # Soil Properties, Enzyme Activities, Plant Parameters
-# Author: Anita Singh
 # ============================================================
 
 # -------------------------------
@@ -15,20 +14,24 @@ library(corrplot)
 # Load Data
 # -------------------------------
 data <- read.csv("Supplementary figures/Figure S4/Raw file/edaphic metadata.csv", check.names = FALSE)
+head(data)
 
 # Clean column names
 colnames(data) <- make.names(colnames(data))
 
 # -------------------------------
-# Select Numeric Variables
+# Select ONLY numeric variables
 # -------------------------------
 soil_num <- data %>%
   dplyr::select(
-    Biomass.DW, Tillers, Observed.ASVs,
+    Biomass.DW, Tillers, Observed.ASVs, Shannon,
     pH, EC, ORP, Fe, AP,
     NitrateN, AmmoniaN, Total.N,
     SOC, Dehydrogenase, Phosphatase, Urease
   )
+
+# Ensure everything is numeric
+soil_num <- as.data.frame(lapply(soil_num, as.numeric))
 
 # -------------------------------
 # Spearman Correlation
@@ -39,21 +42,34 @@ cor_matrix <- cor_res$r
 p_matrix   <- cor_res$P
 
 # -------------------------------
-# Benjamini-Hochberg Adjustment
-# (adjust only unique comparisons)
+# BH Correction (ONLY once, stable)
 # -------------------------------
-upper_tri <- upper.tri(p_matrix)
+upper_idx <- which(upper.tri(p_matrix), arr.ind = TRUE)
 
-p_adjust <- p.adjust(p_matrix[upper_tri], method = "BH")
+p_adjust <- p.adjust(p_matrix[upper.tri(p_matrix)], method = "BH")
 
-p_matrix_adj <- p_matrix
-p_matrix_adj[upper_tri] <- p_adjust
-p_matrix_adj[t(upper_tri)] <- p_adjust
+# Create empty matrix
+p_matrix_adj <- matrix(NA, nrow = nrow(p_matrix), ncol = ncol(p_matrix))
 
+# Fill upper triangle
+p_matrix_adj[upper.tri(p_matrix_adj)] <- p_adjust
+
+# Mirror to lower triangle
+for(i in seq_len(nrow(upper_idx))) {
+  r <- upper_idx[i, 1]
+  c <- upper_idx[i, 2]
+  p_matrix_adj[c, r] <- p_matrix_adj[r, c]
+}
+
+# Set diagonal NA
 diag(p_matrix_adj) <- NA
 
+# Add names
+rownames(p_matrix_adj) <- rownames(p_matrix)
+colnames(p_matrix_adj) <- colnames(p_matrix)
+
 # -------------------------------
-# Hierarchical Clustering
+# OPTIONAL: Cluster variables
 # -------------------------------
 hc <- hclust(as.dist(1 - cor_matrix))
 
@@ -61,11 +77,8 @@ cor_matrix_ord <- cor_matrix[hc$order, hc$order]
 p_matrix_ord   <- p_matrix_adj[hc$order, hc$order]
 
 # -------------------------------
-# Plot Heatmap
+# Plot
 # -------------------------------
-# Make text bold globally
-par(font = 2)
-
 corrplot(cor_matrix_ord,
          method = "color",
          type = "full",
@@ -75,13 +88,13 @@ corrplot(cor_matrix_ord,
          p.mat = p_matrix_ord,
          sig.level = c(0.001, 0.01, 0.05),
          insig = "label_sig",
-         pch.cex = 1.4,
+         pch.cex = 1.2,
          pch.col = "black",
-         addgrid.col = "black",
-         mar = c(0, 0, 1, 0))
+         addgrid.col = "black")
 
-# Reset font back to normal
-par(font = 1)
+all(dim(cor_matrix_ord) == dim(p_matrix_ord))
+all(colnames(cor_matrix_ord) == colnames(p_matrix_ord))
+all(rownames(cor_matrix_ord) == rownames(p_matrix_ord))
 
 # ============================================================
 # End of Script
