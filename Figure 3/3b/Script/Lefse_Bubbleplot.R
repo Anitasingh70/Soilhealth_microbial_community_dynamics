@@ -49,18 +49,18 @@ all_fc_data <- list()
 groups <- unique(lefse_genus$Group)
 
 for (g in groups) {
-
+  
   genera_g <- lefse_genus %>%
     filter(Group == g) %>%
     pull(Genus)
-
+  
   if (length(genera_g) > 0) {
-
+    
     mean_abund <- asv_sig_long %>%
       filter(Genus %in% genera_g) %>%
       group_by(Genus, Group) %>%
       summarise(mean_abund = mean(Abundance), .groups = "drop")
-
+    
     fc_data <- mean_abund %>%
       group_by(Genus) %>%
       mutate(ref_mean = mean_abund[Group == g]) %>%
@@ -69,7 +69,7 @@ for (g in groups) {
         fold_change = ifelse(ref_mean > 0, mean_abund / ref_mean, NA),
         RefGroup = g
       )
-
+    
     all_fc_data[[g]] <- fc_data
   }
 }
@@ -77,7 +77,7 @@ for (g in groups) {
 all_fc_data <- bind_rows(all_fc_data)
 
 # -----------------------------
-# 5. Set group order (ensures empty facets appear)
+# 5. Set group order
 # -----------------------------
 all_groups <- c(
   "C_J", "C_R", "C_V",
@@ -92,41 +92,132 @@ all_fc_data <- all_fc_data %>%
   )
 
 # -----------------------------
-# 6. Bubble plot: fold-change across groups
+# 6. Bubble plot
 # -----------------------------
 p <- ggplot(
   all_fc_data,
-  aes(x = Group, y = Genus, size = fold_change, color = fold_change)
+  aes(
+    x = Group,
+    y = Genus,
+    size = fold_change,
+    color = fold_change
+  )
 ) +
-  geom_point(alpha = 0.7) +
-  scale_size_continuous(range = c(0.5, 4)) +
-  scale_color_viridis_c(option = "plasma") +
-  theme_bw() +
-  theme(
-    axis.text.x  = element_text(angle = 45, hjust = 1, face = "bold", colour = "black"),
-    axis.text.y  = element_text(face = "bold", colour = "black", size = 11),
-    axis.title.x = element_text(size = 18, face = "bold"),
-    axis.title.y = element_text(size = 18, face = "bold"),
-    strip.text   = element_text(face = "bold", size = 13)
+  
+  geom_point(alpha = 0.85) +
+  
+  # Bubble size range
+  scale_size_continuous(
+    range = c(0.5, 4)
   ) +
+  
+  # Color scale
+  scale_color_viridis_c(
+    option = "plasma"
+  ) +
+  
+  # Facets
+  facet_wrap(
+    ~RefGroup,
+    scales = "free_y",
+    drop = FALSE
+  ) +
+  
+  # Labels
   labs(
     x = "Group",
     y = "Genus",
     size = "Fold-change",
     color = "Fold-change"
   ) +
-  facet_wrap(~RefGroup, scales = "free_y", drop = FALSE)
+  
+  # Base theme
+  theme_bw(base_size = 18) +
+  
+  # Custom styling
+  theme(
+    
+    # X-axis text
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1,
+      face = "bold",
+      colour = "black",
+      size = 15
+    ),
+    
+    # Y-axis text
+    axis.text.y = element_text(
+      face = "bold",
+      colour = "black",
+      size = 11
+    ),
+    
+    # Axis titles
+    axis.title.x = element_text(
+      size = 18,
+      face = "bold",
+      colour = "black"
+    ),
+    
+    axis.title.y = element_text(
+      size = 18,
+      face = "bold",
+      colour = "black"
+    ),
+    
+    # Facet labels
+    strip.text = element_text(
+      face = "bold",
+      size = 20,
+      colour = "black"
+    ),
+    
+    # Legend title
+    legend.title = element_text(
+      size = 22,
+      face = "bold",
+      colour = "black"
+    ),
+    
+    # Legend text
+    legend.text = element_text(
+      size = 18,
+      face = "bold",
+      colour = "black"
+    ),
+    
+    # Panel border
+    panel.border = element_rect(
+      colour = "black",
+      fill = NA,
+      linewidth = 1
+    ),
+    
+    # Axis lines
+    axis.line = element_line(
+      colour = "black",
+      linewidth = 0.8
+    ),
+    
+    # Legend spacing
+    legend.key.height = unit(1.2, "cm"),
+    legend.key.width  = unit(1.2, "cm")
+  )
 
+# Display plot
 print(p)
 
 # -----------------------------
-# 7. Save figure
+# 7. Save high-resolution figure
 # -----------------------------
 ggsave(
   filename = "Figures/3b_lefse_foldchange_bubbleplot.png",
   plot = p,
-  width = 25,
-  height = 15,
-  dpi = 600
+  width = 32,
+  height = 20,
+  units = "in",
+  dpi = 600,
+  bg = "white"
 )
 
