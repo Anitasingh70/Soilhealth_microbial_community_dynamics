@@ -1,0 +1,772 @@
+ASV_ID,Kingdom,Phylum,Class,Order,Family,Genus,C,N,O,V,J
+ASV1,Bacteria,Actinomycetota,Actinobacteria,Bifidobacteriales,Bifidobacteriaceae,Bifidobacteriaceae_Unclassified,44,25,11,0,65848
+ASV10070,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Rhodopseudomonas,0,0,0,23,0
+ASV10072,Bacteria,Pseudomonadota,Alphaproteobacteria,Puniceispirillales,Puniceispirillales_Unclassified,Puniceispirillales_Unclassified,0,0,0,44,0
+ASV10149,Bacteria,Bacillota,Clostridia,Clostridiales,Clostridiaceae,Haloimpatiens,10,0,0,12,0
+ASV10191,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Leptolyngbya ANT.L52.2,41,33,0,0,0
+ASV102,Bacteria,Chloroflexota,Chloroflexia,Thermomicrobiales,Thermomicrobiaceae,Sphaerobacter,144,79,5,2296,0
+ASV10218,Bacteria,Chloroflexota,Dehalococcoidia,Dehalococcoidia_Unclassified,Dehalococcoidia_Unclassified,Dehalococcoidia_Unclassified,9,31,9,0,0
+ASV10241,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Pasteuria,0,26,0,0,0
+ASV10261,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculaceae,Desulfotomaculaceae_Unclassified,0,11,0,11,0
+ASV10355,Bacteria,Actinomycetota,Actinobacteria,PeM15,PeM15_Unclassified,PeM15_Unclassified,0,0,40,0,0
+ASV10420,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Agathobacter,0,0,0,22,3
+ASV1047,Bacteria,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,Rhodococcus,216,224,406,0,21
+ASV10619,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Thermotaleaceae,Salimesophilobacter,0,28,0,0,0
+ASV1062,Bacteria,Patescibacteria,Saccharimonadia,Saccharimonadales,YM_S32_TM7_50_20,YM_S32_TM7_50_20_Unclassified,117,74,51,373,0
+ASV1069,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Microbacterium,195,279,110,45,2
+ASV1071,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Pelotomaculaceae,Cryptanaerobacter,61,63,19,144,0
+ASV1082,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Anaerotaenia,28,155,10,130,0
+ASV10839,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Phytohabitans,27,3,0,0,0
+ASV10840,Bacteria,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,Smaragdicoccus,27,2,12,6,0
+ASV10904,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,UCG-005,0,0,0,0,35
+ASV1097,Bacteria,Bacillota,Clostridia,Incertae Sedis,Incertae Sedis,Lutispora,145,429,105,173,0
+ASV11,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Anaeromicropila,0,49,0,12,9067
+ASV110,Bacteria,Pseudomonadota,Alphaproteobacteria,Defluviicoccales,Defluviicoccaceae,Defluviicoccus,52,1833,792,160,0
+ASV11065,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Lachnotalea,0,0,20,3,0
+ASV11114,Bacteria,Pseudomonadota,Alphaproteobacteria,Micavibrionales,Micavibrionaceae,Micavibrionaceae_Unclassified,16,10,0,69,0
+ASV11123,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Aurantimonas,0,0,0,20,0
+ASV11131,Bacteria,Pseudomonadota,Alphaproteobacteria,Rickettsiales,AB1,AB1_Unclassified,4,0,17,35,0
+ASV11210,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcales-Tissierellales_Unclassified,Peptostreptococcales-Tissierellales_Unclassified,54,89,28,28,23
+ASV11214,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Allokutzneria,22,0,22,0,0
+ASV11232,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,FFCH5858,19,0,0,0,0
+ASV11272,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Dermabacteraceae,Brachybacterium,0,0,0,0,31
+ASV1132,Bacteria,Planctomycetota,Phycisphaerae,Tepidisphaerales,Tepidisphaerales_Unclassified,Tepidisphaerales_Unclassified,371,321,63,83,0
+ASV1133,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,Aridibacter,181,427,137,0,0
+ASV11331,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Ornithinimicrobium,7,8,11,0,14
+ASV11334,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Demequinaceae,Demequina,0,15,18,0,6
+ASV11376,Bacteria,Cyanobacteriota,Cyanobacteriia,Limnotrichales,Limnotrichaceae,Limnothrix,0,19,0,0,0
+ASV11458,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Thermocatellispora,13,0,19,0,0
+ASV1147,Bacteria,Actinomycetota,Actinobacteria,Euzebyales,Euzebyaceae,Euzebyaceae_Unclassified,276,605,36,0,0
+ASV115,Bacteria,Bacillota,Clostridia,Eubacteriales,Alkalibacteraceae,Alkalibaculum,6,6,0,0,1740
+ASV1150,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Croceibacterium,281,259,143,423,16
+ASV11507,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Nakamurellaceae,Vallicoccus,9,0,0,19,0
+ASV1154,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Cylindrospermum PMC238.04,0,245,0,0,0
+ASV11624,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Rhizorhapis,18,5,0,0,0
+ASV11677,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Fischerella PCC-9339,25,0,0,0,0
+ASV11698,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,FFCH7168,91,36,26,0,0
+ASV1175,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Afipia,0,0,0,224,0
+ASV11782,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Microcella,0,18,0,0,0
+ASV11833,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Sphaerospermopsis BCCUSP55,0,36,0,0,0
+ASV11976,Bacteria,Bacillota,Desulfotomaculia,Ammonifexales,Ammonificaceae,Ammonificaceae_Unclassified,0,11,0,18,0
+ASV1198,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,Hyphomicrobiales Incertae Sedis_Unclassified,37,313,15,0,0
+ASV120,Bacteria,Bacillota,Clostridia,Caldicoprobacterales,Caldicoprobacteraceae,Caldicoprobacter,661,1374,176,423,0
+ASV1203,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Actinocatenispora,0,0,0,238,0
+ASV1205,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Ellin6055,294,319,132,173,0
+ASV12093,Bacteria,Bacillota,Thermoanaerobacteria,Thermoanaerobacterales,Thermoanaerobacteraceae,Brockia,12,0,0,5,0
+ASV12105,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Thermobispora,27,4,0,0,0
+ASV12121,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Methylobacterium,52,37,21,0,0
+ASV1214,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculaceae,Desulfotomaculum,77,278,9,68,0
+ASV12167,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,Pelagibacterium,0,0,0,0,17
+ASV122,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Ensifer,912,1205,258,8,0
+ASV12262,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,Magnetospirillum,0,29,3,5,0
+ASV1227,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Paracoccus,12,38,165,9,100
+ASV1232,Bacteria,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,Kineosporiaceae_Unclassified,120,94,66,0,0
+ASV1245,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Dactylosporangium,173,244,132,10,0
+ASV12494,Bacteria,Patescibacteria,WWE3,WWE3_Unclassified,WWE3_Unclassified,WWE3_Unclassified,18,0,0,0,0
+ASV125,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Occallatibacter,0,0,0,2001,0
+ASV12558,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Anaerovoracaceae,Anaerovoracaceae_Unclassified,19,8,0,2,5
+ASV12600,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Thermasporomyces,16,0,0,0,0
+ASV1267,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Iamiaceae,Aquihabitans,293,259,125,310,26
+ASV12717,Bacteria,Patescibacteria,Patescibacteria_Unclassified,Patescibacteria_Unclassified,Patescibacteria_Unclassified,Patescibacteria_Unclassified,15,34,4,13,0
+ASV12860,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,[Eubacterium] tenue group,4,3,28,0,0
+ASV1294,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Agrobacterium,38,219,0,0,0
+ASV1308,Bacteria,Planctomycetota,Planctomycetes,Planctomycetes_Unclassified,Planctomycetes_Unclassified,Planctomycetes_Unclassified,392,389,536,21,3
+ASV13133,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Oscillatoriaceae,Oscillatoria PCC-10802,20,0,0,0,0
+ASV13137,Bacteria,Acidobacteriota,Acidobacteriota_Unclassified,Acidobacteriota_Unclassified,Acidobacteriota_Unclassified,Acidobacteriota_Unclassified,75,79,51,23,0
+ASV13164,Bacteria,Bacillota,Clostridia,Christensenellales,Christensenellaceae,Christensenellaceae R-7 group,0,51,0,41,17
+ASV133,Bacteria,Pseudomonadota,Alphaproteobacteria,Tistrellales,Geminicoccaceae,Geminicoccaceae_Unclassified,1989,2884,3606,42,0
+ASV13319,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Limnolyngbya CHAB4449,0,15,0,0,0
+ASV13321,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Phormidiaceae,Planktothrix NIVA-CYA 15,3,37,0,0,0
+ASV1333,Bacteria,Acidobacteriota,Acidobacteriae,PAUC26f,PAUC26f_Unclassified,PAUC26f_Unclassified,0,0,59,300,0
+ASV1339,Bacteria,Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,Acidimicrobiaceae_Unclassified,385,677,208,445,5
+ASV134,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,UTCFX1,2474,6044,999,0,0
+ASV13454,Bacteria,Acidobacteriota,Subgroup 20,Subgroup 20_Unclassified,Subgroup 20_Unclassified,Subgroup 20_Unclassified,9,5,18,0,0
+ASV13473,Bacteria,Chloroflexota,Chloroflexia,Chloroflexia_Unclassified,Chloroflexia_Unclassified,Chloroflexia_Unclassified,24,22,12,17,0
+ASV1349,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Sporichthyaceae,Sporichthyaceae_Unclassified,264,22,66,169,0
+ASV135,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,Ilumatobacteraceae_Unclassified,268,417,212,1190,0
+ASV13517,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidiphilium,0,0,0,15,0
+ASV13544,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Asticcacaulis,0,0,0,37,0
+ASV13552,Bacteria,WS4,WS4_Unclassified,WS4_Unclassified,WS4_Unclassified,WS4_Unclassified,0,36,0,44,0
+ASV1356,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Promicromonosporaceae,Isoptericola,154,167,21,0,0
+ASV1357,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Labraceae,Labrys,86,74,45,210,0
+ASV13650,Bacteria,Actinomycetota,Actinobacteria,Nitriliruptorales,Nitriliruptoraceae,Nitriliruptoraceae_Unclassified,14,0,0,0,0
+ASV13667,Bacteria,Fusobacteriota,Fusobacteriia,Fusobacteriales,Fusobacteriaceae,Fusobacterium,14,0,0,0,0
+ASV13691,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,DSSF69,26,13,0,0,0
+ASV137,Bacteria,Chloroflexota,KD4-96,KD4-96_Unclassified,KD4-96_Unclassified,KD4-96_Unclassified,2501,2768,1000,1267,0
+ASV13762,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,Raineyella,0,0,0,0,14
+ASV13879,Bacteria,Pseudomonadota,Alphaproteobacteria,Puniceispirillales,Puniceispirillales Incertae Sedis,Constrictibacter,5,18,8,0,0
+ASV13906,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Brevundimonas,8,14,0,14,0
+ASV13926,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Oscillatoriaceae,Oscillatoria PCC-6304,0,23,0,0,0
+ASV1393,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Coleofasciculaceae,Microcoleus Es-Yyy1400,164,175,4,0,0
+ASV1394,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Cyanobacteriales_Unclassified,Cyanobacteriales_Unclassified,205,531,0,0,0
+ASV140,Bacteria,Pseudomonadota,Alphaproteobacteria,Elsterales,Elsterales_Unclassified,Elsterales_Unclassified,851,622,361,3102,0
+ASV14004,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Lapillicoccus,0,0,14,0,0
+ASV14008,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Faecalibacterium,0,10,14,0,0
+ASV141,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,Propionibacteriaceae_Unclassified,1380,1583,174,16,5
+ASV1411,Bacteria,Bacillota,Thermacetogenia,Thermacetogeniales,Thermacetogeniaceae,Syntrophaceticus,44,8,0,218,0
+ASV14132,Bacteria,Chloroflexota,Chloroflexia,Thermomicrobiales,Thermomicrobiaceae,Thermomicrobiaceae_Unclassified,6,8,0,81,0
+ASV14136,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Falsirhodobacter,0,0,0,14,0
+ASV1415,Bacteria,Patescibacteria,Saccharimonadia,Saccharimonadales,WWH38,WWH38_Unclassified,18,13,0,306,0
+ASV14284,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Thermocrispum,13,0,0,0,0
+ASV143,Bacteria,Pseudomonadota,Alphaproteobacteria,Alphaproteobacteria_Unclassified,Alphaproteobacteria_Unclassified,Alphaproteobacteria_Unclassified,2732,2918,1539,2201,0
+ASV14343,Bacteria,Cyanobacteriota,Cyanobacteriia,Phormidesmiales,Nodosilineaceae,Nodosilineaceae_Unclassified,13,0,0,0,0
+ASV14344,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,EcFYyy-200,14,0,6,0,0
+ASV14376,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,UCG-001,0,0,0,0,13
+ASV14389,Bacteria,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,CL500-3,8,13,3,0,0
+ASV144,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Marmoricola,631,1926,373,22,0
+ASV14434,Bacteria,Patescibacteria,Parcubacteria,Candidatus Campbellbacteria,Candidatus Campbellbacteria_Unclassified,Candidatus Campbellbacteria_Unclassified,0,25,9,7,0
+ASV14495,Bacteria,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,Kineosporia,0,13,5,0,0
+ASV145,Bacteria,Actinomycetota,MB-A2-108,MB-A2-108_Unclassified,MB-A2-108_Unclassified,MB-A2-108_Unclassified,5421,2275,2025,0,0
+ASV1463,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Nostocaceae_Unclassified,53,637,4,0,0
+ASV14810,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Methylovirgula,0,0,0,23,0
+ASV14813,Bacteria,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacterales_Unclassified,Lysobacterales_Unclassified,6,15,0,29,0
+ASV14819,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Inquilinaceae,Inquilinus,0,0,0,25,0
+ASV1485,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Roseicella,153,331,115,19,4
+ASV14898,Bacteria,Patescibacteria,Parcubacteria,Candidatus Lloydbacteria,Candidatus Lloydbacteria_Unclassified,Candidatus Lloydbacteria_Unclassified,12,20,0,0,0
+ASV1491,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Proteiniboraceae,Proteiniborus,88,100,44,110,0
+ASV14966,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Parvularculaceae,Amphiplicatus,12,0,8,0,0
+ASV15020,Bacteria,Actinomycetota,Actinobacteria,FFCH16263,FFCH16263_Unclassified,FFCH16263_Unclassified,19,6,15,0,0
+ASV15067,Bacteria,Actinomycetota,Actinobacteria,Bifidobacteriales,Bifidobacteriaceae,Neoscardovia,0,0,0,0,16
+ASV15070,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Anaerobutyricum,0,0,0,0,23
+ASV15077,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Caproiciproducens,0,4,0,10,12
+ASV15105,Bacteria,Planctomycetota,Phycisphaerae,Tepidisphaerales,Tepidisphaeraceae,Tepidisphaeraceae_Unclassified,16,22,0,11,0
+ASV15138,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Geothermomicrobium,3,21,0,0,0
+ASV1517,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Koribacteraceae,Candidatus Koribacter,38,264,5,32,0
+ASV1520,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Mycoplana,57,99,15,0,0
+ASV15229,Bacteria,Pseudomonadota,Gammaproteobacteria,Steroidobacterales,Steroidobacteraceae,Povalibacter,200,193,278,75,0
+ASV15236,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,NK4A214 group,9,12,0,10,3
+ASV15304,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Microcystaceae,Microcystaceae_Unclassified,0,16,0,0,0
+ASV1538,Bacteria,Bacillota,Dethiobacteria,Dethiobacterales,Dethiobacteraceae,Dethiobacter,180,161,11,51,0
+ASV15563,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Roseiarcus,0,0,0,12,0
+ASV15565,Bacteria,Pseudomonadota,Alphaproteobacteria,Caedibacterales,Caedibacteraceae,Candidatus Nucleicultrix,0,0,0,12,0
+ASV15567,Bacteria,Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,Candidatus Finniella,0,0,0,16,0
+ASV1571,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,Blastocatellaceae_Unclassified,612,616,411,58,7
+ASV15732,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Shuttleworthia,11,0,0,0,0
+ASV15783,Bacteria,Actinomycetota,Coriobacteriia,Coriobacteriales,Atopobiaceae,Lancefieldella,11,0,0,0,0
+ASV1582,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae,Herpetosiphon,151,536,13,2,0
+ASV15821,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Cyanobacteriales Incertae Sedis,Phormidium SAG 81.79,5,6,0,0,0
+ASV15845,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Natronincolaceae,Clostridium aceticum group,11,0,0,0,0
+ASV15858,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Ornithinicoccus,0,0,0,0,11
+ASV15875,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Roseiflexaceae,Roseiflexus,13,11,0,0,0
+ASV1590,Bacteria,Bacillota,Clostridia,Incertae Sedis,Gracilibacteraceae,Gracilibacter,265,581,165,363,0
+ASV15945,Bacteria,Patescibacteria,Parcubacteria,Candidatus Jorgensenbacteria,Candidatus Jorgensenbacteria_Unclassified,Candidatus Jorgensenbacteria_Unclassified,0,11,3,0,0
+ASV1598,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Promicromonosporaceae,Cellulosimicrobium,84,99,33,6,0
+ASV16,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Anaerocolumna,46,98,33,242,5286
+ASV1600,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Aminobacter,67,144,47,0,20
+ASV1602,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Thermostaphylospora,221,91,26,0,0
+ASV16047,Bacteria,Bacillota,Clostridia,Clostridia vadinBB60 group,Clostridia vadinBB60 group_Unclassified,Clostridia vadinBB60 group_Unclassified,18,40,0,16,15
+ASV1610,Bacteria,Patescibacteria,Parcubacteria,Candidatus Nomurabacteria,Candidatus Nomurabacteria_Unclassified,Candidatus Nomurabacteria_Unclassified,32,24,25,361,0
+ASV16111,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Leptolyngbya,0,15,0,0,0
+ASV1615,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Lachnospiraceae UCG-007,32,155,64,73,0
+ASV1625,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Phenylobacterium,103,234,223,122,0
+ASV163,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Acidobacteriaceae (Subgroup 1)_Unclassified,28,8,3,4327,0
+ASV1631,Bacteria,Cyanobacteriota,Vampirivibrionia,Obscuribacterales,Obscuribacteraceae,Obscuribacteraceae_Unclassified,37,23,52,490,0
+ASV1639,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Paracoccaceae_Unclassified,208,391,105,7,20
+ASV1645,Bacteria,Pseudomonadota,Alphaproteobacteria,Micavibrionales,Micavibrionales_Unclassified,Micavibrionales_Unclassified,16,0,8,335,0
+ASV1653,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingoaurantiacus,111,163,0,0,0
+ASV16597,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Brucella,16,0,0,0,0
+ASV16600,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Methylorubrum,10,0,0,0,0
+ASV1665,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Anaerotruncus,0,0,0,0,162
+ASV1667,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Actinoplanes,161,344,203,3,0
+ASV16710,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Anaerovoracaceae,Family XIII AD3011 group,0,0,0,0,10
+ASV16713,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Anaerovoracaceae,Mogibacterium,0,0,0,0,10
+ASV16770,Bacteria,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,Pseudobdellovibrio,0,25,2,7,0
+ASV1678,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Anaerovoracaceae,Aminipila,0,13,0,0,155
+ASV16907,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Qipengyuania,0,14,0,0,0
+ASV1698,Bacteria,Chloroflexota,Anaerolineae,Aggregatilineales,Aggregatilineales_Unclassified,Aggregatilineales_Unclassified,607,739,127,0,0
+ASV17001,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Nodularia PCC-9350,0,10,0,0,0
+ASV17074,Bacteria,Cyanobacteriota,Vampirivibrionia,Vampirovibrionales,Vampirovibrionaceae,Vampirovibrionaceae_Unclassified,4,0,10,0,0
+ASV17161,Bacteria,Acidobacteriota,Thermoanaerobaculia,Thermoanaerobaculales,Thermoanaerobaculaceae,Thermoanaerobaculaceae_Unclassified,0,13,10,0,0
+ASV17295,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Methyloligellaceae,Methyloligella,0,0,0,24,0
+ASV17353,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,Oscillochloris,9,0,0,0,0
+ASV17511,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,Keratinibaculum,11,0,0,0,0
+ASV17548,Bacteria,Pseudomonadota,Alphaproteobacteria,Rickettsiales,Rickettsiales_Unclassified,Rickettsiales_Unclassified,5,9,0,0,0
+ASV1763,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Oscillospiraceae_Unclassified,171,511,72,556,0
+ASV1765,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,Azospirillum,137,407,64,3,0
+ASV17697,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Cellulomonadaceae,Pseudactinotalea,0,0,0,0,9
+ASV1774,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichaceae,IMCC26207,33,71,3,151,10
+ASV1780,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Papillibacter,81,322,37,59,3
+ASV17883,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Sporichthyaceae,Longivirga,0,9,0,0,0
+ASV17911,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Asaccharospora,27,31,7,0,5
+ASV1813,Bacteria,Chloroflexota,Chloroflexia,Kallotenuales,AKIW781,AKIW781_Unclassified,919,935,194,75,0
+ASV18151,Bacteria,Patescibacteria,Gracilibacteria,Candidatus Peribacteria,Candidatus Peribacteria_Unclassified,Candidatus Peribacteria_Unclassified,9,7,16,6,0
+ASV18167,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Planobispora,0,3,9,0,0
+ASV1817,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Rhizobiaceae_Unclassified,142,302,69,633,28
+ASV1827,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Nostoc PCC-7524,48,217,0,0,0
+ASV1835,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Methyloligellaceae,Methyloceanibacter,180,154,204,19,0
+ASV18351,Bacteria,Ignavibacteriota,Ignavibacteria,Ignavibacteriales,Ignavibacteriales_Unclassified,Ignavibacteriales_Unclassified,0,0,0,31,0
+ASV18364,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Zhengella,0,0,0,11,0
+ASV18394,Bacteria,Patescibacteria,Gracilibacteria,Absconditabacteriales (SR1),Absconditabacteriales (SR1)_Unclassified,Absconditabacteriales (SR1)_Unclassified,0,0,2,9,0
+ASV18398,Bacteria,Acidobacteriota,Acidobacteriae,OPB3,OPB3_Unclassified,OPB3_Unclassified,6,16,4,9,0
+ASV184,Bacteria,Chloroflexota,Chloroflexia,Kallotenuales,Kallotenuaceae,Kallotenue,346,1406,40,0,0
+ASV1840,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Nostoc BDU-40302,0,145,0,0,0
+ASV18412,Bacteria,Pseudomonadota,Alphaproteobacteria,Parvibaculales,Parvibaculaceae,Parvibaculum,0,0,0,9,0
+ASV18417,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Acidipila,3,0,0,47,0
+ASV18482,Bacteria,Patescibacteria,Gracilibacteria,Gracilibacteria_Unclassified,Gracilibacteria_Unclassified,Gracilibacteria_Unclassified,7,10,0,0,0
+ASV1865,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Lachnoclostridium,95,79,23,9,0
+ASV1869,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Limibaculum,394,183,148,0,0
+ASV187,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Micromonospora,283,654,511,588,1
+ASV18827,Bacteria,Fusobacteriota,Fusobacteriia,Fusobacteriales,Leptotrichiaceae,Leptotrichia,0,0,0,0,8
+ASV18834,Bacteria,Patescibacteria,Saccharimonadia,Saccharimonadales,Saccharimonadaceae,Candidatus Saccharimonas,0,0,4,4,12
+ASV18836,Bacteria,Actinomycetota,Actinobacteria,Bifidobacteriales,Bifidobacteriaceae,Alloscardovia,0,0,0,0,8
+ASV1887,Bacteria,Bacillota,Clostridia,Oscillospirales,[Eubacterium] coprostanoligenes group,[Eubacterium] coprostanoligenes group_Unclassified,3,6,0,0,139
+ASV1894,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Hephaestia,0,4,0,139,0
+ASV19054,Bacteria,Thermodesulfobacteriota,Desulfuromonadia,Geobacterales,Geobacteraceae,Geobacter,0,23,0,0,0
+ASV191,Bacteria,Pseudomonadota,Alphaproteobacteria,Incertae Sedis,Incertae Sedis,Hypericibacter,0,0,5,1708,0
+ASV19106,Bacteria,Pseudomonadota,Alphaproteobacteria,Kiloniellales,Kiloniellaceae,Tagaea,0,8,0,0,0
+ASV19216,Bacteria,Gemmatimonadota,Gemmatimonadota_Unclassified,Gemmatimonadota_Unclassified,Gemmatimonadota_Unclassified,Gemmatimonadota_Unclassified,38,33,17,14,0
+ASV19246,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Ancylothrix 8PC,0,8,0,0,0
+ASV19247,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Calenema,9,27,0,0,0
+ASV19249,Bacteria,Patescibacteria,Kazania,Kazania_Unclassified,Kazania_Unclassified,Kazania_Unclassified,10,22,9,0,0
+ASV19281,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospirales_Unclassified,Oscillospirales_Unclassified,3,21,4,11,0
+ASV19282,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Candidatus Soleaferrea,0,8,2,8,0
+ASV19448,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Methylosinus,0,0,8,0,0
+ASV1952,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Krasilnikovia,130,20,190,3,0
+ASV19565,Bacteria,Patescibacteria,Microgenomatia,Microgenomatia_Unclassified,Microgenomatia_Unclassified,Microgenomatia_Unclassified,0,0,0,8,0
+ASV19663,Bacteria,Pseudomonadota,Alphaproteobacteria,Ferrovibrionales,Ferrovibrionales_Unclassified,Ferrovibrionales_Unclassified,0,4,0,8,0
+ASV197,Bacteria,Chloroflexota,Chloroflexia,Thermomicrobiales,JG30-KF-CM45,JG30-KF-CM45_Unclassified,4275,2662,2405,2179,405
+ASV19736,Bacteria,Bacillota,Clostridia,Oscillospirales,Ethanoligenenaceae,Ethanoligenenaceae_Unclassified,0,5,0,14,0
+ASV19774,Bacteria,Actinomycetota,Coriobacteriia,Coriobacteriales,Coriobacteriales_Unclassified,Coriobacteriales_Unclassified,7,7,0,0,0
+ASV19860,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Lihuaxuella,7,0,0,4,0
+ASV1989,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Pseudobacteroides,0,71,16,278,0
+ASV1994,Bacteria,Armatimonadota,Fimbriimonadia,Fimbriimonadales,Fimbriimonadaceae,Fimbriimonadaceae_Unclassified,229,460,54,107,0
+ASV2,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Lachnospiraceae_Unclassified,409,1255,471,680,67802
+ASV20085,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Promicromonosporaceae,Promicromonosporaceae_Unclassified,8,14,0,0,0
+ASV20249,Bacteria,Bacillota,Clostridia,Oscillospirales,Butyricicoccaceae,Agathobaculum,0,0,0,0,7
+ASV205,Bacteria,Pseudomonadota,Alphaproteobacteria,Dongiales,Dongiaceae,Dongia,985,279,1041,949,0
+ASV20521,Bacteria,Patescibacteria,CPR2,CPR2_Unclassified,CPR2_Unclassified,CPR2_Unclassified,0,17,0,0,0
+ASV20529,Bacteria,Bacillota,Clostridia,Oscillospirales,Ethanoligenenaceae,Acetanaerobacterium,0,7,0,2,0
+ASV2056,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,Blastocatella,217,616,72,0,0
+ASV2058,Bacteria,Chloroflexota,Anaerolineae,Aggregatilineales,A4b,OLB13,98,298,35,0,0
+ASV2059,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Blautia,44,63,21,8,0
+ASV206,Bacteria,Chloroflexota,Chloroflexia,Thermomicrobiales,AKYG1722,AKYG1722_Unclassified,1647,1838,1328,699,0
+ASV20609,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Dankookia,0,7,0,0,0
+ASV20619,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Gemmobacter,0,7,0,0,0
+ASV2068,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexales_Unclassified,Chloroflexales_Unclassified,67,170,11,0,0
+ASV20727,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Nostoc PCC-8976,0,7,0,0,0
+ASV2078,Bacteria,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,Zavarzinella,73,31,112,0,0
+ASV20786,Bacteria,Chloroflexota,P2-11E,P2-11E_Unclassified,P2-11E_Unclassified,P2-11E_Unclassified,3,7,0,0,0
+ASV2084,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Sinomonas,122,72,0,0,0
+ASV210,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,Devosiaceae_Unclassified,119,328,67,915,0
+ASV21220,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,Antricoccus,0,0,0,7,0
+ASV2128,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,JGI 0001001-H03,199,240,15,0,0
+ASV21280,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Stappiaceae,Agaricicola,0,0,0,7,0
+ASV21291,Bacteria,Pseudomonadota,Alphaproteobacteria,Holosporales,Holosporaceae,Candidatus Bealeia,0,0,0,7,0
+ASV21297,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidisphaera,0,0,0,7,0
+ASV2130,Bacteria,Acidobacteriota,Acidobacteriae,Elev-16S-1166,Incertae Sedis,WY65,208,214,87,0,0
+ASV21365,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Paracidobacterium,0,0,0,18,0
+ASV21371,Bacteria,Pseudomonadota,Alphaproteobacteria,Micropepsales,Micropepsaceae,Rhizomicrobium,0,0,0,19,0
+ASV214,Bacteria,Chloroflexota,OLB14,OLB14_Unclassified,OLB14_Unclassified,OLB14_Unclassified,588,560,286,1935,0
+ASV21405,Bacteria,Chloroflexota,N9D0,N9D0_Unclassified,N9D0_Unclassified,N9D0_Unclassified,24,12,4,0,0
+ASV21443,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacterales_Unclassified,Caulobacterales_Unclassified,6,0,3,0,0
+ASV21575,Bacteria,Patescibacteria,Parcubacteria,GWA2-38-13b,GWA2-38-13b_Unclassified,GWA2-38-13b_Unclassified,8,0,5,0,0
+ASV2172,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Longimycelium,0,0,0,131,0
+ASV21764,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Lachnospiraceae NK4A136 group,6,0,0,0,0
+ASV2179,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,UCG-012,83,61,9,129,0
+ASV218,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Paeniclostridium,58,65,548,42,46
+ASV22068,Bacteria,Cyanobacteriota,Cyanobacteriia,Phormidesmiales,Nodosilineaceae,Nodosilinea PCC-7104,6,0,0,0,0
+ASV221,Bacteria,Chloroflexota,Dehalococcoidia,S085,S085_Unclassified,S085_Unclassified,1711,1476,1200,1779,0
+ASV2213,Bacteria,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Xiphinematobacteraceae,Candidatus Xiphinematobacter,60,14,66,39,0
+ASV22160,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,Mariniluteicoccus,0,0,0,0,6
+ASV22161,Bacteria,Bacillota,Bacilli,Lactobacillales,Lactobacillales_Unclassified,Lactobacillales_Unclassified,0,0,0,0,80
+ASV22164,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Wenxinia,0,0,0,0,6
+ASV22176,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Tetrasphaera,0,0,0,0,6
+ASV22190,Bacteria,Verrucomicrobiota,Lentisphaeria,Victivallales,Victivallaceae,Victivallaceae_Unclassified,0,0,0,0,6
+ASV22355,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriales_Unclassified,Propionibacteriales_Unclassified,8,9,5,0,0
+ASV2245,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Roseomonas,212,309,49,11,0
+ASV2246,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculales Incertae Sedis,Desulfotomaculales Incertae Sedis_Unclassified,86,115,0,111,0
+ASV22472,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,Thermanaerothrix,0,6,0,0,0
+ASV22528,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Fischerella CENA298,0,6,0,0,0
+ASV2260,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Granulicella,0,0,0,119,0
+ASV22699,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,Telmatospirillum,0,6,0,0,0
+ASV22720,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Salinarimonas,0,6,0,0,0
+ASV22728,Bacteria,Fibrobacterota,Chitinivibrionia,Chitinivibrionales,Chitinispirillaceae,Chitinispirillaceae_Unclassified,3,15,10,0,0
+ASV22765,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,Desertibacter,8,19,0,4,0
+ASV22952,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Roseiflexaceae,Kouleothrix,22,22,2,0,0
+ASV23,Bacteria,Acidobacteriota,Acidobacteriae,Solibacterales,Solibacteraceae,Candidatus Solibacter,582,1612,1088,6537,0
+ASV23014,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Hydrogenoanaerobacterium,0,6,0,13,0
+ASV2329,Bacteria,Acidobacteriota,Subgroup 21,Subgroup 21_Unclassified,Subgroup 21_Unclassified,Subgroup 21_Unclassified,15,301,3,21,0
+ASV2334,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Rhodovastum,0,0,0,210,0
+ASV234,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Hyphomonadaceae,SWB02,825,708,606,195,4
+ASV23423,Bacteria,Pseudomonadota,Alphaproteobacteria,Rickettsiales,SM1B06,SM1B06_Unclassified,0,0,6,0,0
+ASV23495,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingobium,3,2,0,11,3
+ASV2357,Bacteria,Pseudomonadota,Alphaproteobacteria,Rickettsiales,SM2D12,SM2D12_Unclassified,25,0,7,298,0
+ASV23576,Bacteria,Bacillota,Clostridia,Clostridia UCG-014,Clostridia UCG-014_Unclassified,Clostridia UCG-014_Unclassified,6,0,4,6,10
+ASV23587,Bacteria,Pseudomonadota,Alphaproteobacteria,Rickettsiales,Rickettsiaceae,Rickettsiaceae_Unclassified,3,0,0,6,0
+ASV2362,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Rhodospirillaceae,Rhodospirillaceae_Unclassified,28,40,43,561,0
+ASV2377,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Phormidiaceae,Phormidiaceae_Unclassified,23,233,0,0,0
+ASV238,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,Tissierella,41,29,24,27,1768
+ASV23896,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Promicromonosporaceae,Antribacter,9,0,0,0,0
+ASV2392,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Nitratireductor,7,90,15,0,6
+ASV23941,Bacteria,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,Candidatus Anammoximicrobium,5,6,6,4,0
+ASV24,Bacteria,Actinomycetota,Acidimicrobiia,Actinomarinales,Actinomarinales_Unclassified,Actinomarinales_Unclassified,3889,2033,6030,0,0
+ASV240,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Mesorhizobium,533,354,338,767,0
+ASV2402,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Acrocarpospora,20,0,112,0,0
+ASV24102,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhodobiaceae,Afifella,5,0,4,0,0
+ASV2434,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Caldisalinibacteraceae,Brassicibacter,177,82,30,21,0
+ASV244,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Actinopolymorpha,42,53,0,1078,0
+ASV24450,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculaceae,Desulfofalx,5,0,0,0,0
+ASV246,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Thermoflavimicrobium,332,382,126,319,0
+ASV247,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Anaerosporobacter,9,45,35,29,694
+ASV24754,Bacteria,Acidobacteriota,Acidobacteriae,Subgroup 12,Subgroup 12_Unclassified,Subgroup 12_Unclassified,5,3,0,0,0
+ASV24920,Bacteria,Actinomycetota,Actinobacteria,Euzebyales,Euzebyaceae,Euzebya,5,0,0,0,0
+ASV25,Bacteria,Planctomycetota,Phycisphaerae,Tepidisphaerales,WD2101 soil group,WD2101 soil group_Unclassified,2148,2879,1463,8480,0
+ASV25172,Bacteria,Armatimonadota,Fimbriimonadia,Fimbriimonadales,Fimbriimonadales_Unclassified,Fimbriimonadales_Unclassified,5,0,0,0,0
+ASV25236,Bacteria,Bacillota,Bacilli,Lactobacillales,Lactobacillaceae,Agrilactobacillus,0,0,0,0,31
+ASV25251,Bacteria,Cyanobacteriota,Vampirivibrionia,Gastranaerophilales,Gastranaerophilaceae,CAG-196,0,0,0,0,5
+ASV2526,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillales Incertae Sedis,Stella,7,2,13,123,0
+ASV25307,Bacteria,Patescibacteria,Microgenomatia,Candidatus Woesebacteria,Candidatus Woesebacteria_Unclassified,Candidatus Woesebacteria_Unclassified,3,9,0,5,0
+ASV2536,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Rhizobium,73,110,106,31,0
+ASV2540,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Thermoclostridium,91,79,4,265,0
+ASV2565,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichaceae,Microtrichaceae_Unclassified,99,113,90,58,0
+ASV2569,Bacteria,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,Peterkaempfera,0,105,2,0,0
+ASV25782,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Cellulosibacter,5,19,0,14,0
+ASV2579,Bacteria,Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,Bryobacteraceae_Unclassified,27,36,21,105,0
+ASV258,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Frankiales_Unclassified,Frankiales_Unclassified,539,589,229,1563,0
+ASV25815,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,OLB17,0,8,4,0,0
+ASV2582,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Peptostreptococcaceae_Unclassified,45,155,43,0,10
+ASV25920,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,Thermomarinilinea,0,5,0,0,0
+ASV260,Bacteria,Patescibacteria,Saccharimonadia,Saccharimonadales,LWQ8,LWQ8_Unclassified,80,349,102,2984,0
+ASV26083,Bacteria,Bacillota,Clostridia,Incertae Sedis,Incertae Sedis_Unclassified,Incertae Sedis_Unclassified,0,10,0,0,0
+ASV2620,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,Deserticella,45,69,0,0,0
+ASV2629,Bacteria,Bacillota,Clostridia,Clostridiales,Caloramatoraceae,Fonticella,56,644,48,100,0
+ASV26293,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Lachnospiraceae AC2044 group,0,5,0,0,0
+ASV2635,Bacteria,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,Mariniblastus,145,160,193,25,0
+ASV2648,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Aeromicrobium,141,93,34,19,0
+ASV265,Bacteria,Pseudomonadota,Alphaproteobacteria,Reyranellales,Reyranellaceae,Reyranella,514,188,534,1485,0
+ASV2660,Bacteria,Bacillota,Limnochordia,Limnochordales,Limnochordales_Unclassified,Limnochordales_Unclassified,55,24,12,171,0
+ASV2663,Bacteria,Chloroflexota,Chloroflexota_Unclassified,Chloroflexota_Unclassified,Chloroflexota_Unclassified,Chloroflexota_Unclassified,562,591,143,282,0
+ASV26630,Bacteria,Myxococcota,Polyangiia,Nannocystales,Nannocystaceae,Plesiocystis,0,5,0,0,0
+ASV2669,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Rubellimicrobium,184,458,41,6,0
+ASV2675,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,Anaerolinea,18,1142,132,3,0
+ASV268,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Rhizorhabdus,491,174,26,90,0
+ASV26845,Bacteria,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,Algisphaera,0,0,5,0,0
+ASV2693,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Risungbinella,45,8,47,0,0
+ASV2706,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Terrisporobacter,19,133,141,27,0
+ASV2715,Bacteria,Acidobacteriota,Acidobacteriae,Acidobacteriae_Unclassified,Acidobacteriae_Unclassified,Acidobacteriae_Unclassified,256,257,134,328,0
+ASV2728,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,CL500-29 marine group,36,169,7,42,0
+ASV2731,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Shimazuella,91,233,152,16,0
+ASV27318,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,GWD2-49-16,0,0,5,0,0
+ASV27543,Bacteria,Patescibacteria,Dojkabacteria,Dojkabacteria_Unclassified,Dojkabacteria_Unclassified,Dojkabacteria_Unclassified,0,2,5,0,0
+ASV2776,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Cellulosilyticum,49,320,133,15,0
+ASV27837,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingopyxis,0,0,0,5,0
+ASV27870,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Kineothrix,0,0,0,5,0
+ASV27915,Bacteria,Bacillota,Clostridia,Clostridiales,Clostridiaceae,Clostridiaceae_Unclassified,7,0,0,13,0
+ASV27917,Bacteria,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,P3OB-51,0,0,0,5,0
+ASV28060,Bacteria,Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,Paracaedibacteraceae_Unclassified,0,0,0,10,0
+ASV2808,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingomonadaceae_Unclassified,247,157,110,127,0
+ASV28083,Bacteria,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Erwiniaceae,Erwiniaceae_Unclassified,0,0,0,5,0
+ASV28218,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Edaphobacter,0,0,0,10,0
+ASV28492,Bacteria,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,Telmatocola,4,0,3,0,0
+ASV28526,Bacteria,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,Bythopirellula,16,14,13,0,0
+ASV286,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Leptolyngbyaceae_Unclassified,140,989,0,0,0
+ASV2912,Bacteria,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,Phycisphaeraceae_Unclassified,41,79,60,507,0
+ASV293,Bacteria,Chloroflexota,Anaerolineae,Aggregatilineales,A4b,A4b_Unclassified,3165,4723,1184,708,0
+ASV29328,Bacteria,Bacillota,Bacilli,Bacillales,Planococcaceae,Kurthia,25,13,2,4,0
+ASV29402,Bacteria,Patescibacteria,Gracilibacteria,Candidatus Abawacabacteria,Candidatus Abawacabacteria_Unclassified,Candidatus Abawacabacteria_Unclassified,4,2,0,0,0
+ASV2951,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Coleofasciculaceae,Coleofasciculaceae_Unclassified,18,95,0,0,0
+ASV29834,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Tsuneonella,4,0,0,0,0
+ASV29868,Bacteria,Chlamydiota,Chlamydiia,Chlamydiales,Parachlamydiaceae,Candidatus Metachlamydia,4,6,5,0,0
+ASV3008,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Intrasporangiaceae_Unclassified,48,74,22,12,28
+ASV301,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Pseudaminobacter,151,183,214,887,0
+ASV3021,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Plantactinospora,8,145,45,123,0
+ASV30260,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculales_Unclassified,Desulfotomaculales_Unclassified,4,2,0,0,0
+ASV30263,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Xanthobacter,6,0,0,0,0
+ASV3033,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Acidicapsa,0,0,0,93,0
+ASV3048,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Novosphingobium,144,56,251,54,0
+ASV305,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Thermoactinomycetaceae_Unclassified,955,473,162,609,0
+ASV30524,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,Family XI_Unclassified,13,0,0,0,0
+ASV30553,Bacteria,Pseudomonadota,Alphaproteobacteria,Kiloniellales,Fodinicurvataceae,Limimonas,4,0,0,0,0
+ASV3061,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Actinophytocola,30,114,138,99,0
+ASV3062,Bacteria,Pseudomonadota,Alphaproteobacteria,Ferrovibrionales,Ferrovibrionaceae,Ferrovibrio,42,120,0,4,0
+ASV3073,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Thermotaleaceae,Anaerosolibacter,0,189,0,95,0
+ASV30771,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Desertifilaceae,CENA533,4,0,0,0,0
+ASV3101,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Pseudarthrobacter,4,88,7,0,0
+ASV31026,Bacteria,Armatimonadota,Chthonomonadia,Chthonomonadales,Chthonomonadales_Unclassified,Chthonomonadales_Unclassified,10,3,0,0,0
+ASV312,Bacteria,Pseudomonadota,Alphaproteobacteria,Micropepsales,Micropepsaceae,Micropepsis,0,0,0,954,0
+ASV31247,Bacteria,Bacillota,Bacilli,Bacillales,Bacillaceae,Tepidibacillus,0,4,0,0,0
+ASV31381,Bacteria,Patescibacteria,Gracilibacteria,Candidatus Peregrinibacteria,Candidatus Peregrinibacteria_Unclassified,Candidatus Peregrinibacteria_Unclassified,4,6,2,0,0
+ASV316,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,Bauldia,227,128,322,3820,0
+ASV317,Bacteria,Entotheonellaeota,Entotheonellia,Entotheonellales,Entotheonellaceae,Candidatus Entotheonella,315,368,1156,0,0
+ASV32,Bacteria,Actinomycetota,Actinomycetota_Unclassified,Actinomycetota_Unclassified,Actinomycetota_Unclassified,Actinomycetota_Unclassified,3131,776,1647,52,2
+ASV3201,Bacteria,Patescibacteria,Parcubacteria,Candidatus Kaiserbacteria,Candidatus Kaiserbacteria_Unclassified,Candidatus Kaiserbacteria_Unclassified,138,130,102,477,0
+ASV3214,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Citricoccus,62,13,61,0,29
+ASV32291,Bacteria,Patescibacteria,Saccharimonadia,Saccharimonadales,Saccharimonadaceae,GTL1,0,4,0,0,0
+ASV32295,Bacteria,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,Ktedonobacteraceae_Unclassified,0,4,0,0,0
+ASV32311,Bacteria,Fibrobacterota,Chitinivibrionia,Chitinivibrionales,Chitinispirillaceae,Chitinispirillum,3,7,0,0,0
+ASV32317,Bacteria,Spirochaetota,Spirochaetia,Spirochaetales,Spirochaetaceae,Spirochaetaceae_Unclassified,4,4,0,0,0
+ASV3234,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Kribbella,44,23,88,37,0
+ASV3248,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Psychroglaciecola,363,163,24,0,0
+ASV325,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,Devosia,214,556,206,1664,0
+ASV3251,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Caulobacteraceae_Unclassified,48,116,0,312,0
+ASV3252,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Crossiella,36,0,128,21,0
+ASV32623,Bacteria,Bacillota,Clostridia,Clostridiales,Caloramatoraceae,Caloramatoraceae_Unclassified,3,21,0,3,0
+ASV3289,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Tolypothrix,86,118,0,0,0
+ASV3292,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,Luteococcus,0,0,0,0,175
+ASV330,Bacteria,Pseudomonadota,Alphaproteobacteria,Tistrellales,Geminicoccaceae,Candidatus Alysiosphaera,1153,998,407,1224,0
+ASV33120,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Pseudorhizobium,0,8,0,0,0
+ASV33126,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae,Pleomorphomonadaceae_Unclassified,0,4,0,0,0
+ASV33241,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Promicromonosporaceae,Myceligenerans,0,4,0,0,0
+ASV3342,Bacteria,Acidobacteriota,Subgroup 11,Subgroup 11_Unclassified,Subgroup 11_Unclassified,Subgroup 11_Unclassified,104,0,227,0,0
+ASV3350,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Coleofasciculaceae,Microcoleus PCC-7113,0,81,0,0,0
+ASV3362,Bacteria,Pseudomonadota,Alphaproteobacteria,Kiloniellales,Fodinicurvataceae,Fodinicurvataceae_Unclassified,66,6,32,81,12
+ASV33746,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,PMMR1,0,4,0,0,0
+ASV33812,Bacteria,Pseudomonadota,Alphaproteobacteria,Caedibacterales,Caedibacteraceae,Caedibacteraceae_Unclassified,0,7,0,0,0
+ASV3384,Bacteria,Actinomycetota,Actinobacteria,Mycobacteriales,Dietziaceae,Dietzia,4,0,0,0,144
+ASV34,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,Hyphomicrobium,670,663,458,7364,0
+ASV34028,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Blastochloris,5,7,2,2,0
+ASV3404,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichaceae,Sva0996 marine group,27,10,75,0,0
+ASV3408,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Catellatospora,105,46,95,0,0
+ASV3412,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Chelatococcus,32,66,0,0,0
+ASV3424,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Asanoa,42,26,95,10,0
+ASV34409,Bacteria,Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,Racemicystis,0,4,4,0,0
+ASV34798,Bacteria,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Aquincola,0,0,7,0,0
+ASV35057,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Spongiactinospora,0,0,4,0,0
+ASV351,Bacteria,Chloroflexota,Anaerolineae,Ardenticatenales,Ardenticatenaceae,Ardenticatenaceae_Unclassified,1561,2226,115,125,0
+ASV35204,Bacteria,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Rhodocyclaceae,Azonexus,0,6,4,0,0
+ASV354,Bacteria,Bacillota,Clostridia,Clostridiales,Clostridiaceae,Clostridium,608,3504,1908,2369,635
+ASV3561,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Streptosporangium,20,105,28,0,0
+ASV3575,Bacteria,Bacillota,Limnochordia,M55-D21,M55-D21_Unclassified,M55-D21_Unclassified,100,77,17,27,0
+ASV35845,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales_Unclassified,Hyphomicrobiales_Unclassified,0,0,0,4,0
+ASV35875,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Rathayibacter,0,0,0,4,0
+ASV36073,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Variibacter,3,7,4,4,0
+ASV36126,Bacteria,Armatimonadota,Armatimonadota_Unclassified,Armatimonadota_Unclassified,Armatimonadota_Unclassified,Armatimonadota_Unclassified,0,5,0,4,0
+ASV3616,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Rhodopila,0,0,0,75,0
+ASV362,Bacteria,Chloroflexota,JG30-KF-CM66,JG30-KF-CM66_Unclassified,JG30-KF-CM66_Unclassified,JG30-KF-CM66_Unclassified,1118,958,876,431,0
+ASV36243,Bacteria,Chloroflexota,AD3,AD3_Unclassified,AD3_Unclassified,AD3_Unclassified,0,0,0,4,0
+ASV3629,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,Klenkia,46,28,0,0,0
+ASV36459,Bacteria,Bacillota,Clostridia,Clostridiales,Clostridiales_Unclassified,Clostridiales_Unclassified,0,8,3,10,0
+ASV36552,Bacteria,Pseudomonadota,Alphaproteobacteria,Rickettsiales,Midichloriaceae,Candidatus Jidaibacter,0,7,0,7,0
+ASV3688,Bacteria,Bacillota,Desulfitobacteriia,Desulfitobacteriales,Heliobacteriaceae,Heliobacteriaceae_Unclassified,9,108,0,23,0
+ASV37,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Romboutsia,1142,1180,1684,240,879
+ASV3702,Bacteria,Pseudomonadota,Alphaproteobacteria,Defluviicoccales,Defluviicoccales_Unclassified,Defluviicoccales_Unclassified,16,30,42,145,0
+ASV3712,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,Chloronema,91,329,7,0,0
+ASV37172,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,CAG-352,0,0,0,7,0
+ASV37176,Bacteria,Bacillota,Thermacetogenia,Thermacetogeniales,Thermacetogeniaceae,Thermacetogenium,0,0,0,4,0
+ASV373,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Microbispora,239,309,19,36,0
+ASV3745,Bacteria,Chloroflexota,Anaerolineae,Aggregatilineales,Aggregatilineaceae,Aggregatilinea,4,285,8,2,2
+ASV37612,Bacteria,Bacillota,Clostridia,Proteinivoracales,Proteinivoracaceae,Alkalicella,3,0,0,0,0
+ASV37798,Bacteria,Bacillota,Bacilli,Bacillales,Bacillaceae,Swionibacillus,3,0,0,0,0
+ASV378,Bacteria,Chloroflexota,TK10,TK10_Unclassified,TK10_Unclassified,TK10_Unclassified,1980,2314,1126,1068,0
+ASV3788,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Sporobacter,63,90,22,84,0
+ASV37884,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Wollea,3,0,0,0,0
+ASV3807,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Halopolyspora,0,75,0,0,0
+ASV38125,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,Candidatus Chlorothrix,3,2,0,0,0
+ASV3822,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Caulobacter,12,4,0,154,0
+ASV3840,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Streptosporangiaceae_Unclassified,96,106,17,6,0
+ASV38465,Bacteria,Patescibacteria,Parcubacteria,Candidatus Ryanbacteria,Candidatus Ryanbacteria_Unclassified,Candidatus Ryanbacteria_Unclassified,3,3,2,0,0
+ASV386,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Sporacetigenium,39,391,65,82,0
+ASV3876,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Acidothermaceae,Acidothermus,0,0,0,179,0
+ASV3881,Bacteria,Planctomycetota,Phycisphaerae,CCM11a,CCM11a_Unclassified,CCM11a_Unclassified,165,87,74,0,0
+ASV38832,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,Tellurimicrobium,3,0,0,0,0
+ASV389,Bacteria,Bacillota,Clostridia,Eubacteriales,Alkalibacteraceae,Alkalibacter,0,0,0,0,595
+ASV39029,Bacteria,Chloroflexota,Anaerolineae,Aggregatilineales,A4b,OLB15,3,3,0,0,0
+ASV3903,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Enterovirga,58,11,40,0,0
+ASV391,Bacteria,Patescibacteria,Parcubacteria,Candidatus Yanofskybacteria,Candidatus Yanofskybacteria_Unclassified,Candidatus Yanofskybacteria_Unclassified,13,7,0,601,0
+ASV3917,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Saccharothrix,0,69,0,0,0
+ASV39260,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Couchioplanes,3,0,2,0,0
+ASV3927,Bacteria,Pseudomonadota,Alphaproteobacteria,Micavibrionales,Micavibrionaceae,Micavibrio,0,0,0,69,0
+ASV3967,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Laceyella,0,23,22,28,0
+ASV397,Bacteria,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,AKYG587,528,291,335,501,0
+ASV39749,Bacteria,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,Nocardiaceae_Unclassified,6,0,0,0,0
+ASV398,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Virgisporangium,278,373,479,0,0
+ASV399,Bacteria,Candidatus Eremiobacterota,Eremiobacteria,Eremiobacteria_Unclassified,Eremiobacteria_Unclassified,Eremiobacteria_Unclassified,18,10,20,810,0
+ASV39964,Bacteria,Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,Vitiosangium,3,0,0,0,0
+ASV4,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Pseudolabrys,250,350,473,15266,0
+ASV4030,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Anaerobacterium,13,211,39,5,3
+ASV4036,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Phormidiaceae,Aerosakkonema Lao26,0,77,0,0,0
+ASV4037,Bacteria,Cyanobacteriota,Cyanobacteriia,Oxyphotobacteria Incertae Sedis,Unknown Family,Leptolyngbya EcFYyyy-00,21,144,0,0,0
+ASV4048,Bacteria,Patescibacteria,ABY1,Candidatus Kerfeldbacteria,Candidatus Kerfeldbacteria_Unclassified,Candidatus Kerfeldbacteria_Unclassified,3,12,0,67,0
+ASV409,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Pseudorhodoplanes,722,396,532,154,0
+ASV4094,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,alphaI cluster,3,66,0,0,0
+ASV4120,Bacteria,Patescibacteria,Berkelbacteria,Berkelbacteria_Unclassified,Berkelbacteria_Unclassified,Berkelbacteria_Unclassified,5,44,4,95,0
+ASV413,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichales_Unclassified,Microtrichales_Unclassified,1363,2061,1557,125,9
+ASV4140,Bacteria,Cyanobacteriota,Cyanobacteriia,Oxyphotobacteria Incertae Sedis,Unknown Family,Pseudanabaena NgrPSln22,7,60,0,0,0
+ASV415,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,Stenotrophobacter,690,1304,262,0,0
+ASV41508,Bacteria,Actinomycetota,Coriobacteriia,Coriobacteriales,Atopobiaceae,Coriobacteriaceae UCG-002,0,0,0,0,3
+ASV41526,Bacteria,Actinomycetota,Coriobacteriia,Coriobacteriales,Eggerthellaceae,Eggerthellaceae_Unclassified,0,3,0,0,6
+ASV41664,Bacteria,Chloroflexota,Dehalococcoidia,GIF3,GIF3_Unclassified,GIF3_Unclassified,0,3,0,0,0
+ASV417,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Rhodospirillales_Unclassified,Rhodospirillales_Unclassified,20,10,14,883,5
+ASV41730,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,Chloroflexus,0,3,0,0,0
+ASV41738,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Albimonas,3,6,0,0,0
+ASV418,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Nostoc PCC-7107,488,903,0,0,0
+ASV41883,Bacteria,Patescibacteria,Microgenomatia,Candidatus Pacebacteria,Candidatus Pacebacteria_Unclassified,Candidatus Pacebacteria_Unclassified,0,3,0,0,0
+ASV4220,Bacteria,Abditibacteriota,Abditibacteriia,Abditibacteriales,Abditibacteriaceae,Abditibacterium,10,32,4,201,0
+ASV4223,Bacteria,Cyanobacteriota,Sericytochromatia,Sericytochromatia_Unclassified,Sericytochromatia_Unclassified,Sericytochromatia_Unclassified,183,390,39,139,0
+ASV4226,Bacteria,Chloroflexota,Chloroflexia,Kallotenuales,Kallotenuales_Unclassified,Kallotenuales_Unclassified,49,69,15,0,0
+ASV42636,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Natronincolaceae,Anaerovirgula,0,3,0,0,0
+ASV427,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,Hyphomicrobiaceae_Unclassified,662,763,162,179,0
+ASV42799,Bacteria,Patescibacteria,ABY1,Candidatus Falkowbacteria,Candidatus Falkowbacteria_Unclassified,Candidatus Falkowbacteria_Unclassified,0,6,0,0,0
+ASV428,Bacteria,Bacillota,Incertae Sedis,DTU014,DTU014_Unclassified,DTU014_Unclassified,176,504,16,453,0
+ASV43,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Microvirga,7526,11906,3432,6,19
+ASV4300,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,Tepidimicrobium,78,39,14,190,0
+ASV4309,Bacteria,Pseudomonadota,Alphaproteobacteria,Thalassobaculales,Thalassobaculales_Unclassified,Thalassobaculales_Unclassified,204,117,29,41,0
+ASV4312,Bacteria,Cyanobacteriota,Cyanobacteriia,RD017,RD017_Unclassified,RD017_Unclassified,19,59,0,0,0
+ASV4320,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Anaerovoracaceae,Anaerovorax,14,62,18,52,0
+ASV43359,Bacteria,Bacteroidota,Bacteroidia,Cytophagales,Cyclobacteriaceae,Algoriphagus,0,5,0,2,0
+ASV4368,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Actinocorallia,71,53,71,0,0
+ASV43711,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Tepidibacter,0,6,0,0,0
+ASV44,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidicaldus,0,0,42,3018,0
+ASV44018,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Thermotaleaceae,Thermotaleaceae_Unclassified,3,5,0,0,0
+ASV4423,Bacteria,Armatimonadota,Fimbriimonadia,Fimbriimonadales,Fimbriimonadaceae,Fimbriimonas,0,0,2,64,0
+ASV443,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Natronincolaceae,Alkaliphilus,276,206,114,72,246
+ASV4440,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,Schnuerera,27,11,36,18,0
+ASV4449,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculales Incertae Sedis,Desulfallas,77,32,19,57,0
+ASV44507,Bacteria,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Kinneretia,0,3,0,3,0
+ASV4457,Bacteria,WS2,WS2_Unclassified,WS2_Unclassified,WS2_Unclassified,WS2_Unclassified,67,74,29,3,0
+ASV447,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Frankiaceae,Frankia,9,10,66,496,0
+ASV4478,Bacteria,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,OM27 clade,139,98,150,73,0
+ASV4484,Bacteria,Planctomycetota,Phycisphaerae,Tepidisphaerales,Tepidisphaeraceae,Tepidisphaera,9,33,11,111,0
+ASV449,Bacteria,Chloroflexota,Anaerolineae,Anaerolineae_Unclassified,Anaerolineae_Unclassified,Anaerolineae_Unclassified,575,1037,73,43,0
+ASV44956,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Anabaena HBU1,0,3,0,0,0
+ASV45,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillales_Unclassified,Azospirillales_Unclassified,1461,961,886,3,0
+ASV4511,Bacteria,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,Gordonia,16,0,55,0,0
+ASV45375,Bacteria,Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,Byssovorax,0,3,0,0,0
+ASV454,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,KF-JG30-B3,KF-JG30-B3_Unclassified,286,166,520,305,0
+ASV456,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,Ilumatobacter,418,443,274,14,3
+ASV45606,Bacteria,Actinomycetota,Actinobacteria,Euzebyales,Euzebyaceae,Egibacter,0,5,0,0,0
+ASV4569,Bacteria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Hazenella,0,0,0,79,0
+ASV45776,Bacteria,Pseudomonadota,Alphaproteobacteria,Caedibacterales,Caedibacteraceae,Caedibacter,0,3,0,0,0
+ASV46,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,Nordella,2043,1951,1364,20,0
+ASV4677,Bacteria,Bacillota,BRH-c20a,BRH-c20a_Unclassified,BRH-c20a_Unclassified,BRH-c20a_Unclassified,0,47,15,18,0
+ASV468,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Rhodoplanes,351,392,280,815,0
+ASV4682,Bacteria,Bacillota,Clostridia,Thermincolales,Thermincolaceae,Thermincola,33,222,71,25,0
+ASV46881,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,Ornatilinea,0,3,3,0,0
+ASV4695,Bacteria,Pseudomonadota,Alphaproteobacteria,Kiloniellales,Kiloniellaceae,Kiloniellaceae_Unclassified,8,9,0,134,0
+ASV470,Bacteria,Chloroflexota,Anaerolineae,Caldilineales,Caldilineaceae,Litorilinea,716,1507,176,30,0
+ASV473,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Ruminiclostridium,461,1704,112,543,4
+ASV4747,Bacteria,Acidobacteriota,Acidobacteriae,AKIW659,AKIW659_Unclassified,AKIW659_Unclassified,8,194,0,101,0
+ASV4750,Bacteria,Actinomycetota,Coriobacteriia,OPB41,OPB41_Unclassified,OPB41_Unclassified,0,88,0,0,0
+ASV47583,Bacteria,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Halieaceae,Marimicrobium,0,0,3,0,0
+ASV4780,Bacteria,Pseudomonadota,Alphaproteobacteria,Puniceispirillales,EF100-94H03,EF100-94H03_Unclassified,6,0,0,56,0
+ASV47830,Bacteria,Actinomycetota,Coriobacteriia,Coriobacteriales,Eggerthellaceae,Adlercreutzia,0,0,3,0,0
+ASV480,Bacteria,Actinomycetota,Actinobacteria,0319-7L14,0319-7L14_Unclassified,0319-7L14_Unclassified,411,940,92,0,0
+ASV4805,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,Haloactinopolyspora,65,18,22,20,0
+ASV48204,Bacteria,Acidobacteriota,Acidobacteriae,GOUTB8,GOUTB8_Unclassified,GOUTB8_Unclassified,0,0,3,0,0
+ASV483,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Herbinix,439,456,180,596,0
+ASV48346,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Spirilliplanes,0,0,3,0,0
+ASV4857,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Rhizocola,40,0,103,0,0
+ASV48814,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Acetitomaculum,0,0,3,0,0
+ASV4892,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculaceae,Desulfovectis,16,7,0,42,0
+ASV4898,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Bosea,61,73,13,6,0
+ASV49073,Bacteria,Chloroflexota,Ktedonobacteria,B10-SB3A,B10-SB3A_Unclassified,B10-SB3A_Unclassified,0,0,0,3,0
+ASV491,Bacteria,Chloroflexota,Gitt-GS-136,Gitt-GS-136_Unclassified,Gitt-GS-136_Unclassified,Gitt-GS-136_Unclassified,284,502,180,921,0
+ASV49201,Bacteria,Pseudomonadota,Alphaproteobacteria,Elsterales,Elsteraceae,Lacibacterium,7,0,10,6,0
+ASV4923,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Micrococcales_Unclassified,Micrococcales_Unclassified,39,86,17,0,8
+ASV49331,Bacteria,Cyanobacteriota,Vampirivibrionia,Obscuribacterales,Obscuribacteraceae,Candidatus Obscuribacter,2,0,0,3,0
+ASV49376,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Telmatobacter,0,0,0,3,0
+ASV4948,Bacteria,Cyanobacteriota,Vampirivibrionia,Vampirovibrionales,Vampirovibrionaceae,Vampirovibrio,8,11,0,113,0
+ASV495,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Shinella,165,220,135,15,0
+ASV496,Bacteria,Planctomycetota,Pla4 lineage,Pla4 lineage_Unclassified,Pla4 lineage_Unclassified,Pla4 lineage_Unclassified,307,253,273,0,0
+ASV4965,Bacteria,Deinococcota,Deinococci,Deinococcales,Trueperaceae,Truepera,37,23,3,77,29
+ASV49728,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Micrococcus,0,0,0,3,0
+ASV49729,Bacteria,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,Pir3 lineage,0,0,0,3,0
+ASV49846,Bacteria,Bacteroidota,Bacteroidia,Flavobacteriales,Flavobacteriales_Unclassified,Flavobacteriales_Unclassified,0,2,0,3,0
+ASV49853,Bacteria,Pseudomonadota,Gammaproteobacteria,Salinisphaerales,Nevskiaceae,Sinimarinibacterium,0,0,0,3,0
+ASV4989,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acetobacteraceae_Unclassified,70,255,22,215,0
+ASV4993,Bacteria,Bacillota,Clostridia,Proteinivoracales,Proteinivoracaceae,Proteinivoracaceae_Unclassified,101,126,0,7,0
+ASV50265,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacterales_Unclassified,Acetobacterales_Unclassified,0,0,0,3,0
+ASV503,Bacteria,Patescibacteria,Saccharimonadia,Saccharimonadales,Saccharimonadales_Unclassified,Saccharimonadales_Unclassified,277,339,100,2098,3
+ASV506,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,Desertimonas,855,704,914,0,0
+ASV5064,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Aquipuribacter,10,49,0,0,0
+ASV50660,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Acidobacterium,0,0,0,3,0
+ASV5071,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculales Incertae Sedis,Sporotomaculum,33,43,6,40,2
+ASV50769,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Microcystaceae,Chalicogloea CCALA 975,0,0,0,3,0
+ASV50979,Bacteria,Aquificota,Aquificota_Unclassified,Aquificota_Unclassified,Aquificota_Unclassified,Aquificota_Unclassified,0,0,0,3,0
+ASV50982,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Methylocystis,0,0,1,10,0
+ASV51081,Bacteria,Chloroflexota,Dehalococcoidia,661239,661239_Unclassified,661239_Unclassified,2,0,0,0,0
+ASV5142,Bacteria,Patescibacteria,Parcubacteria,Candidatus Adlerbacteria,Candidatus Adlerbacteria_Unclassified,Candidatus Adlerbacteria_Unclassified,104,16,15,101,0
+ASV51420,Bacteria,Patescibacteria,ABY1,Candidatus Buchananbacteria,Candidatus Buchananbacteria_Unclassified,Candidatus Buchananbacteria_Unclassified,2,0,0,0,0
+ASV51433,Bacteria,Patescibacteria,Parcubacteria,Candidatus Staskawiczbacteria,Candidatus Staskawiczbacteria_Unclassified,Candidatus Staskawiczbacteria_Unclassified,2,0,0,0,0
+ASV51651,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Tyzzerella,2,0,0,0,0
+ASV51711,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Filifactor,2,0,0,0,0
+ASV52096,Bacteria,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Pasteurellaceae,Pasteurellaceae_Unclassified,2,0,0,0,0
+ASV5216,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Oceanicella,61,0,66,0,0
+ASV52427,Bacteria,Pseudomonadota,Alphaproteobacteria,Sneathiellales,Sneathiellaceae,Sneathiella,0,0,0,0,2
+ASV52538,Bacteria,Patescibacteria,Parcubacteria,Candidatus Giovannonibacteria,Candidatus Giovannonibacteria_Unclassified,Candidatus Giovannonibacteria_Unclassified,0,2,0,0,0
+ASV5254,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Planomonospora,47,15,34,0,0
+ASV5260,Bacteria,Bacillota,Clostridia,Oscillospirales,UCG-010,UCG-010_Unclassified,28,97,11,24,18
+ASV52680,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,RBG-16-58-14,0,2,0,0,0
+ASV53,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Bradyrhizobium,685,681,798,174,0
+ASV530,Bacteria,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,Thalassiella,182,522,18,0,0
+ASV53156,Bacteria,Cyanobacteriota,Vampirivibrionia,Gastranaerophilales,Gastranaerophilaceae,Zag_111,0,2,0,0,0
+ASV5334,Bacteria,Bacillota,Thermovenabulia,Thermovenabulales,Tepidanaerobacteraceae,Tepidanaerobacter,24,3,0,51,0
+ASV5343,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Thermomonospora,72,57,3,0,0
+ASV53514,Bacteria,Pseudomonadota,Alphaproteobacteria,Kiloniellales,Kiloniellaceae,Tistlia,0,2,0,0,0
+ASV53617,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Crenalkalicoccus,0,2,0,0,0
+ASV5374,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Flindersiella,18,80,0,0,0
+ASV5382,Bacteria,Bacillota,Dethiobacteria,Dethiobacterales,Dethiobacteraceae,Dethiobacteraceae_Unclassified,73,67,0,35,0
+ASV5407,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Erythrobacter,0,8,0,49,0
+ASV5440,Bacteria,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Caldovatus,111,81,24,24,0
+ASV546,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Verrucosispora,189,346,210,19,0
+ASV5465,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Epulopiscium,4,48,8,0,0
+ASV54792,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,[Acetivibrio] ethanolgignens group,0,0,2,0,0
+ASV549,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,Azospirillaceae_Unclassified,874,910,805,71,0
+ASV55,Bacteria,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Luedemannella,799,473,882,2329,0
+ASV5507,Bacteria,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiales_Unclassified,Burkholderiales_Unclassified,371,453,295,234,5
+ASV553,Bacteria,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,Skermanella,454,671,645,0,0
+ASV55429,Bacteria,Spirochaetota,Leptospirae,Leptospirales,Leptospiraceae,Leptospiraceae_Unclassified,0,0,2,0,0
+ASV5546,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Acidimangrovimonas,0,0,0,0,48
+ASV5557,Bacteria,Chloroflexota,Anaerolineae,SJA-15,SJA-15_Unclassified,SJA-15_Unclassified,3,341,3,28,0
+ASV559,Bacteria,Chloroflexota,Anaerolineae,Caldilineales,Caldilineaceae,Caldilineaceae_Unclassified,1300,3505,883,1009,5
+ASV5602,Bacteria,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Terrimicrobiaceae,Terrimicrobium,2,7,25,47,0
+ASV5604,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,WC3-116,WC3-116_Unclassified,0,0,0,87,0
+ASV5623,Bacteria,Chloroflexota,Anaerolineae,Caldilineales,Caldilineaceae,Caldilinea,16,43,0,0,0
+ASV5683,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Natronincolaceae,Natronincolaceae_Unclassified,14,69,0,4,6
+ASV56919,Bacteria,Bacillota,Clostridia,Lachnospirales,Defluviitaleaceae,Defluviitaleaceae UCG-011,0,1,0,0,0
+ASV56928,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Plot4-2H12,0,1,0,0,0
+ASV5707,Bacteria,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,Angustibacter,0,0,0,99,0
+ASV5717,Bacteria,Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,Candidatus Paracaedibacter,13,8,0,69,0
+ASV5720,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Terriglobus,0,0,0,46,0
+ASV5728,Bacteria,Bacillota,Limnochordia,Limnochordia_Unclassified,Limnochordia_Unclassified,Limnochordia_Unclassified,32,55,0,17,0
+ASV573,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Roseiflexaceae,Roseiflexaceae_Unclassified,4390,3850,1788,12,0
+ASV588,Bacteria,Acidobacteriota,Acidobacteriae,Terriglobales,Terriglobales_Unclassified,Terriglobales_Unclassified,905,669,63,1639,0
+ASV59,Bacteria,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,Microlunatus,2687,1988,1521,6,0
+ASV5919,Bacteria,Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,Paludibaculum,4,57,0,0,0
+ASV5953,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Galbitalea,0,0,0,44,0
+ASV5956,Bacteria,Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,Candidatus Captivus,4,3,3,49,0
+ASV5987,Bacteria,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,Wenjunlia,71,28,0,12,0
+ASV5994,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,Filomicrobium,121,26,10,7,0
+ASV5997,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Starkeya,44,0,4,0,0
+ASV6,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Xanthobacteraceae_Unclassified,5823,4513,5664,21506,0
+ASV60,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Amb-16S-1323,Amb-16S-1323_Unclassified,1582,253,615,2814,0
+ASV6019,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Chelativorans,3,0,0,11,48
+ASV604,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Arthrobacter,202,165,474,3,22
+ASV613,Bacteria,Pseudomonadota,Alphaproteobacteria,Reyranellales,Reyranellaceae,Reyranellaceae_Unclassified,191,150,422,428,0
+ASV614,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales_Unclassified,Hyphomicrobiales_Unclassified,1434,1157,747,1395,3
+ASV617,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Hyphomonadaceae,Hyphomonadaceae_Unclassified,0,0,0,364,0
+ASV62,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingomonas,2615,4347,1908,360,10
+ASV625,Bacteria,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,Gemmata,1864,1324,1032,1179,3
+ASV6259,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculaceae,Desulfohalotomaculum,87,22,0,10,0
+ASV63,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Sedimentibacteraceae,Sedimentibacter,173,282,418,49,2362
+ASV6302,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Sporichthyaceae,Sporichthya,13,50,0,38,0
+ASV6355,Bacteria,Patescibacteria,Saccharimonadia,Saccharimonadales,Saccharimonadaceae,TM7a,0,21,0,45,0
+ASV640,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Acetivibrio,280,523,173,1021,5
+ASV6467,Bacteria,Pseudomonadota,Alphaproteobacteria,Holosporales,Holosporaceae,Holosporaceae_Unclassified,7,5,0,60,0
+ASV647,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Nakamurellaceae,Nakamurella,0,0,20,1338,0
+ASV6471,Bacteria,Nitrospirota,Thermodesulfovibrionia,Thermodesulfovibrionia_Unclassified,Thermodesulfovibrionia_Unclassified,Thermodesulfovibrionia_Unclassified,0,55,0,40,0
+ASV6480,Bacteria,Actinomycetota,Acidimicrobiia,Acidimicrobiia_Unclassified,Acidimicrobiia_Unclassified,Acidimicrobiia_Unclassified,111,92,64,22,0
+ASV6503,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Cryptosporangiaceae,Cryptosporangium,43,20,16,5,0
+ASV6549,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Fuscovulum,0,39,0,0,0
+ASV6594,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Frankiaceae,Frankiaceae_Unclassified,0,0,0,39,0
+ASV66,Bacteria,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,Streptomyces,2504,3944,1228,4356,0
+ASV660,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,Paraclostridium,183,60,143,84,0
+ASV6605,Bacteria,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,Urania-1B-19 marine sediment group,22,4,19,0,0
+ASV6606,Bacteria,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,SM1A02,155,186,131,61,0
+ASV6621,Bacteria,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,Tuwongella,23,18,36,0,0
+ASV6625,Bacteria,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Caminicellaceae,Caminicella,22,16,0,0,0
+ASV6694,Bacteria,Bacillota,Clostridia,Clostridia_Unclassified,Clostridia_Unclassified,Clostridia_Unclassified,119,315,39,156,72
+ASV6735,Bacteria,Pseudomonadota,Alphaproteobacteria,Zavarziniales,Zavarziniales_Unclassified,Zavarziniales_Unclassified,0,0,0,103,0
+ASV6756,Bacteria,Bacillota,Limnochordia,B55-F-B-G02,B55-F-B-G02_Unclassified,B55-F-B-G02_Unclassified,21,8,0,8,0
+ASV680,Bacteria,Patescibacteria,Parcubacteria,Candidatus Azambacteria,Candidatus Azambacteria_Unclassified,Candidatus Azambacteria_Unclassified,68,47,7,619,0
+ASV6828,Bacteria,Pseudomonadota,Alphaproteobacteria,Rickettsiales,Rickettsiaceae,Rickettsia,0,37,0,0,0
+ASV684,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,HN-HF0106,581,1102,188,421,0
+ASV6843,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Cylindrospermum NQAIF308,0,37,0,0,0
+ASV686,Bacteria,Pseudomonadota,Alphaproteobacteria,Tistrellales,Geminicoccaceae,Geminicoccus,152,186,159,0,0
+ASV6869,Bacteria,Cyanobacteriota,Vampirivibrionia,Vampirovibrionales,Vampirovibrionales_Unclassified,Vampirovibrionales_Unclassified,26,37,13,152,0
+ASV6877,Bacteria,Patescibacteria,Parcubacteria,Candidatus Liptonbacteria,Candidatus Liptonbacteria_Unclassified,Candidatus Liptonbacteria_Unclassified,4,17,8,37,0
+ASV6891,Bacteria,Acidobacteriota,Acidobacteriae,TSBb06,TSBb06_Unclassified,TSBb06_Unclassified,0,30,0,119,0
+ASV692,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Pseudonocardiaceae_Unclassified,169,358,45,57,0
+ASV6931,Bacteria,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Pseudoclostridium,9,13,0,45,0
+ASV6934,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Sphaerimonospora,14,22,0,0,0
+ASV6946,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Microcystaceae,Cyanothece PCC-7424,22,51,0,0,0
+ASV6983,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Pedococcus-Phycicoccus,0,41,4,0,0
+ASV7,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Methyloligellaceae,Methyloligellaceae_Unclassified,5393,4377,4463,891,0
+ASV7040,Bacteria,Pseudomonadota,Alphaproteobacteria,Elsterales,Elsteraceae,Elsteraceae_Unclassified,4,5,0,36,0
+ASV7076,Bacteria,Bacillota,D8A-2,D8A-2_Unclassified,D8A-2_Unclassified,D8A-2_Unclassified,45,81,11,33,0
+ASV7099,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Ruminococcaceae_Unclassified,19,34,12,14,7
+ASV7103,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Cellulomonadaceae,Actinotalea,0,53,0,0,10
+ASV713,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Beijerinckiaceae_Unclassified,277,545,56,141,0
+ASV7166,Bacteria,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,Nocardia,59,19,139,10,0
+ASV7171,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Neorhizobium,13,4,45,15,16
+ASV7205,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Ruminococcus,5,19,7,43,9
+ASV7208,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Pseudoxanthobacter,0,0,0,35,0
+ASV724,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Nonomuraea,250,473,276,258,0
+ASV7291,Bacteria,Cyanobacteriota,Cyanobacteriia,Thermosynechococcales,Thermosynechococcaceae,Synechococcus IR11,16,29,0,0,0
+ASV7308,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,Candidatus Chloroploca,145,191,52,0,0
+ASV731,Bacteria,Chloroflexota,Dehalococcoidia,SAR202 clade,SAR202 clade_Unclassified,SAR202 clade_Unclassified,131,305,116,465,0
+ASV7311,Bacteria,Chloroflexota,Chloroflexia,Thermomicrobiales,Thermomicrobiales_Unclassified,Thermomicrobiales_Unclassified,99,111,27,38,8
+ASV7317,Bacteria,Cyanobacteriota,Vampirivibrionia,Gastranaerophilales,Gastranaerophilaceae,Gastranaerophilaceae_Unclassified,3,54,0,8,0
+ASV7330,Bacteria,Bacillota,Clostridia,Clostridiales,Caloramatoraceae,Fervidicella,0,78,0,0,0
+ASV74,Bacteria,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,Anaerolineaceae_Unclassified,3451,9778,1025,2406,0
+ASV7405,Bacteria,Bacillota,Clostridia,Eubacteriales,Garciellaceae,Garciella,0,0,0,34,0
+ASV747,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Thermopolyspora,375,68,3,98,0
+ASV7509,Bacteria,Bacillota,Clostridia,Clostridiales,Oxobacteraceae,Oxobacter,27,135,59,99,0
+ASV752,Bacteria,Actinomycetota,Acidimicrobiia,Microtrichales,Iamiaceae,Iamia,205,232,228,50,0
+ASV7522,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Phormidiaceae,Phormidium IAM M-71,14,33,0,0,0
+ASV76,Bacteria,Bacillota,Limnochordia,Incertae Sedis,Incertae Sedis,Hydrogenispora,1342,2665,324,2790,0
+ASV7625,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Cellulomonadaceae,Cellulomonas,24,57,17,67,0
+ASV7637,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,Phreatobacter,32,73,5,0,0
+ASV7642,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae,Prosthecomicrobium,7,33,0,26,0
+ASV765,Bacteria,Bacillota,Limnochordia,Limnochordales,Limnochordaceae,Limnochorda,149,137,0,757,0
+ASV7652,Bacteria,Acidobacteriota,Acidobacteriae,AMGG11,AMGG11_Unclassified,AMGG11_Unclassified,32,0,4,16,0
+ASV7660,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Arthronema SAG 12.89,22,10,0,0,0
+ASV7674,Bacteria,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,Chloroflexaceae_Unclassified,34,100,3,0,0
+ASV773,Bacteria,Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,Acidiferrimicrobium,1482,1162,1098,627,2
+ASV7764,Bacteria,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,Yinghuangia,2,0,56,0,0
+ASV778,Bacteria,Bacillota,Clostridia,Christensenellales,Christensenellaceae,Christensenellaceae_Unclassified,137,281,31,201,0
+ASV7837,Bacteria,Bacillota,Clostridia,Lachnospirales,Defluviitaleaceae,Defluviitalea,32,23,3,25,0
+ASV7854,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,A0839,A0839_Unclassified,32,3,76,0,0
+ASV7863,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Xenococcaceae,Stanieria PCC-7437,24,10,0,0,0
+ASV79,Bacteria,Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,Bryobacter,3468,7766,3428,5103,4
+ASV7987,Bacteria,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,I-8,7,22,7,45,0
+ASV8,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Mobilitalea,32,282,234,1251,7627
+ASV8065,Bacteria,Pseudomonadota,Alphaproteobacteria,Sneathiellales,Sneathiellaceae,Sneathiellaceae_Unclassified,11,14,5,0,0
+ASV8066,Bacteria,Pseudomonadota,Alphaproteobacteria,Kiloniellales,Kiloniellaceae,Pelagibius,3,12,27,0,0
+ASV807,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Pelotomaculaceae,Pelotomaculum,123,120,76,404,0
+ASV8080,Bacteria,Pseudomonadota,Alphaproteobacteria,Tistrellales,Geminicoccaceae,Arboricoccus,67,56,18,28,0
+ASV8087,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Pantalinema,8,22,0,0,0
+ASV81,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,Pedomicrobium,2890,788,2626,749,4
+ASV810,Bacteria,Chloroflexota,Anaerolineae,Ardenticatenales,Ardenticatenales_Unclassified,Ardenticatenales_Unclassified,2026,3586,691,0,0
+ASV8126,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Knoellia,14,30,0,0,0
+ASV8140,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae,Chthonobacter,0,65,0,0,0
+ASV82,Bacteria,Chloroflexota,Chloroflexia,Thermomicrobiales,Thermomicrobiaceae,Nitrolancea,57,190,39,9563,0
+ASV8244,Bacteria,Bacillota,Thermoanaerobacteria,Thermoanaerobacterales,SRB2,SRB2_Unclassified,50,31,0,3,0
+ASV8295,Bacteria,Chloroflexota,Dehalococcoidia,Dehalococcoidales,Dehalococcoidales_Unclassified,Dehalococcoidales_Unclassified,3,55,0,0,0
+ASV831,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Amaricoccus,286,251,390,0,10
+ASV8380,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Lentzea,4,37,32,0,0
+ASV8484,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,Blastococcus,109,3,12,0,4
+ASV853,Bacteria,Actinomycetota,Actinobacteria,Frankiales,Frankiaceae,Jatrophihabitans,71,53,0,1721,0
+ASV857,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Anaerotignum,0,4,0,0,336
+ASV8575,Bacteria,Bacillota,Clostridia,Lachnospirales,Lachnospirales_Unclassified,Lachnospirales_Unclassified,3,48,2,10,10
+ASV8577,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Neo-b11,39,28,18,0,0
+ASV8599,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,YB-42,0,28,0,0,0
+ASV8666,Bacteria,Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,Roseisolibacter,72,138,4,102,0
+ASV8667,Bacteria,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculales Incertae Sedis,Desulfotruncus,0,6,0,28,0
+ASV8772,Bacteria,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,Bdellovibrio,0,27,0,6,0
+ASV8799,Bacteria,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,Kitasatospora,0,32,0,0,0
+ASV8912,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Altericroceibacterium,0,0,0,33,0
+ASV8993,Bacteria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Kibdelosporangium,33,0,0,0,0
+ASV9142,Bacteria,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,Streptomycetaceae_Unclassified,34,32,63,4,0
+ASV92,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Thermomonosporaceae_Unclassified,12,11,61,1436,0
+ASV926,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,D05-2_Unclassified,D05-2_Unclassified,256,64,77,561,0
+ASV9300,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Chroococcidiopsaceae,Chroococcidiopsaceae_Unclassified,25,0,0,0,0
+ASV932,Bacteria,Chloroflexota,Anaerolineae,Aggregatilineales,Aggregatilineaceae,Aggregatilineaceae_Unclassified,711,1243,396,0,0
+ASV9365,Bacteria,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Altererythrobacter,6,32,2,6,0
+ASV9370,Bacteria,Pseudomonadota,Alphaproteobacteria,Alphaproteobacteria Incertae Sedis,Neomegalonemataceae,Acuticoccus,11,25,0,0,0
+ASV938,Bacteria,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Hyphomonadaceae,Hirschia,98,64,400,101,0
+ASV940,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,Arsenicitalea,0,6,7,275,0
+ASV943,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospiraceae,Magnetospiraceae_Unclassified,7,11,0,674,0
+ASV9463,Bacteria,Patescibacteria,Parcubacteria,Candidatus Zambryskibacteria,Candidatus Zambryskibacteria_Unclassified,Candidatus Zambryskibacteria_Unclassified,0,2,16,25,0
+ASV9498,Bacteria,Patescibacteria,Parcubacteria,Candidatus Terrybacteria,Candidatus Terrybacteria_Unclassified,Candidatus Terrybacteria_Unclassified,24,8,3,0,0
+ASV95,Bacteria,Acidobacteriota,Blastocatellia,Blastocatellia_Unclassified,Blastocatellia_Unclassified,Blastocatellia_Unclassified,4454,3756,3051,168,0
+ASV950,Bacteria,Pseudomonadota,Alphaproteobacteria,Elsterales,URHD0088,URHD0088_Unclassified,0,0,0,259,0
+ASV952,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Sphaerisporangium,257,252,33,79,0
+ASV9547,Bacteria,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Spirillospora,24,31,0,0,0
+ASV9548,Bacteria,Fusobacteriota,Fusobacteriia,Fusobacteriales,Leptotrichiaceae,Caviibacter,4,10,7,0,10
+ASV96,Bacteria,Pseudomonadota,Alphaproteobacteria,Micropepsales,Micropepsaceae,Micropepsaceae_Unclassified,0,7,11,4987,0
+ASV961,Bacteria,Bacillota,Limnochordia,Limnochordales,Limnochordaceae,Limnochordaceae_Unclassified,2064,1076,180,1586,0
+ASV964,Bacteria,Bacillota,Clostridia,Eubacteriales,Garciellaceae,Irregularibacter,18,13,3,0,249
+ASV9646,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Tropicimonas-Psychromarinibacter,0,24,0,0,0
+ASV9660,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,Oscillatoria SAG 1459-8,0,24,0,0,0
+ASV971,Bacteria,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,Magnetospirillaceae_Unclassified,15,258,0,61,0
+ASV9745,Bacteria,Patescibacteria,Parcubacteria,Candidatus Moranbacteria,Candidatus Moranbacteria_Unclassified,Candidatus Moranbacteria_Unclassified,4,20,0,24,0
+ASV9746,Bacteria,Patescibacteria,ABY1,Candidatus Kuenenbacteria,Candidatus Kuenenbacteria_Unclassified,Candidatus Kuenenbacteria_Unclassified,4,3,0,27,0
+ASV9752,Bacteria,Bacillota,Clostridia,Monoglobales,Monoglobaceae,Monoglobus,4,11,3,24,0
+ASV9871,Bacteria,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Paludicola,0,0,0,0,23
+ASV990,Bacteria,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Microbacteriaceae_Unclassified,34,0,4,532,3
+ASV991,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhodomicrobiaceae,Rhodomicrobium,183,476,292,133,0
+ASV9920,Bacteria,Cyanobacteriota,Cyanobacteriia,Cyanobacteriia_Unclassified,Cyanobacteriia_Unclassified,Cyanobacteriia_Unclassified,25,151,0,0,0
+ASV9923,Bacteria,Chloroflexota,Anaerolineae,C10-SB1A,C10-SB1A_Unclassified,C10-SB1A_Unclassified,4,28,0,0,0
+ASV9935,Bacteria,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Ancylobacter,0,8,15,0,0
+ASV9967,Bacteria,Cyanobacteriota,Cyanobacteriia,Leptolyngbyales,Leptolyngbyaceae,CENA518,0,28,0,0,0
