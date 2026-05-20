@@ -7,7 +7,7 @@ library(RColorBrewer)
 # 1. Read data
 # ----------------------------
 df <- read.csv(
-  "/home/student7/Documents/picrustcnp.csv",
+  "Figure 5/5A/Raw file/organic CNP.csv",
   check.names = FALSE
 )
 
@@ -180,21 +180,15 @@ p <- pheatmap(
   treeheight_row = 0,
   treeheight_col = 50,
   
-  main = "PICRUSt2 Functional Gene Enrichment\n(log10 fold change relative to C_R)",
-  
   fontsize = 10,
 )
 
-
-# ============================================================
-# SAVE FIGURE AS PDF
-# ============================================================
 # ============================================================
 # SAVE FIGURE AS PDF
 # ============================================================
 
 pdf(
-  file = "/home/student7/Documents/PICRUSt2_CNP_heatmap.pdf",
+  file = "Figures/5A_organic_CNP_heatmap.pdf",
   width = 14,
   height = 20
 )
@@ -221,9 +215,7 @@ print(
     
     treeheight_row = 0,
     treeheight_col = 50,
-    
-    main = "PICRUSt2 Functional Gene Enrichment\n(log10 fold change relative to C_R)",
-    
+  
     fontsize = 10
   )
 )
