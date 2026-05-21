@@ -136,3 +136,149 @@ ggsave(
   height = 4,
   dpi = 600
 )
+
+
+
+##AWCD plot for amendment (JM- Jeevamrit and VS- Vermicompost)
+rm(list = ls())
+
+library(tidyverse)
+
+# -----------------------------
+# Read data
+# -----------------------------
+df <- read.csv(
+  "Supplementary figures/Figure S9/Raw file/AWCD amendment.csv",
+  check.names = FALSE
+)
+head(df)
+# -----------------------------
+# Rename columns
+# -----------------------------
+colnames(df) <- c(
+  "Time",
+  "JM", "JM_SE",
+  "VS", "VS_SE"
+)
+
+# -----------------------------
+# Convert Mean to long format
+# -----------------------------
+mean_df <- df %>%
+  select(Time, JM, VS) %>%
+  pivot_longer(
+    -Time,
+    names_to = "Treatment",
+    values_to = "Mean"
+  )
+
+# -----------------------------
+# Convert SE to long format
+# -----------------------------
+se_df <- df %>%
+  select(Time, JM_SE, VS_SE) %>%
+  pivot_longer(
+    -Time,
+    names_to = "Treatment",
+    values_to = "SE"
+  ) %>%
+  mutate(Treatment = gsub("_SE", "", Treatment))
+
+# -----------------------------
+# Merge Mean + SE
+# -----------------------------
+df_long <- left_join(
+  mean_df,
+  se_df,
+  by = c("Time", "Treatment")
+)
+
+# -----------------------------
+# Rename treatment labels
+# -----------------------------
+df_long$Treatment <- recode(
+  df_long$Treatment,
+  JM = "Jeevamrit",
+  VS = "Vermicompost"
+)
+
+# -----------------------------
+# Plot
+# -----------------------------
+p <- ggplot(
+  df_long,
+  aes(Time, Mean,
+      color = Treatment,
+      shape = Treatment,
+      group = Treatment)
+) +
+  
+  geom_line(linewidth = 1) +
+  
+  geom_point(size = 3) +
+  
+  geom_errorbar(
+    aes(ymin = Mean - SE,
+        ymax = Mean + SE),
+    width = 4,
+    linewidth = 0.6
+  ) +
+  
+  scale_color_manual(values = c(
+    "Jeevamrit" = "#C2A14D",
+    "Vermicompost" = "#A23B3B"
+  )) +
+  
+  scale_y_continuous(
+    limits = c(0, 1.2),
+    breaks = seq(0, 1.2, 0.2)
+  ) +
+  
+  labs(
+    x = "Incubation time (h)",
+    y = "Average Well Color Development (AWCD)",
+    color = "Amendment",
+    shape = "Amendment"
+  ) +
+  
+  theme_bw() +
+  
+  theme(
+    axis.text = element_text(
+      color = "black",
+      size = 15
+    ),
+    
+    axis.title = element_text(
+      face = "bold",
+      size = 15
+    ),
+    
+    legend.title = element_text(
+      face = "bold",
+      size = 15
+    ),
+    
+    legend.text = element_text(
+      face = "bold",
+      size = 15
+    ),
+    
+    strip.text = element_text(
+      face = "bold",
+      size = 15
+    )
+  )
+
+p
+
+# -----------------------------
+# Save figure
+# -----------------------------
+ggsave(
+  "Figures/S9_AWCD_amendments.png",
+  p,
+  width = 6,
+  height = 4,
+  dpi = 600
+)
