@@ -164,7 +164,7 @@ p <- pheatmap(
   color = heat_colors,
   
   cluster_rows = FALSE,
-  cluster_cols = TRUE,
+  cluster_cols = FALSE,
   
   annotation_row = annotation_row,
   annotation_colors = ann_colors,
@@ -200,7 +200,7 @@ print(
     color = heat_colors,
     
     cluster_rows = FALSE,
-    cluster_cols = TRUE,
+    cluster_cols = FALSE,
     
     annotation_row = annotation_row,
     annotation_colors = ann_colors,
