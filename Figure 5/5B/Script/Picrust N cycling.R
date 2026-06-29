@@ -27,7 +27,7 @@ library(scales)
 # 2. Read PICRUSt gene table
 # ----------------------------
 gene_table <- read_csv(
-  "Figure 5/Raw file/nitrogen.csv",
+  "Figure 5/5B/Raw file/nitrogen.csv",
   show_col_types = FALSE
 )
 
@@ -336,7 +336,7 @@ print(p)
 # 15. Save figure
 # ----------------------------
 ggsave(
-  "Figures/5_PICRUSt_Log10_FoldChange_vs_CR3_Nitrogen_Genes.png",
+  "Figures/5B_PICRUSt_Log10_FoldChange_vs_CR3_Nitrogen_Genes.png",
   plot = p,
   width = 20,
   height = 10,
