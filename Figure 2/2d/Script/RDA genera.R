@@ -6,7 +6,7 @@ library(RColorBrewer)
 # ============================================================
 
 df <- read.csv(
-  "Supplementary figures/Figure S7/Raw file/RDA genera.csv",
+  "Figure 2/2d/Raw file/RDA genera.csv",
   check.names = FALSE
 )
 
@@ -156,7 +156,7 @@ print(p)
 # ============================================================
 
 ggsave(
-  filename = "Figures/S7_Genus_mean_relative_abundance.png",
+  filename = "Figures/2d_Genus_mean_relative_abundance.png",
   plot = p,
   width = 10,
   height = 8,
