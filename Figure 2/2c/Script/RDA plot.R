@@ -11,8 +11,8 @@ library(ggrepel)
 library(tibble)
 
 # -------------------- File Paths --------------------
-asv_path  <- "Figure 2/2b/Raw file/ASV plus taxonomy.csv"
-meta_path <- "Figure 2/2b/Raw file/soilmetadata.csv"
+asv_path  <- "Figure 2/2c/Raw file/ASV plus taxonomy.csv"
+meta_path <- "Figure 2/2c/Raw file/soilmetadata.csv"
 
 # -------------------- Load Data --------------------
 otu_tab  <- read.csv(asv_path, row.names = 1)
@@ -255,7 +255,7 @@ geom_segment(
 
 # -------------------- Save Plot --------------------
 ggsave(
-  filename = "Figures/2b_RDAplot.png",
+  filename = "Figures/2c_RDAplot.png",
   plot = last_plot(),
   width = 15,
   height = 10,
