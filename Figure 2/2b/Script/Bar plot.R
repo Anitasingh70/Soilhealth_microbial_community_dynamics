@@ -14,7 +14,7 @@ library(ggh4x)
 # 1. Read data
 # ------------------------------
 tax <- read.csv(
-  "Figure 2/2a/Raw file/ASVtaxonomy relative abundance.csv",
+  "Figure 2/2b/Raw file/ASVtaxonomy relative abundance.csv",
   row.names = 1,
   check.names = FALSE,
   stringsAsFactors = FALSE
@@ -103,13 +103,13 @@ library(ggplot2)
 # ------------------------------
 # 1. Read input files
 # ------------------------------
-asv <- read.csv("Figure 2/2a/Raw file/OTU.csv",
+asv <- read.csv("Figure 2/2b/Raw file/OTU.csv",
                 row.names = 1, check.names = FALSE)
 
-meta <- read.csv("Figure 2/2a/Raw file/metadata.csv",
+meta <- read.csv("Figure 2/2b/Raw file/metadata.csv",
                  row.names = 1, check.names = FALSE)
 
-tax <- read.csv("Figure 2/2a/Raw file/ASV plus taxonomy.csv",
+tax <- read.csv("Figure 2/2b/Raw file/ASV plus taxonomy.csv",
                 row.names = 1, check.names = FALSE)
 
 # ------------------------------
@@ -235,7 +235,7 @@ print(bar_class)
 # 11. Save figure
 # ------------------------------
 ggsave(
-  filename = "Figures/2a_Class_Relative_Abundance_GroupMean_Top30.png",
+  filename = "Figures/2b_Class_Relative_Abundance_GroupMean_Top30.png",
   plot = bar_class,
   width = 12,          # in inches
   height = 9,
