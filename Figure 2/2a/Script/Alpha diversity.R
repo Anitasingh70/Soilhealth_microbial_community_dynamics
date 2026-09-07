@@ -17,7 +17,7 @@ library(ggplot2)
 # ASV/OTU abundance table
 # Rows = ASVs, Columns = Samples
 asv <- read.csv(
-  "Supplementary figures/Figure S5/Raw file/OTU.csv",
+  "Figure 2/2a/Raw file/OTU.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -25,7 +25,7 @@ asv <- read.csv(
 # Sample metadata
 # Rows = Samples, Columns = experimental variables
 meta <- read.csv(
-  "Supplementary figures/Figure S5/Raw file/metadata.csv",
+  "Figure 2/2a/Raw file/metadata.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -33,7 +33,7 @@ meta <- read.csv(
 # Taxonomy table
 # Rows = ASVs, Columns = taxonomic ranks
 tax <- read.csv(
-  "Supplementary figures/Figure S5/Raw file/Taxonomy.csv",
+  "Figure 2/2a/Raw file/Taxonomy.csv",
   row.names = 1,
   check.names = FALSE
 )
@@ -154,7 +154,7 @@ library(tidyverse)
 # ============================================================
 # Load dataset
 # ============================================================
-data <- read.csv("Supplementary figures/Figure S5/Processed data file/alpha.csv")
+data <- read.csv("Figure 2/2a/Processed data file/alpha.csv")
 head(data)
 
 # ============================================================
@@ -248,7 +248,7 @@ print(p_box)
 # Save figure (publication quality)
 # ============================================================
 ggsave(
-  "Figures/S5_AlphaDiversity_Observed_Shannon_Evenness_Boxplot.png",
+  "Figures/2a_AlphaDiversity_Observed_Shannon_Evenness_Boxplot.png",
   p_box,
   width = 16,
   height = 6,
