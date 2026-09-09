@@ -15,10 +15,10 @@ library(pheatmap)
 # -----------------------------
 # Load data
 # -----------------------------
-tax <- read.csv("Supplementary tables/Table S13/Raw file/ASVtaxonomy relative abundance (2).csv",
+tax <- read.csv("Supplementary tables/Table S13/Raw file/ASVtaxonomy relative abundance.csv",
                 row.names = 1, check.names = FALSE)
 
-meta <- read.csv("Supplementary tables/Table S13/Raw file/soilmetadata (2).csv",
+meta <- read.csv("Supplementary tables/Table S13/Raw file/soilmetadata.csv",
                  row.names = 1, check.names = FALSE)
 
 # =========================================================
