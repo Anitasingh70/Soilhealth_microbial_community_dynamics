@@ -36,7 +36,7 @@ library(ggpubr)
 # Columns = 31 substrates
 
 df <- read.csv(
-  "/home/student7/Downloads/sample substrate matrix.csv",
+  "Supplementary tables/Table S15/Raw file/sample substrate matrix.csv",
   row.names = 1,
   check.names = FALSE
 )
