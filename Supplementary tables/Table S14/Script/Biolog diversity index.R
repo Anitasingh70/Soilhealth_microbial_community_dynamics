@@ -125,7 +125,7 @@ library(multcompView)
 # READ DATA
 # =========================================================
 df <- read.csv(
-  "/home/student7/Documents/biologdiversity.csv",
+"Supplementary tables/Table S14/Raw file/biologdiversity.csv",
   check.names = FALSE,
   stringsAsFactors = FALSE
 )
