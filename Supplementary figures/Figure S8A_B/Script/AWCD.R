@@ -1,3 +1,4 @@
+## Figure S8A
 ##AWCD plot faceted by treatment
 rm(list = ls())
 
@@ -7,7 +8,7 @@ library(tidyverse)
 # Read data
 # -----------------------------
 df <- read.csv(
-  "Supplementary figures/Figure S9/Raw file/AWCD.csv",
+  "Supplementary figures/Figure S8A_B/Raw file/AWCD.csv",
   check.names = FALSE
 )
 
@@ -130,7 +131,7 @@ p
 # Save figure
 # -----------------------------
 ggsave(
-  "Figures/S9_AWCD_curves_by_treatment.png",
+  "Figures/S8A_AWCD_curves_by_treatment.png",
   p,
   width = 10,
   height = 4,
@@ -139,6 +140,7 @@ ggsave(
 
 
 
+## Figure S8B
 ##AWCD plot for amendment (JM- Jeevamrit and VS- Vermicompost)
 rm(list = ls())
 
@@ -148,7 +150,7 @@ library(tidyverse)
 # Read data
 # -----------------------------
 df <- read.csv(
-  "Supplementary figures/Figure S9/Raw file/AWCD amendment.csv",
+  "Supplementary figures/Figure S8A_B/Raw file/AWCD amendment.csv",
   check.names = FALSE
 )
 head(df)
@@ -276,7 +278,7 @@ p
 # Save figure
 # -----------------------------
 ggsave(
-  "Figures/S9_AWCD_amendments.png",
+  "Figures/S8B_AWCD_amendments.png",
   p,
   width = 6,
   height = 4,
