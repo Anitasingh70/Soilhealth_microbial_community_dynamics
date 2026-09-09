@@ -108,3 +108,267 @@ write.csv(
   "Ecoplate_Diversity_Indices_72h.csv",
   row.names = FALSE
 )
+
+
+#Statistical test on the diversity indices
+# =========================================================
+# LOAD PACKAGES
+# =========================================================
+library(dplyr)
+library(tidyr)
+library(emmeans)
+library(multcomp)
+library(multcompView)
+
+# =========================================================
+# READ DATA
+# =========================================================
+df <- read.csv(
+  "/home/student7/Documents/biologdiversity.csv",
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+# =========================================================
+# EXTRACT METADATA
+# =========================================================
+df <- df %>%
+  mutate(
+    Soil = sub("_.*", "", Sample),
+    Treatment = sub(".*_", "", Sample)
+  )
+
+# =========================================================
+# CONVERT TO LONG FORMAT
+# =========================================================
+
+# -----------------------------
+# Shannon
+# -----------------------------
+shannon_long <- df %>%
+  dplyr::select(Sample, Soil, Treatment, starts_with("Shannon")) %>%
+  pivot_longer(
+    cols = starts_with("Shannon"),
+    names_to = "Replicate",
+    values_to = "Value"
+  ) %>%
+  mutate(Index = "Shannon")
+
+# -----------------------------
+# Pielou
+# -----------------------------
+pielou_long <- df %>%
+  dplyr::select(Sample, Soil, Treatment, starts_with("Pielou")) %>%
+  pivot_longer(
+    cols = starts_with("Pielou"),
+    names_to = "Replicate",
+    values_to = "Value"
+  ) %>%
+  mutate(Index = "Pielou")
+
+# -----------------------------
+# Simpson
+# -----------------------------
+simpson_long <- df %>%
+  dplyr::select(Sample, Soil, Treatment, starts_with("Simpson")) %>%
+  pivot_longer(
+    cols = starts_with("Simpson"),
+    names_to = "Replicate",
+    values_to = "Value"
+  ) %>%
+  mutate(Index = "Simpson")
+
+# =========================================================
+# COMBINE ALL INDICES
+# =========================================================
+all_long <- bind_rows(
+  shannon_long,
+  pielou_long,
+  simpson_long
+)
+
+# =========================================================
+# CALCULATE MEAN ± SD
+# =========================================================
+summary_table <- all_long %>%
+  group_by(Index, Sample, Soil, Treatment) %>%
+  summarise(
+    Mean = mean(Value),
+    SD = sd(Value),
+    .groups = "drop"
+  )
+
+print(summary_table)
+
+# =========================================================
+# TWO-WAY ANOVA
+# =========================================================
+
+# =========================================================
+# SHANNON
+# =========================================================
+shannon_data <- all_long %>%
+  filter(Index == "Shannon")
+
+anova_shannon <- aov(Value ~ Soil * Treatment, data = shannon_data)
+
+cat("\n========================\n")
+cat("SHANNON TWO-WAY ANOVA\n")
+cat("========================\n")
+
+summary(anova_shannon)
+
+# =========================================================
+# TUKEY POST-HOC
+# =========================================================
+
+shannon_emm <- emmeans(anova_shannon, ~ Soil * Treatment)
+
+shannon_letters <- cld(
+  shannon_emm,
+  Letters = letters,
+  adjust = "tukey"
+)
+
+print(shannon_letters)
+
+# =========================================================
+# PIELOU
+# =========================================================
+pielou_data <- all_long %>%
+  filter(Index == "Pielou")
+
+anova_pielou <- aov(Value ~ Soil * Treatment, data = pielou_data)
+
+cat("\n========================\n")
+cat("PIELOU TWO-WAY ANOVA\n")
+cat("========================\n")
+
+summary(anova_pielou)
+
+pielou_emm <- emmeans(anova_pielou, ~ Soil * Treatment)
+
+pielou_letters <- cld(
+  pielou_emm,
+  Letters = letters,
+  adjust = "tukey"
+)
+
+print(pielou_letters)
+
+# =========================================================
+# SIMPSON
+# =========================================================
+simpson_data <- all_long %>%
+  filter(Index == "Simpson")
+
+anova_simpson <- aov(Value ~ Soil * Treatment, data = simpson_data)
+
+cat("\n========================\n")
+cat("SIMPSON TWO-WAY ANOVA\n")
+cat("========================\n")
+
+summary(anova_simpson)
+
+simpson_emm <- emmeans(anova_simpson, ~ Soil * Treatment)
+
+simpson_letters <- cld(
+  simpson_emm,
+  Letters = letters,
+  adjust = "tukey"
+)
+
+print(simpson_letters)
+
+# =========================================================
+# CREATE FINAL TABLE
+# =========================================================
+
+# Shannon
+shannon_summary <- shannon_data %>%
+  group_by(Sample) %>%
+  summarise(
+    Mean = mean(Value),
+    SD = sd(Value)
+  )
+
+shannon_summary$Letters <- shannon_letters$.group
+
+# Pielou
+pielou_summary <- pielou_data %>%
+  group_by(Sample) %>%
+  summarise(
+    Mean = mean(Value),
+    SD = sd(Value)
+  )
+
+pielou_summary$Letters <- pielou_letters$.group
+
+# Simpson
+simpson_summary <- simpson_data %>%
+  group_by(Sample) %>%
+  summarise(
+    Mean = mean(Value),
+    SD = sd(Value)
+  )
+
+simpson_summary$Letters <- simpson_letters$.group
+
+# =========================================================
+# FORMAT TABLE
+# =========================================================
+
+final_table <- data.frame(
+  Sample = shannon_summary$Sample,
+  
+  Shannon = paste0(
+    round(shannon_summary$Mean, 3),
+    " ± ",
+    round(shannon_summary$SD, 3),
+    " ",
+    shannon_summary$Letters
+  ),
+  
+  Pielou = paste0(
+    round(pielou_summary$Mean, 3),
+    " ± ",
+    round(pielou_summary$SD, 3),
+    " ",
+    pielou_summary$Letters
+  ),
+  
+  Simpson = paste0(
+    round(simpson_summary$Mean, 3),
+    " ± ",
+    round(simpson_summary$SD, 3),
+    " ",
+    simpson_summary$Letters
+  )
+)
+
+print(final_table)
+
+# =========================================================
+# EXPORT TABLE
+# =========================================================
+write.csv(
+  final_table,
+  "/home/student7/Documents/Biolog_Diversity_Statistics.csv",
+  row.names = FALSE
+)
+
+library(car)
+
+# NORMALITY
+shapiro.test(residuals(anova_shannon))
+
+# HOMOGENEITY
+leveneTest(Value ~ Soil * Treatment, data = shannon_data)
+
+shapiro.test(residuals(anova_pielou))
+
+leveneTest(Value ~ Soil * Treatment, data = pielou_data)
+
+shapiro.test(residuals(anova_simpson))
+
+leveneTest(Value ~ Soil * Treatment, data = simpson_data)
