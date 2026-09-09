@@ -7,7 +7,7 @@ library(ineq)
 # 1. Read data
 # -----------------------------------
 df <- read.csv(
-  "/home/student7/Documents/72hourr1.csv",
+  "Supplementary tables/Table S14/Raw file/72hourr1.csv",
   check.names = FALSE,
   stringsAsFactors = FALSE
 )
@@ -105,10 +105,11 @@ print(diversity_indices)
 # -----------------------------------
 write.csv(
   diversity_indices,
-  "Ecoplate_Diversity_Indices_72h.csv",
+  "Ecoplate_Diversity_Indices_72hr1.csv",
   row.names = FALSE
 )
 
+##Similarly, repeat for 72hour r2 and r3 files
 
 #Statistical test on the diversity indices
 # =========================================================
@@ -353,7 +354,7 @@ print(final_table)
 # =========================================================
 write.csv(
   final_table,
-  "/home/student7/Documents/Biolog_Diversity_Statistics.csv",
+  "Biolog_Diversity_Statistics.csv",
   row.names = FALSE
 )
 
