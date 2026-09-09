@@ -34,7 +34,7 @@ TukeyHSD(aov_shan)
 
 
 ##Output
- alpha <- read.csv("/home/student7/Music/alpha.csv",
+ alpha <- read.csv("Supplementary tables/Table S12/Raw file/alpha.csv",
 +                   row.names = 1, check.names = FALSE)
 > head(alpha)
      Soil type Treatment Replicate Observed ASVs Shannon Index Evenness Index
