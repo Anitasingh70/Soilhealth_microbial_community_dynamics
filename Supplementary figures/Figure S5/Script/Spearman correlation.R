@@ -13,7 +13,7 @@ library(corrplot)
 # -------------------------------
 # Load Data
 # -------------------------------
-data <- read.csv("Supplementary figures/Figure S4/Raw file/edaphic metadata.csv", check.names = FALSE)
+data <- read.csv("Supplementary figures/Figure S5/Raw file/edaphic metadata.csv", check.names = FALSE)
 head(data)
 
 # Clean column names
