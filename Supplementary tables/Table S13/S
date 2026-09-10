@@ -994,3 +994,1125 @@ kruskal.test(Shannon ~ interaction(Soil, Treatment), data = alpha)
 TukeyHSD(aov_obs)
 TukeyHSD(aov_shan)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Taxonomic bar plot at "Class" level
+# ------------------------------
+# Load required libraries
+# ------------------------------
+library(dplyr)
+library(readr)
+library(microeco)
+library(ggplot2)
+
+# ------------------------------
+# 1. Read input files
+# ------------------------------
+meta <- read.csv("/home/student7/Downloads/soilmetadata (2).csv",
+                 row.names = 1, check.names = FALSE)
+
+tax <- read.csv("/home/student7/Downloads/ASVtaxonomy relative abundance (2).csv",
+                row.names = 1, check.names = FALSE)
+
+
+head(meta)
+head(tax)
+
+
+library(dplyr)
+
+# Remove taxonomy columns
+asv_only <- tax %>%
+  select(-(Kingdom:Genus))
+
+# Transpose → samples as rows
+asv_mat <- t(as.matrix(asv_only))
+
+# Convert to dataframe
+asv_mat <- as.data.frame(asv_mat)
+
+# Check structure
+dim(asv_mat)
+head(rownames(asv_mat))
+
+
+# Ensure same samples and order
+common_samples <- intersect(rownames(meta), rownames(asv_mat))
+
+meta2 <- meta[common_samples, ]
+asv_mat2 <- asv_mat[common_samples, ]
+
+# IMPORTANT check
+all(rownames(meta2) == rownames(asv_mat2))
+
+env <- meta2 %>%
+  select(pH, EC, ORP, Fe, AP, NitrateN, AmmoniaN, `Total N`,
+         SOC, Dehydrogenase, Phosphatase, Urease)
+
+
+library(vegan)
+
+# Microbial community (Bray-Curtis)
+dist.micro <- vegdist(asv_mat2, method = "bray")
+
+# Scale environmental variables (VERY IMPORTANT)
+env.scaled <- scale(env)
+
+# Environmental distance (Euclidean)
+dist.env <- dist(env.scaled)
+
+
+mantel.global <- mantel(
+  dist.micro,
+  dist.env,
+  method = "spearman",
+  permutations = 999
+)
+
+mantel.global
+
+mantel_results <- data.frame(
+  Variable = colnames(env),
+  R = NA,
+  P = NA
+)
+
+for(i in 1:ncol(env)) {
+  
+  var <- env[, i, drop = FALSE]
+  var.scaled <- scale(var)
+  dist.var <- dist(var.scaled)
+  
+  res <- mantel(dist.micro, dist.var,
+                method = "spearman",
+                permutations = 999)
+  
+  mantel_results$R[i] <- res$statistic
+  mantel_results$P[i] <- res$signif
+}
+
+# Multiple testing correction (BH)
+mantel_results$P_adj <- p.adjust(mantel_results$P, method = "BH")
+
+mantel_results
+
+
+
+
+
+
+
+
+
+
+
+library(dplyr)
+
+# Remove taxonomy columns except Phylum/Class
+tax_sub <- tax %>%
+  select(Phylum, Class, everything())
+
+# Extract abundance only
+abundance <- tax_sub %>%
+  select(-(Phylum:Class))
+
+# Transpose → samples as rows
+asv_mat <- t(as.matrix(abundance))
+asv_mat <- as.data.frame(asv_mat)
+
+# Add Phylum info back
+abundance$Phylum <- tax$Phylum
+
+# Sum ASVs within each Phylum
+phyla_abund <- abundance %>%
+  group_by(Phylum) %>%
+  summarise(across(everything(), sum))
+
+# Convert to dataframe
+phyla_abund <- as.data.frame(phyla_abund)
+
+# Set rownames
+rownames(phyla_abund) <- phyla_abund$Phylum
+phyla_abund$Phylum <- NULL
+
+# Transpose → samples as rows
+phyla_mat <- t(as.matrix(phyla_abund))
+phyla_mat <- as.data.frame(phyla_mat)
+
+
+library(dplyr)
+
+# Keep Phylum + sample columns only
+abundance <- tax %>%
+  select(Phylum, starts_with("C_"), starts_with("O_"), starts_with("N_"))
+
+phyla_abund <- abundance %>%
+  group_by(Phylum) %>%
+  summarise(across(where(is.numeric), sum))
+
+# Set rownames
+phyla_abund <- as.data.frame(phyla_abund)
+rownames(phyla_abund) <- phyla_abund$Phylum
+phyla_abund$Phylum <- NULL
+
+# Transpose
+phyla_mat <- t(as.matrix(phyla_abund))
+phyla_mat <- as.data.frame(phyla_mat)
+
+head(phyla_mat)
+
+# Mean abundance of each phylum
+phyla_mean <- colMeans(phyla_mat)
+
+# Keep phyla >1% (0.01)
+phyla_keep <- phyla_mean[phyla_mean > 0.01]
+
+# Subset matrix
+phyla_mat_filt <- phyla_mat[, names(phyla_keep)]
+
+env_scaled <- scale(meta[, c("pH", "EC", "ORP", "Fe", "AP", "NitrateN", "AmmoniaN", "Total N",
+                             "SOC", "Dehydrogenase", "Phosphatase", "Urease")])
+
+cor_results <- cor(phyla_mat_filt, env_scaled, method = "spearman")
+
+library(Hmisc)
+res <- rcorr(as.matrix(phyla_mat_filt), as.matrix(env_scaled), type = "spearman")
+
+cor_matrix <- res$r
+p_matrix <- res$P
+
+
+cor_env_phy <- cor_matrix[1:ncol(phyla_mat_filt), 
+                          (ncol(phyla_mat_filt)+1):ncol(cor_matrix)]
+
+p_env_phy <- p_matrix[1:ncol(phyla_mat_filt), 
+                      (ncol(phyla_mat_filt)+1):ncol(cor_matrix)]
+
+
+p_adj <- matrix(p.adjust(p_env_phy, method = "BH"),
+                nrow = nrow(p_env_phy))
+
+rownames(p_adj) <- rownames(p_env_phy)
+colnames(p_adj) <- colnames(p_env_phy)
+round(cor_env_phy, 3)
+round(p_adj, 3)
+sig_levels <- ifelse(p_adj < 0.001, "***",
+                     ifelse(p_adj < 0.01, "**",
+                            ifelse(p_adj < 0.05, "*", "")))
+
+cor_sig <- paste0(round(cor_env_phy, 2), sig_levels)
+
+cor_sig
+
+library(reshape2)
+
+cor_df <- melt(cor_env_phy)
+p_df   <- melt(p_adj)
+
+colnames(cor_df) <- c("Phylum", "Variable", "R")
+colnames(p_df)   <- c("Phylum", "Variable", "P_adj")
+
+final_df <- merge(cor_df, p_df, by = c("Phylum", "Variable"))
+
+# Add significance
+final_df$Significance <- ifelse(final_df$P_adj < 0.001, "***",
+                                ifelse(final_df$P_adj < 0.01, "**",
+                                       ifelse(final_df$P_adj < 0.05, "*", "")))
+
+head(final_df)
+
+write.csv(final_df, "phyla_env_spearman_results.csv", row.names = FALSE)
+
+library(pheatmap)
+
+pheatmap(cor_env_phy,
+         display_numbers = sig_levels,
+         number_color = "black",
+         fontsize_number = 10,
+         cluster_rows = TRUE,
+         cluster_cols = TRUE)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#***********************************************************
+#*   Spearman Correlation: Phylum/Class vs Edaphic Variables
+#***********************************************************
+
+rm(list = ls())
+
+# -----------------------------
+# Load packages
+# -----------------------------
+library(dplyr)
+library(Hmisc)
+library(reshape2)
+library(pheatmap)
+
+# -----------------------------
+# Load data
+# -----------------------------
+tax <- read.csv("/home/student7/Downloads/ASVtaxonomy relative abundance (2).csv",
+                row.names = 1, check.names = FALSE)
+
+meta <- read.csv("/home/student7/Downloads/soilmetadata (2).csv",
+                 row.names = 1, check.names = FALSE)
+
+# =========================================================
+#                PHYLUM-LEVEL ANALYSIS
+# =========================================================
+
+# -----------------------------
+# 1. Aggregate ASVs → Phylum
+# -----------------------------
+abundance_phy <- tax %>%
+  select(Phylum, starts_with("C_"), starts_with("O_"), starts_with("N_"))
+
+phyla_abund <- abundance_phy %>%
+  group_by(Phylum) %>%
+  summarise(across(where(is.numeric), sum))
+
+# Format matrix
+phyla_abund <- as.data.frame(phyla_abund)
+rownames(phyla_abund) <- phyla_abund$Phylum
+phyla_abund$Phylum <- NULL
+
+# Transpose → samples as rows
+phyla_mat <- t(as.matrix(phyla_abund))
+phyla_mat <- as.data.frame(phyla_mat)
+
+# -----------------------------
+# 2. Filter phyla (>1%)
+# -----------------------------
+phyla_mean <- colMeans(phyla_mat)
+phyla_keep <- phyla_mean[phyla_mean > 0.01]
+
+phyla_mat_filt <- phyla_mat[, names(phyla_keep)]
+
+# -----------------------------
+# 3. Prepare environmental data
+# -----------------------------
+env <- meta[, c("pH", "EC", "ORP", "Fe", "AP", "NitrateN",
+                "AmmoniaN", "Total N", "SOC",
+                "Dehydrogenase", "Phosphatase", "Urease")]
+
+env_scaled <- scale(env)
+
+# -----------------------------
+# 4. Spearman correlation
+# -----------------------------
+res_phy <- rcorr(as.matrix(phyla_mat_filt),
+                 as.matrix(env_scaled),
+                 type = "spearman")
+
+cor_matrix <- res_phy$r
+p_matrix   <- res_phy$P
+
+# Extract only phylum vs environment
+cor_phy <- cor_matrix[1:ncol(phyla_mat_filt),
+                      (ncol(phyla_mat_filt)+1):ncol(cor_matrix)]
+
+p_phy <- p_matrix[1:ncol(phyla_mat_filt),
+                  (ncol(phyla_mat_filt)+1):ncol(p_matrix)]
+
+# -----------------------------
+# 5. Multiple testing correction (BH)
+# -----------------------------
+p_phy_adj <- matrix(p.adjust(p_phy, method = "BH"),
+                    nrow = nrow(p_phy))
+
+rownames(p_phy_adj) <- rownames(p_phy)
+colnames(p_phy_adj) <- colnames(p_phy)
+
+# -----------------------------
+# 6. Significance labels
+# -----------------------------
+sig_phy <- ifelse(p_phy_adj < 0.001, "***",
+                  ifelse(p_phy_adj < 0.01, "**",
+                         ifelse(p_phy_adj < 0.05, "*", "")))
+
+# -----------------------------
+# 7. Save results
+# -----------------------------
+cor_df <- melt(cor_phy)
+p_df   <- melt(p_phy_adj)
+
+colnames(cor_df) <- c("Phylum", "Variable", "R")
+colnames(p_df)   <- c("Phylum", "Variable", "P_adj")
+
+phy_final <- merge(cor_df, p_df, by = c("Phylum", "Variable"))
+
+phy_final$Significance <- ifelse(phy_final$P_adj < 0.001, "***",
+                                 ifelse(phy_final$P_adj < 0.01, "**",
+                                        ifelse(phy_final$P_adj < 0.05, "*", "")))
+
+write.csv(phy_final, "phyla_env_spearman_results.csv", row.names = FALSE)
+
+# -----------------------------
+# 8. Heatmap (Phylum)
+# -----------------------------
+pheatmap(cor_phy,
+         display_numbers = sig_phy,
+         number_color = "black",
+         fontsize_number = 10,
+         cluster_rows = TRUE,
+         cluster_cols = TRUE,
+         main = "Phylum vs Edaphic Variables")
+
+
+# =========================================================
+#                CLASS-LEVEL ANALYSIS
+# =========================================================
+
+# -----------------------------
+# 1. Aggregate ASVs → Class
+# -----------------------------
+abundance_class <- tax %>%
+  select(Class, starts_with("C_"), starts_with("O_"), starts_with("N_"))
+
+class_abund <- abundance_class %>%
+  group_by(Class) %>%
+  summarise(across(where(is.numeric), sum))
+
+# Format matrix
+class_abund <- as.data.frame(class_abund)
+rownames(class_abund) <- class_abund$Class
+class_abund$Class <- NULL
+
+# Transpose
+class_mat <- t(as.matrix(class_abund))
+class_mat <- as.data.frame(class_mat)
+
+# -----------------------------
+# 2. Filter classes (>1%)
+# -----------------------------
+class_mean <- colMeans(class_mat)
+class_keep <- class_mean[class_mean > 0.01]
+
+class_mat_filt <- class_mat[, names(class_keep)]
+
+# -----------------------------
+# 3. Spearman correlation
+# -----------------------------
+res_class <- rcorr(as.matrix(class_mat_filt),
+                   as.matrix(env_scaled),
+                   type = "spearman")
+
+cor_matrix_c <- res_class$r
+p_matrix_c   <- res_class$P
+
+cor_class <- cor_matrix_c[1:ncol(class_mat_filt),
+                          (ncol(class_mat_filt)+1):ncol(cor_matrix_c)]
+
+p_class <- p_matrix_c[1:ncol(class_mat_filt),
+                      (ncol(class_mat_filt)+1):ncol(p_matrix_c)]
+
+# -----------------------------
+# 4. BH correction
+# -----------------------------
+p_class_adj <- matrix(p.adjust(p_class, method = "BH"),
+                      nrow = nrow(p_class))
+
+rownames(p_class_adj) <- rownames(p_class)
+colnames(p_class_adj) <- colnames(p_class)
+
+# -----------------------------
+# 5. Significance labels
+# -----------------------------
+sig_class <- ifelse(p_class_adj < 0.001, "***",
+                    ifelse(p_class_adj < 0.01, "**",
+                           ifelse(p_class_adj < 0.05, "*", "")))
+
+# -----------------------------
+# 6. Save results
+# -----------------------------
+cor_df_c <- melt(cor_class)
+p_df_c   <- melt(p_class_adj)
+
+colnames(cor_df_c) <- c("Class", "Variable", "R")
+colnames(p_df_c)   <- c("Class", "Variable", "P_adj")
+
+class_final <- merge(cor_df_c, p_df_c, by = c("Class", "Variable"))
+
+class_final$Significance <- ifelse(class_final$P_adj < 0.001, "***",
+                                   ifelse(class_final$P_adj < 0.01, "**",
+                                          ifelse(class_final$P_adj < 0.05, "*", "")))
+
+write.csv(class_final, "class_env_spearman_results.csv", row.names = FALSE)
+
+# -----------------------------
+# 7. Heatmap (Class)
+# -----------------------------
+pheatmap(cor_class,
+         display_numbers = sig_class,
+         number_color = "black",
+         fontsize_number = 10,
+         cluster_rows = TRUE,
+         cluster_cols = TRUE,
+         main = "Class vs Edaphic Variables")
+
+#***********************************************************
+#* END
+#***********************************************************
+
+
+
+
+
+
+# phyla_mat_filt → samples × phyla (>1%)
+head(class_mat_filt)
+
+# Make sure rownames match
+all(rownames(phyla_mat_filt) == rownames(meta))
+
+# Add grouping variables
+phyla_mat_filt$Soil <- meta$Soiltype
+phyla_mat_filt$Treatment <- meta$Treatment
+
+simper_soil <- simper(
+  phyla_mat_filt[, -c(ncol(phyla_mat_filt)-1, ncol(phyla_mat_filt))],
+  group = phyla_mat_filt$Soil,
+  permutations = 999
+)
+
+summary(simper_soil)
+
+simper_CO <- simper_soil$C_O
+head(simper_CO)
+
+simper_list <- lapply(simper_soil, function(x) {
+  df <- as.data.frame(x)
+  df$Taxon <- rownames(df)
+  return(df)
+})
+
+# Add comparison names
+for(i in names(simper_list)){
+  simper_list[[i]]$Comparison <- i
+}
+
+simper_df <- do.call(rbind, simper_list)
+
+simper_df <- simper_df %>%
+  filter(average > 0.01)
+
+simper_df$Contribution <- simper_df$average / sum(simper_df$average) * 100
+
+final_simper_soil <- simper_df %>%
+  select(Comparison, Taxon, Contribution) %>%
+  arrange(Comparison, desc(Contribution))
+
+write.csv(final_simper_soil, "SIMPER_soil_phylum.csv", row.names = FALSE)
+
+
+simper_trt <- simper(
+  phyla_mat_filt[, -c(ncol(phyla_mat_filt)-1, ncol(phyla_mat_filt))],
+  group = phyla_mat_filt$Treatment,
+  permutations = 999
+)
+
+
+simper_list_trt <- lapply(simper_trt, function(x) {
+  df <- as.data.frame(x)
+  df$Taxon <- rownames(df)
+  return(df)
+})
+
+for(i in names(simper_list_trt)){
+  simper_list_trt[[i]]$Comparison <- i
+}
+
+simper_df_trt <- do.call(rbind, simper_list_trt)
+
+simper_df_trt$Contribution <- simper_df_trt$average / sum(simper_df_trt$average) * 100
+
+write.csv(simper_df_trt, "SIMPER_treatment_phylum.csv", row.names = FALSE)
+library(tidyr)
+
+simper_wide <- simper_df %>%
+  select(Comparison, Taxon, Contribution) %>%
+  pivot_wider(names_from = Taxon, values_from = Contribution)
+
+write.csv(simper_wide, "SIMPER_soil_wide.csv", row.names = FALSE)
+
+
+
+library(vegan)
+
+
+# Check matching
+all(rownames(class_mat_filt) == rownames(meta))
+
+# Add grouping variables
+class_mat_filt$Soil <- meta$Soiltype
+class_mat_filt$Treatment <- meta$Treatment
+
+simper_soil_class <- simper(
+  class_mat_filt[, !(colnames(class_mat_filt) %in% c("Soil", "Treatment"))],
+  group = class_mat_filt$Soil,
+  permutations = 999
+)
+
+simper_list <- lapply(simper_soil_class, function(x) {
+  df <- as.data.frame(x)
+  df$Class <- rownames(df)
+  return(df)
+})
+
+# Add comparison name
+for(i in names(simper_list)){
+  simper_list[[i]]$Comparison <- i
+}
+
+simper_df <- do.call(rbind, simper_list)
+library(dplyr)
+simper_df <- simper_df %>%
+  group_by(Comparison) %>%
+  mutate(Contribution = average / sum(average) * 100)
+
+
+write.csv(simper_df, "SIMPER_class_soil.csv", row.names = FALSE)
+library(tidyr)
+
+simper_wide <- simper_df %>%
+  select(Comparison, Class, Contribution) %>%
+  pivot_wider(names_from = Class, values_from = Contribution)
+
+write.csv(simper_wide, "SIMPERclass_soil_wide.csv", row.names = FALSE)
+simper_top_class <- simper_df %>%
+  group_by(Comparison) %>%
+  arrange(desc(Contribution)) %>%
+  slice_head(n = 10)   # top 10 classes per comparison
+write.csv(simper_top_class, "SIMPER_class_soil_top10.csv", row.names = FALSE)
+
+
+
+
+
+
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Load data
+its <- read.csv("/home/student7/Downloads/its.csv",
+                row.names = 1, check.names = FALSE)
+
+# Clean taxonomy names
+its$Phylum <- gsub("p__", "", its$Phylum)
+its$Class  <- gsub("c__", "", its$Class)
+its$Genus  <- gsub("g__", "", its$Genus)
+
+# Replace NA / unclassified
+its$Genus[is.na(its$Genus) | its$Genus == ""] <- "Unclassified"
+
+# Keep only Genus + sample columns
+abundance <- its %>%
+  select(Genus, starts_with("C_"), starts_with("O_"), starts_with("N_"))
+
+
+genus_abund <- abundance %>%
+  group_by(Genus) %>%
+  summarise(across(where(is.numeric), sum))
+
+# Convert to matrix
+genus_abund <- as.data.frame(genus_abund)
+rownames(genus_abund) <- genus_abund$Genus
+genus_abund$Genus <- NULL
+
+# Transpose (samples as rows)
+genus_mat <- t(as.matrix(genus_abund))
+genus_mat <- as.data.frame(genus_mat)
+
+genus_rel <- genus_mat / rowSums(genus_mat)
+
+genus_mean <- colMeans(genus_rel)
+genus_keep <- genus_mean[genus_mean > 0.01]
+
+genus_rel_filt <- genus_rel[, names(genus_keep)]
+
+genus_rel_long <- genus_rel_filt %>%
+  mutate(Sample = rownames(.)) %>%
+  pivot_longer(-Sample, names_to = "Genus", values_to = "RelAbund")
+
+ggplot(genus_rel_long, aes(x = Sample, y = RelAbund, fill = Genus)) +
+  geom_bar(stat = "identity") +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1)) +
+  ylab("Relative abundance") +
+  xlab("Sample")
+
+
+
+
+##Absolute abundance
+# Mean absolute abundance (use original, not log)
+genus_mean_abs <- colMeans(genus_mat)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Taxonomic bar plot at "Class" level
+# ------------------------------
+# Load required libraries
+# ------------------------------
+library(dplyr)
+library(readr)
+library(microeco)
+library(ggplot2)
+
+# ------------------------------
+# 1. Read input files
+# ------------------------------
+meta <- read.csv("/home/student7/Downloads/soilmetadata (2).csv",
+                 row.names = 1, check.names = FALSE)
+
+alpha <- read.csv("/home/student7/Downloads/alpha_diversity.csv",
+                row.names = 1, check.names = FALSE)
+
+
+head(meta)
+head(alpha)
+
+
+library(dplyr)
+
+# Remove taxonomy columns
+asv_only <- tax %>%
+  select(-(Kingdom:Genus))
+
+# Transpose → samples as rows
+asv_mat <- t(as.matrix(asv_only))
+
+# Convert to dataframe
+asv_mat <- as.data.frame(asv_mat)
+
+# Check structure
+dim(asv_mat)
+head(rownames(asv_mat))
+
+
+# Ensure same samples and order
+common_samples <- intersect(rownames(meta), rownames(asv_mat))
+
+meta2 <- meta[common_samples, ]
+asv_mat2 <- asv_mat[common_samples, ]
+
+# IMPORTANT check
+all(rownames(meta2) == rownames(asv_mat2))
+
+env <- meta2 %>%
+  select(pH, EC, ORP, Fe, AP, NitrateN, AmmoniaN, `Total N`,
+         SOC, Dehydrogenase, Phosphatase, Urease)
+
+
+library(vegan)
+
+# Microbial community (Bray-Curtis)
+dist.micro <- vegdist(asv_mat2, method = "bray")
+
+# Scale environmental variables (VERY IMPORTANT)
+env.scaled <- scale(env)
+
+# Environmental distance (Euclidean)
+dist.env <- dist(env.scaled)
+
+
+mantel.global <- mantel(
+  dist.micro,
+  dist.env,
+  method = "spearman",
+  permutations = 999
+)
+
+mantel.global
+#Mantel statistic based on Spearman's rank correlation rho 
+
+#Call:
+#mantel(xdis = dist.micro, ydis = dist.env, method = "spearman",      permutations = 999) 
+
+#Mantel statistic r: 0.004339 
+#      Significance: 0.475 
+
+#Upper quantiles of permutations (null model):
+#  90%   95% 97.5%   99% 
+#0.124 0.164 0.190 0.234 
+#Permutation: free
+#Number of permutations: 999
+
+#mantel_results <- data.frame(
+#  Variable = colnames(env),
+#  R = NA,
+#  P = NA
+#)
+
+for(i in 1:ncol(env)) {
+  
+  var <- env[, i, drop = FALSE]
+  var.scaled <- scale(var)
+  dist.var <- dist(var.scaled)
+  
+  res <- mantel(dist.micro, dist.var,
+                method = "spearman",
+                permutations = 999)
+  
+  mantel_results$R[i] <- res$statistic
+  mantel_results$P[i] <- res$signif
+}
+
+# Multiple testing correction (BH)
+mantel_results$P_adj <- p.adjust(mantel_results$P, method = "BH")
+
+mantel_results
+Variable           R     P     P_adj
+1             pH  0.07184473 0.189 0.4536000
+2             EC -0.10765354 0.926 0.9260000
+3            ORP  0.04552387 0.292 0.5005714
+4             Fe -0.01507981 0.559 0.6708000
+5             AP  0.17723852 0.040 0.1600000
+6       NitrateN -0.03345792 0.634 0.6916364
+7       AmmoniaN  0.05255702 0.257 0.5005714
+8        Total N -0.01075079 0.520 0.6708000
+9            SOC  0.20521793 0.009 0.0540000
+10 Dehydrogenase  0.10819682 0.116 0.3480000
+11   Phosphatase  0.28718549 0.002 0.0240000
+12        Urease  0.01009364 0.437 0.6555000
+# Top 10 genera
+top_genus <- names(sort(genus_mean_abs, decreasing = TRUE))[1:30]
+genus_abs_long$Genus <- ifelse(genus_abs_long$Genus %in% top_genus,
+                               genus_abs_long$Genus,
+                               "Others")
+
+
+library(dplyr)
+
+genus_abs_long_filt <- genus_abs_long %>%
+  group_by(Sample, Genus) %>%
+  summarise(Abundance_log = sum(Abundance_log), .groups = "drop")
+
+
+ggplot(genus_abs_long_filt, aes(x = Sample, y = Abundance_log, fill = Genus)) +
+  geom_bar(stat = "identity") +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1)) +
+  ylab("Log10 absolute abundance") +
+  xlab("Sample")
+
+
+
+
+# -------------------------------
+# Load libraries
+# -------------------------------
+library(vegan)
+library(dplyr)
+
+# -------------------------------
+# Load data
+# -------------------------------
+meta <- read.csv("/home/student7/Downloads/soilmetadata (2).csv",
+                 row.names = 1, check.names = FALSE)
+
+alpha <- read.csv("/home/student7/Downloads/alpha_diversity.csv",
+                  row.names = 1, check.names = FALSE)
+head(meta)
+head(alpha)
+colnames(meta) <- make.names(colnames(meta))
+# -------------------------------
+# Keep only numeric edaphic variables
+# -------------------------------
+env <- meta %>%
+  dplyr::select(pH, EC, ORP, Fe, AP,
+                NitrateN, AmmoniaN, Total.N,
+                SOC, Dehydrogenase, Phosphatase, Urease)
+
+
+# -------------------------------
+# Make sure row order matches
+# -------------------------------
+alpha <- alpha[rownames(env), ]
+str(alpha)
+head(alpha$Observed)
+# -------------------------------
+# Distance matrices
+# -------------------------------
+env_dist <- dist(scale(env), method = "euclidean")
+
+rich_dist <- dist(alpha$Observed, method = "euclidean")
+div_dist  <- dist(alpha$Shannon, method = "euclidean")
+colSums(is.na(env))
+is.na(alpha$Observed)
+is.na(alpha$Shannon)
+# -------------------------------
+# Mantel tests (Spearman)
+# -------------------------------
+mantel_rich <- mantel(env_dist, rich_dist,
+                      method = "spearman", permutations = 9999)
+
+mantel_div  <- mantel(env_dist, div_dist,
+                      method = "spearman", permutations = 9999)
+
+# -------------------------------
+# Extract results
+# -------------------------------
+mantel_rich
+mantel_div
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# -------------------------------
+# Combine alpha + env data
+# -------------------------------
+combined <- cbind(alpha, env)
+
+# -------------------------------
+# Select variables
+# -------------------------------
+alpha_vars <- combined %>%
+  dplyr::select(Observed, Shannon, Pielou)
+
+env_vars <- combined %>%
+  dplyr::select(pH, EC, ORP, Fe, AP,
+                NitrateN, AmmoniaN, Total.N,
+                SOC, Dehydrogenase, Phosphatase, Urease)
+
+# -------------------------------
+# Initialize results storage
+# -------------------------------
+results <- data.frame()
+
+# -------------------------------
+# Loop through all combinations
+# -------------------------------
+for(a in colnames(alpha_vars)) {
+  for(e in colnames(env_vars)) {
+    
+    test <- cor.test(alpha_vars[[a]], env_vars[[e]],
+                     method = "spearman")
+    
+    results <- rbind(results, data.frame(
+      Alpha_metric = a,
+      Soil_variable = e,
+      r_value = test$estimate,
+      p_value = test$p.value
+    ))
+  }
+}
+
+# -------------------------------
+# BH correction
+# -------------------------------
+results$p_adj <- p.adjust(results$p_value, method = "BH")
+
+# -------------------------------
+# Add significance symbols
+# -------------------------------
+results$signif <- cut(results$p_adj,
+                      breaks = c(-Inf, 0.001, 0.01, 0.05, 0.1, Inf),
+                      labels = c("***", "**", "*", "†", ""))
+
+# -------------------------------
+# Sort by significance
+# -------------------------------
+results <- results %>%
+  arrange(p_adj)
+
+# View results
+head(results, 20)
+
+
+
+
+
+
+
+# -------------------------------
+# Combine data
+# -------------------------------
+combined <- cbind(meta[, c("Soiltype", "Treatment")], alpha, env)
+
+# Create treatment label
+combined$Group <- paste(combined$Soiltype, combined$Treatment, sep = "_")
+
+# -------------------------------
+# Average replicates
+# -------------------------------
+combined_mean <- combined %>%
+  group_by(Group) %>%
+  summarise(across(where(is.numeric), mean), .groups = "drop")
+
+# -------------------------------
+# Split again
+# -------------------------------
+alpha_mean <- combined_mean %>%
+  dplyr::select(Observed, Shannon, Pielou)
+
+env_mean <- combined_mean %>%
+  dplyr::select(pH, EC, ORP, Fe, AP,
+                NitrateN, AmmoniaN, Total.N,
+                SOC, Dehydrogenase, Phosphatase, Urease)
+
+
+alpha_mean
+env_mean
+
+# -------------------------------
+# Distance matrices (treatment means)
+# -------------------------------
+env_dist <- dist(scale(env_mean), method = "euclidean")
+
+rich_dist <- dist(alpha_mean$Observed, method = "euclidean")
+div_dist  <- dist(alpha_mean$Shannon, method = "euclidean")
+
+# -------------------------------
+# Mantel test
+# -------------------------------
+mantel_rich <- mantel(env_dist, rich_dist,
+                      method = "spearman", permutations = 9999)
+
+mantel_div  <- mantel(env_dist, div_dist,
+                      method = "spearman", permutations = 9999)
+
+mantel_rich
+mantel_div
+
+
+# Combine
+combined_mean2 <- cbind(alpha_mean, env_mean)
+
+results_mean <- data.frame()
+
+for(a in colnames(alpha_mean)) {
+  for(e in colnames(env_mean)) {
+    
+    test <- cor.test(alpha_mean[[a]], env_mean[[e]],
+                     method = "spearman")
+    
+    results_mean <- rbind(results_mean, data.frame(
+      Alpha_metric = a,
+      Soil_variable = e,
+      r_value = as.numeric(test$estimate),
+      p_value = test$p.value
+    ))
+  }
+}
+
+# BH correction
+results_mean$p_adj <- p.adjust(results_mean$p_value, method = "BH")
+
+# Significance symbols
+results_mean$signif <- cut(results_mean$p_adj,
+                           breaks = c(-Inf, 0.001, 0.01, 0.05, 0.1, Inf),
+                           labels = c("***", "**", "*", "†", ""))
+
+# Sort
+results_mean <- results_mean %>%
+  arrange(p_adj)
+
+head(results_mean, 20)
+
+
+
+
+
+
+
+
+
+
+
+
+
+alpha <- read.csv("/home/student7/Music/alpha.csv",
+                  row.names = 1, check.names = FALSE)
+head(alpha)
+colnames(alpha) <- c("Soil", "Treatment", "Replicate",
+                     "Observed", "Shannon", "Evenness")
+alpha$Soil <- factor(alpha$Soil)
+alpha$Treatment <- factor(alpha$Treatment)
+
+aov_obs <- aov(Observed ~ Soil * Treatment, data = alpha)
+summary(aov_obs)
+
+aov_shan <- aov(Shannon ~ Soil * Treatment, data = alpha)
+summary(aov_shan)
+
+aov_even <- aov(Evenness ~ Soil * Treatment, data = alpha)
+summary(aov_even)
+
+shapiro.test(residuals(aov_obs))
+shapiro.test(residuals(aov_shan))
+
+library(car)
+leveneTest(Observed ~ Soil * Treatment, data = alpha)
+leveneTest(Shannon ~ Soil * Treatment, data = alpha)
+
+kruskal.test(Observed ~ interaction(Soil, Treatment), data = alpha)
+kruskal.test(Shannon ~ interaction(Soil, Treatment), data = alpha)
+
+TukeyHSD(aov_obs)
+TukeyHSD(aov_shan)
+
