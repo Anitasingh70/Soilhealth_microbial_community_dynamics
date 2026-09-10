@@ -23,9 +23,12 @@ p <- pheatmap(
   fontsize_row = 8,
   fontsize_col = 10,
   
+  # Make all heatmap cells white
+  color = "white",
   
-  border_color = "black",   # black borders around tiles
-  linewidths = 0.5          # border thickness
+  # Keep black borders around tiles
+  border_color = "black",
+  linewidths = 0.5
 )
 
 # Save figure
@@ -45,6 +48,9 @@ pheatmap(
   
   fontsize_row = 8,
   fontsize_col = 10,
+  
+  # Make all heatmap cells white
+  color = "white",
   
   border_color = "black",
   linewidths = 0.5
