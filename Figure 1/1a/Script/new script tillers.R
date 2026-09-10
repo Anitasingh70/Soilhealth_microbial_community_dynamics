@@ -9,7 +9,7 @@ library(tidyverse)
 # ------------------------------------------------------------
 # Load dataset
 # ------------------------------------------------------------
-data <- read.csv("/home/student7/Downloads/tillers (1).csv")
+data <- read.csv("Figure 1/1a/Raw file/tillers.csv")
 
 # ------------------------------------------------------------
 # Recode factors
