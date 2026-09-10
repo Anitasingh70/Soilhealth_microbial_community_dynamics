@@ -116,7 +116,7 @@ print(p_box)
 # Save figure
 # ------------------------------------------------------------
 ggsave(
-  "1a_Boxplot_Tillers.png",
+  "Figures/1a_Boxplot_Tillers.png",
   plot = p_box,
   width = 15,
   height = 6,
