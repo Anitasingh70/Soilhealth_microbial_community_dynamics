@@ -5,7 +5,7 @@ library(pheatmap)
 # Read data
 # =========================================================
 
-soil <- read.csv(
+treatment <- read.csv(
   "Figure 6/6b/Raw file/Treatment.csv",
   check.names = FALSE,
   stringsAsFactors = FALSE
