@@ -100,7 +100,7 @@ The following versions were recorded from the supplied `R_package_versions.csv` 
 | `grid` | `4.6.1` | Graphics layout (bundled) |
 | `grDevices` | `4.6.1` | Graphics devices (bundled) |
 
-**External software and databases:** The manuscript reports PICRUSt2 **2.5.2**, Cutadapt **4.9** and SILVA **v138.2**. These tools/databases are not versioned by the R package inventory.
+**External software and databases:** The analysis also uses PICRUSt2 **2.5.2**, Cutadapt **4.9** and SILVA **v138.2**.
 
 ## Getting started
 
