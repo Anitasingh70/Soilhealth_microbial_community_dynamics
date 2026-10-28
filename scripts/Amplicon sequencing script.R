@@ -1,488 +1,209 @@
-# ------------------------------------------
-# Step 1: Environment setup
-# ------------------------------------------
+# ============================================================================
+# 16S rRNA bioinformatics: raw paired FASTQ -> data/allthedata_16s.csv
+# Run from Soilhealth_microbial_community_dynamics.RProj project root:
+# source('scripts/Amplicon_sequencing_reproducible.R')
+# ============================================================================
 
-rm(list = ls())  # Clear environment
+# ---- Configuration -----------------------------------------------------------
+raw_dir       <- 'data_raw_16s'
+functions_dir <- 'functions'
+output_dir    <- 'outputs/16S'
+final_file    <- 'data/allthedata_16s.csv'
+metadata_file <- 'data/meta.csv'
 
-# Load required packages (install if missing)
-if (!requireNamespace("BiocManager", quietly = TRUE))
-  install.packages("BiocManager")
+# Download SILVA v138.2 DADA2-formatted training FASTA and place it here.
+# This external reference is not supplied in this package.
+silva_train <- 'data_raw_16s/silva_nr99_v138.2_toSpecies_trainset.fa.gz'
 
-if (!requireNamespace("dada2", quietly = TRUE))
-  BiocManager::install("dada2")
+# FASTQ naming expected: SAMPLE_R1_combined.fq.gz and SAMPLE_R2_combined.fq.gz
+forward_suffix <- '_1.fq.gz'
+reverse_suffix <- '_2.fq.gz'
+forward_primer <- 'GTGYCAGCMGCCGCGGTAA'   # 515F
+reverse_primer <- 'GGACTACNVGGGTWTCTAAT'  # 806R
 
-if (!requireNamespace("Biostrings", quietly = TRUE))
-  BiocManager::install("Biostrings")
+# Filtering
+min_length <- 252L
+max_length <- 254L
+exclude_genera <- c('Thermus') 
+# Optional contaminants identified by exact sequence (recommended; ASV numbers
+# are not stable across independent DADA2 runs): one 'seq' column in this CSV.
+contaminants_file <- 'data_raw_16s/contaminant_sequences.csv'
+# Use only the samples listed in meta.csv for the final downstream data table.
+# This excludes negative controls if those controls are absent from metadata,
+# while retaining them during ASV inference and contamination QC.
+require_metadata <- TRUE
+multithread      <- FALSE # portable across operating systems; set TRUE if supported
 
-if (!requireNamespace("ShortRead", quietly = TRUE))
-  BiocManager::install("ShortRead")
+# ---- Requirements and helpers ------------------------------------------------
+required_packages <- c('dada2', 'Biostrings', 'phyloseq')
+missing_packages <- required_packages[!vapply(required_packages, requireNamespace,
+                                               logical(1), quietly = TRUE)]
+if (length(missing_packages)) stop('Install R packages: ', paste(missing_packages, collapse = ', '))
+for (f in c('thdada2.R', 'taxonomy.R', 'writeFasta.R')) {
+  file <- file.path(functions_dir, f)
+  if (!file.exists(file)) stop('Missing helper: ', file)
+  source(file, local = FALSE)
+}
+if (!dir.exists(raw_dir)) stop('Missing raw FASTQ directory: ', raw_dir)
+if (!file.exists(silva_train)) stop('Missing SILVA reference FASTA: ', silva_train)
+if (require_metadata && !file.exists(metadata_file)) stop('Missing metadata: ', metadata_file)
+dir.create(output_dir,          recursive = TRUE, showWarnings = FALSE)
+dir.create(dirname(final_file), recursive = TRUE, showWarnings = FALSE)
 
-if (!requireNamespace("beepr", quietly = TRUE))
-  install.packages("beepr")
+# ---- Identify and validate paired FASTQs -------------------------------------
+files <- list.files(raw_dir, full.names = TRUE, recursive = FALSE)
+files <- files[file.info(files)$isdir == FALSE]
+fwd   <- files[endsWith(basename(files), forward_suffix)]
+rev   <- files[endsWith(basename(files), reverse_suffix)]
+if (!length(fwd) || length(fwd) != length(rev))
+  stop('Paired FASTQ files not found or forward/reverse counts differ.')
+ids_f <- substr(basename(fwd), 1, nchar(basename(fwd)) - nchar(forward_suffix))
+ids_r <- substr(basename(rev), 1, nchar(basename(rev)) - nchar(reverse_suffix))
+if (anyDuplicated(ids_f) || anyDuplicated(ids_r) || !setequal(ids_f, ids_r))
+  stop('Forward/reverse sample identifiers are duplicated or do not match.')
+ids <- sort(ids_f)
+fnFs <- fwd[match(ids, ids_f)]
+fnRs <- rev[match(ids, ids_r)]
+message('Found ', length(ids), ' matched FASTQ pairs.')
 
-library(dada2)
-library(Biostrings)
-library(ShortRead)
-library(beepr)
+# ---- Preliminary N filtering for cutadapt ---------
+pre_dir <- file.path(output_dir, 'pre_filter_N')
+dir.create(pre_dir, recursive = TRUE, showWarnings = FALSE)
+pre_F <- file.path(pre_dir, paste0(ids, '_R1_noN.fastq.gz'))
+pre_R <- file.path(pre_dir, paste0(ids, '_R2_noN.fastq.gz'))
+pre_counts <- dada2::filterAndTrim(fnFs, pre_F, fnRs, pre_R,
+                                   maxN = 0, multithread = multithread,
+                                   compress = TRUE)
+rownames(pre_counts) <- ids
+utils::write.csv(pre_counts, file.path(output_dir, 'pre_filter_N_counts.csv'))
+if (any(pre_counts[, 'reads.out'] == 0))
+  stop('Zero reads after preliminary filtering: ',
+       paste(ids[pre_counts[, 'reads.out'] == 0], collapse = ', '))
 
-# ------------------------------------------
-# Step 2: Set path to merged FASTQ files
-# ------------------------------------------
+# ---- Cutadapt primer trimming -----------------------------------------------
 
-# Use the full absolute path to your merged FASTQ directory
-path <- "Amplicon sequencing/Raw file/16SRawData"
-list.files(path)
-
-# ------------------------------------------
-# Step 3: Identify forward and reverse files
-# ------------------------------------------
-
-fnFs <- sort(list.files(path, pattern = "_R1_combined\\.fq\\.gz$", full.names = TRUE))
-fnRs <- sort(list.files(path, pattern = "_R2_combined\\.fq\\.gz$", full.names = TRUE))
-
-# Extract sample names
-sample.names <- sapply(strsplit(basename(fnFs), "_"), `[`, 1)
-
-# ------------------------------------------
-# Step 4: Filter reads to remove Ns
-# ------------------------------------------
-
-# Output directory for filtered files
-filtN_dir <- file.path(path, "filtN")
-if (!dir.exists(filtN_dir)) dir.create(filtN_dir)
-
-fnFs.filtN <- file.path(filtN_dir, paste0(sample.names, "_R1_filtN.fastq.gz"))
-fnRs.filtN <- file.path(filtN_dir, paste0(sample.names, "_R2_filtN.fastq.gz"))
-
-names(fnFs.filtN) <- sample.names
-names(fnRs.filtN) <- sample.names
-
-# Perform filtering
-filterAndTrim(fnFs, fnFs.filtN,
-              fnRs, fnRs.filtN,
-              maxN = 0, multithread = TRUE)
-
-beep(sound = 1)
-
-# ------------------------------------------
-# Step 5: Primer Sequences (ITS, 18S, 16S)
-# ------------------------------------------
-FWD16s <- "GTGYCAGCMGCCGCGGTAA"   # 16S: 515f
-REV16s <- "GGACTACNVGGGTWTCTAAT" # 16S: 806r
-
-# ------------------------------------------
-# Step 6: Primer Orientation Utility
-# ------------------------------------------
-allOrients <- function(primer) {
-  dna <- DNAString(primer)
-  orients <- c(Forward = dna,
-               Complement = complement(dna),
-               Reverse = reverse(dna),
-               RevComp = reverseComplement(dna))
-  return(sapply(orients, toString))
+# ---- Cutadapt primer trimming -----------------------------------------------
+cutadapt <- "/full/path/to/cutadapt"
+if (!file.exists(cutadapt)) {stop("Cutadapt executable not found at: ", cutadapt)}
+cut_ver <- system2(cutadapt, '--version', stdout = TRUE, stderr = TRUE)
+message('Cutadapt version: ', paste(cut_ver, collapse = ' '))
+rc <- function(x) as.character(Biostrings::reverseComplement(Biostrings::DNAString(x)))
+trim_dir <- file.path(output_dir, 'cutadapt')
+dir.create(trim_dir, recursive = TRUE, showWarnings = FALSE)
+trim_F <- file.path(trim_dir, paste0(ids, '_R1_trimmed.fastq.gz'))
+trim_R <- file.path(trim_dir, paste0(ids, '_R2_trimmed.fastq.gz'))
+for (i in seq_along(ids)) {
+  args <- c('-g', forward_primer, '-a', rc(reverse_primer),
+            '-G', reverse_primer, '-A', rc(forward_primer),
+            '-n', '2', '--discard-untrimmed',
+            '-o', trim_F[i], '-p', trim_R[i], pre_F[i], pre_R[i])
+  # system2 uses an argument vector, rather than parsing pasted shell strings.
+  log_file <- file.path(trim_dir, paste0(ids[i], '.log'))
+  status <- suppressWarnings(system2(cutadapt, args = args,
+                                     stdout = log_file, stderr = log_file))
+  if (!identical(as.integer(status), 0L) ||
+      !file.exists(trim_F[i]) || !file.exists(trim_R[i]))
+    stop('Cutadapt failed for ', ids[i], '. See ', log_file)
 }
 
-FWD16s.orients <- allOrients(FWD16s)
-REV16s.orients <- allOrients(REV16s)
+# ---- DADA2, chimera removal and taxonomy -------------------------------------
+seqtab_nochim <- thdada2(trim_F, 
+                         trim_R, 
+                         ids, 
+                         output_dir  = file.path(output_dir, 'dada2'),
+                         maxEE       = c(2, 2), 
+                         truncQ      = 2, 
+                         multithread = multithread)
+taxa <- dada2::assignTaxonomy(seqtab_nochim, 
+                              refFasta    = silva_train,
+                              multithread = multithread)
+asv_table <- taxonomy(taxa, seqtab_nochim)
+utils::write.csv(asv_table, 
+                 file.path(output_dir, 'ASV_table_with_taxonomy.csv'),
+                 row.names = FALSE)
 
-# ------------------------------------------
-# Step 7: Primer Hit Count Function
-# ------------------------------------------
+# ---- Phyloseq and genus-level aggregation -----------------------------------
+# agglomerate by Genus prior to downstream filtering.
+# Preserve representative sequences by keeping row names as identifiers,
+# rather than merging arbitrary row positions after tax_glom().
+sample_cols       <- ids
+otu               <- as.matrix(asv_table[, sample_cols, drop = FALSE])
+rownames(otu)     <- asv_table$ASV_ID
+storage.mode(otu) <- 'integer'
+tax_ranks         <- c('Kingdom', 'Phylum', 'Class', 'Order', 'Family', 'Genus', 'Species')
+tax_mat           <- as.matrix(asv_table[, tax_ranks, drop = FALSE])
+rownames(tax_mat) <- asv_table$ASV_ID
+ps       <- phyloseq::phyloseq(phyloseq::otu_table(otu, taxa_are_rows = TRUE),
+                         phyloseq::tax_table(tax_mat))
+ps_genus <- phyloseq::tax_glom(ps, taxrank = 'Genus', NArm = FALSE)
 
-primerHits <- function(primer, fn) {
-  nhits <- vcountPattern(primer, sread(readFastq(fn)), fixed = FALSE)
-  return(sum(nhits > 0))
+# Match each glommed feature to the original representative ASV sequence.
+# phyloseq::tax_glom retains a representative taxa_name in the clustered table.
+rep_ids <- phyloseq::taxa_names(ps_genus)
+rep_idx <- match(rep_ids, asv_table$ASV_ID)
+if (anyNA(rep_idx)) stop('Genus-cluster IDs no longer match ASV representative IDs.')
+rep_seq <- asv_table$seq[rep_idx]
+agg_otu <- as(phyloseq::otu_table(ps_genus), 'matrix')
+if (!phyloseq::taxa_are_rows(ps_genus)) agg_otu <- t(agg_otu)
+agg_tax <- as(phyloseq::tax_table(ps_genus), 'matrix')
+agg_tax <- agg_tax[rownames(agg_otu), , drop = FALSE]
+if (!identical(rownames(agg_otu), rep_ids))
+  stop('Unexpected tax_glom feature ordering.')
+
+# ---- Final filtering and output ---------------------------------------------
+sequence_lengths <- nchar(rep_seq)
+keep <- !is.na(agg_tax[, 'Kingdom']) & agg_tax[, 'Kingdom'] == 'Bacteria' &
+        (is.na(agg_tax[, 'Family']) |  agg_tax[, 'Family'] != 'Mitochondria') &
+        (is.na(agg_tax[, 'Order']) |   agg_tax[, 'Order'] != 'Chloroplast') &
+        (is.na(agg_tax[, 'Genus']) |  !agg_tax[, 'Genus'] %in% exclude_genera) &
+        sequence_lengths >= min_length & sequence_lengths <= max_length
+if (file.exists(contaminants_file)) {
+  contaminants <- utils::read.csv(contaminants_file, stringsAsFactors = FALSE)
+  if (!'seq' %in% names(contaminants)) stop('Contaminant file must contain column seq.')
+  keep <- keep & !(rep_seq %in% contaminants$seq)
+}
+if (!any(keep)) stop('All genus clusters excluded during filtering.')
+
+# The final analysis table includes only experimental samples from data/meta.csv.
+if (require_metadata) {
+  metadata <- utils::read.csv(metadata_file, stringsAsFactors = FALSE)
+  if (!'Code' %in% names(metadata)) stop('Metadata must contain Code.')
+  target_samples <- trimws(as.character(metadata$Code))
+  if (anyNA(target_samples) || anyDuplicated(target_samples))
+    stop('Duplicate/missing Code values in metadata.')
+  missing <- setdiff(target_samples, colnames(agg_otu))
+  if (length(missing)) stop('Samples in metadata missing from FASTQs: ', paste(missing, collapse = ', '))
+} else {
+  target_samples <- ids
 }
 
-# Check hits for 16S primers
-rbind(
-  FWD.ForwardReads = sapply(FWD16s.orients, primerHits, fn = fnFs.filtN[[1]]),
-  FWD.ReverseReads = sapply(FWD16s.orients, primerHits, fn = fnRs.filtN[[1]]),
-  REV.ForwardReads = sapply(REV16s.orients, primerHits, fn = fnFs.filtN[[1]]),
-  REV.ReverseReads = sapply(REV16s.orients, primerHits, fn = fnRs.filtN[[1]])
-)
-
-# To download cutadapt in linux (Do all this steps in Ubuntu terminal)
-
-# Download Miniconda Installer using wget in your terminal
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-
-# Verify the download and check if installer is present or not
-ls Miniconda3-latest-Linux-x86_64.sh
-
-# Install miniconda by executing the downloaded script
-bash Miniconda3-latest-Linux-x86_64.sh
-
-# Follow the prompts and agree to the license, choose an install location (e.g.,~/miniconda3).
-
-# Initialize conda by running the following code,
-source ~/.bashrc
-
-# To install cutadapt, create a conda environment,
-conda create -n myenv
-
-# To activate the new conda environment,
-conda activate myenv
-
-# Use conda to install cutadapt
-conda install -c bioconda cutadapt
-
-# Verify installation and check the version of cutadapt
-cutadapt –version
-
-# Locate the correct path of cutadapt
-which cutadapt
-
-# Update the path in your R script with the correct location
-cutadapt <- "/path/to/cutadapt"  # Replace with the correct path
-#pre-cutadapt checking complete (Again back to RStudio)
-
-#************************************************
-# CUTADAPT STEP
-#************************************************
-
-#for sorting by primer and removing primer seq
-#ensure cutadapt is loaded 
-
-# Load Cutadapt
-cutadapt <- "/path/to/cutadapt" #write the correct path
-
-#check cutadapt can be called by checking the version number
-system2(cutadapt, args = "--version") 
-
-#******* 16S CUTADAPT *******************************************************
-
-# Create output directory
-path.cut <- file.path(path, "cutadapt.16s")
-if(!dir.exists(path.cut)) dir.create(path.cut)
-
-# Define output file names
-fnFs.cut <- file.path(path.cut, paste0(sample.names, "_R1_16S_trimmed.fastq.gz"))
-fnRs.cut <- file.path(path.cut, paste0(sample.names, "_R2_16S_trimmed.fastq.gz"))
-
-# Reverse complement primers
-FWD.RC <- dada2:::rc(FWD16s)
-REV.RC <- dada2:::rc(REV16s)
-
-# Define cutadapt flags
-R1.flags <- paste("-g", FWD16s, "-a", REV.RC)  # Forward primer + rc reverse
-R2.flags <- paste("-G", REV16s, "-A", FWD.RC)  # Reverse primer + rc forward
-
-# Run cutadapt
-for(i in seq_along(fnFs.filtN)) {
-  system2(cutadapt,
-          args = c(R1.flags,
-                   R2.flags,
-                   "-n 2",                     # Allow up to 2 mismatches
-                   "-o", fnFs.cut[i],          # Output forward reads
-                   "-p", fnRs.cut[i],          # Output reverse reads
-                   fnFs.filtN[i],              # Input forward reads
-                   fnRs.filtN[i],              # Input reverse reads
-                   "--discard-untrimmed"))     # Keep only properly trimmed reads
-}
-
-# Check primer removal (sanity check)
-rbind(
-  FWD.ForwardReads = sapply(FWD16s.orients, primerHits, fn = fnFs.cut[[1]]),
-  FWD.ReverseReads = sapply(FWD16s.orients, primerHits, fn = fnRs.cut[[1]]),
-  REV.ForwardReads = sapply(REV16s.orients, primerHits, fn = fnFs.cut[[1]]),
-  REV.ReverseReads = sapply(REV16s.orients, primerHits, fn = fnRs.cut[[1]])
-)
-
-# Load trimmed files back into R
-cutFs <- sort(list.files(path.cut, pattern = "_R1_16S_trimmed.fastq.gz", full.names = TRUE))
-cutRs <- sort(list.files(path.cut, pattern = "_R2_16S_trimmed.fastq.gz", full.names = TRUE))
-
-# Completion notification
-beep(sound = 9)
-
-#******* END *****************************************************************
-list.files("/home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData/cutadapt.16s")
-list.files("/home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData/cutadapt.16s", full.names = TRUE)
-
-# Correct path
-path.cut.16s <- "/home/anitasingh/Sequencing/X204SC25043729-Z01-F002/01.RawData/cutadapt.16s"
-
-# Update file lists to match the actual file names
-fnFs <- sort(list.files(path.cut.16s, pattern = "_R1_combined.fq.gz", full.names = TRUE))
-fnRs <- sort(list.files(path.cut.16s, pattern = "_R2_combined.fq.gz", full.names = TRUE))
-
-# Sanity check
-length(fnFs)
-length(fnRs)
-head(fnFs)
-
-source("/home/anitasingh/Sequencing/functions/thdada2.R")  #or the correct filenme
-
-#******# SLOW step ahead!
-#*make sure you have thdada2 function loaded!!!
-Sys.time()
-x16s.asv = thdada2(fnFs, fnRs, subname = "x16s")
-Sys.time()
-
-# #If assigning taxonomy for 16s:
-# #assign taxonomy
-# #ensure taxonomy function and ref files are loaded
-taxa.x16s  <- assignTaxonomy(x16s.asv,
-                             "ref_files/16S (SILVA) for bacteria and archaea/silva_nr99_v138.2_toSpecies_trainset.fa.gz",
-                             multithread = TRUE)
-
-#taxa.x16s <- addSpecies(taxa.x16s,
-                       #"ref_files/16S (SILVA) for bacteria and archaea/silva_v138.2_assignSpecies.fa.gz")
-
-source("/home/anitasingh/Sequencing/functions/taxonomy.R")  # or the correct filename
-
-
-x16s.final <- taxonomy(taxa = taxa.x16s,
-                       subname = "x16s",
-                       seqtab.nochim = x16s.asv)
-
-
-dir.create("rdata_files", showWarnings = FALSE)
-save.image("rdata_files/dada2.RData")
-
-#-----------------------------------------
-save.image("rdata_files/dada2.RData") 
-#save stuff loaded in your environment for easy load next time
-
-
-
-
-
-allthedata_to_fasta <- function(input_csv, output_fasta) {
-  data <- tryCatch(
-    read.csv(input_csv, stringsAsFactors = FALSE),
-    error = function(e) {
-      cat("Error reading CSV:", e$message, "\n")
-      return(NULL)
-    }
-  )
-  
-  if (is.null(data)) {
-    return(NULL)
-  }
-  
-  file_conn <- file(output_fasta, open = "w")
-  
-  for (i in 1:nrow(data)) {
-    asv_name <- data[i, 1]
-    sequence <- data[i, 2]
-    writeLines(paste0(">", asv_name), file_conn)
-    writeLines(sequence, file_conn)
-  }
-  
-  close(file_conn)
-}
-
-# Define paths
-input_path <- '/home/student7/Sequencing/x16s_allthedata.csv'
-output_path <- '/home/student7/Sequencing/output.fasta'
-
-# Call the function
-allthedata_to_fasta(input_path, output_path)
-
-allthedata_to_fasta <- function(input_csv, output_fasta) {
-  data <- read.csv(input_csv, stringsAsFactors = FALSE)
-  
-  # Open the output file for writing
-  file_conn <- file(output_fasta, open = "w")
-  
-  for (i in 1:nrow(data)) {
-    asv_name <- data[i, 1]
-    sequence <- data[i, 2]
-    writeLines(paste0(">", asv_name), file_conn)
-    writeLines(sequence, file_conn)
-  }
-  
-  # Close the connection
-  close(file_conn)
-}
-
-# Example usage
-# allthedata_to_fasta('input.csv', 'output.fasta')
-file.exists("/home/student7/Sequencing/output.fasta")
-
-
-
-
-
-#***********************************************************
-#*             16S clustering and filtering for Anita
-#***********************************************************
-
-
-# Clustering ASVs using tax_glom now BEFORE filtering 
-# (can't normalise to spike because it's not in every sample)
-
-library(tidyverse)
-library(phyloseq)
-
-source("/home/student7/Sequencing/functions/writeFasta.R") #load function
-
-#-------------------------------------------------------------------------------
-# 1. Extract parts of 'allthedata' file to combine into a phyloseq object
-
-# read in filtered 'allthedata' file
-x16s_allthedata  <- read.csv("/home/student7/Sequencing/output_files/1_initial_dada2_output/x16s_allthedata.csv",
-                             row.names = 1)
-
-# get asv table 
-x16s_asv_mat     <- within(x16s_allthedata, 
-                           rm("seq",  "Kingdom", "Phylum", "Class", "Order", 
-                              "Family", "Genus", "Species","taxon", "rank")) %>% 
-  as.matrix %>%  
-  t()
-
-# get taxonomy table
-x16s_tax_mat     <- x16s_allthedata %>% 
-  subset(select = c("Kingdom", "Phylum", "Class", 
-                    "Order", "Family", "Genus", "Species", "taxon")) %>% 
-  as.matrix()
-
-# read in metadata
-x16s_meta        <- read.csv("/home/student7/Sequencing/anita_meta.csv", row.names = 1)
-
-
-#run function with input file path (all the data) and output file to create (must end in .fasta)
-allthedata_to_fasta("/home/student7/Sequencing/output_files/1_initial_dada2_output/x16s_allthedata.csv",
-                    '/home/student7/Sequencing/output_files/1_initial_dada2_output/x16s.fasta')
-x16s_dna <- readDNAStringSet("/home/student7/Sequencing/output_files/1_initial_dada2_output/x16s.fasta")
-
-# transform into phyloseq object
-OTU              <-  otu_table(x16s_asv_mat, taxa_are_rows = F)
-TAX              <-  tax_table(x16s_tax_mat)
-samples          <-  sample_data(x16s_meta)
-physeq           <-  refseq(x16s_dna)
-
-x16s             <- phyloseq(OTU, TAX, samples, physeq)
-x16s
-#x16s is your phyloseq object
-
-# phyloseq-class experiment-level object
-# otu_table()   OTU Table:         [ 41394 taxa and 37 samples ]
-# sample_data() Sample Data:       [ 37 samples by 23 sample variables ]
-# tax_table()   Taxonomy Table:    [ 41394 taxa by 8 taxonomic ranks ]
-# refseq()      DNAStringSet:      [ 41394 reference sequences ]
-
-#save progress
-save.image("rdata_files/dada2_anita_initial_dada2_output_ps.RData")
-
-if (!requireNamespace("BiocManager", quietly = TRUE))
-  install.packages("BiocManager")
-BiocManager::install("Biostrings")
-
-#run function with input file path (all the data) and output file to create (must end in .fasta)
-allthedata_to_fasta("/home/student7/Sequencing/output_files/1_initial_dada2_output/x16s_allthedata.csv",
-                    '/home/student7/Sequencing/output_files/1_initial_dada2_output/x16s.fasta')
-x16s_dna <- readDNAStringSet("/home/student7/Sequencing/output_files/1_initial_dada2_output/x16s.fasta")
-
-sample_names(OTU)
-sample_names(TAX)
-sample_names(samples)
-
-# Read the metadata file
-metadata <- read.csv("anita_meta.csv", stringsAsFactors = FALSE)
-
-sample_names(samples) <- paste0(sample_names(samples), "_x16s")
-x16s <- phyloseq(OTU, TAX, samples, physeq)
-
-# transform into phyloseq object
-OTU              <-  otu_table(x16s_asv_mat, taxa_are_rows = F)
-TAX              <-  tax_table(x16s_tax_mat)
-samples          <-  sample_data(x16s_meta)
-physeq           <-  refseq(x16s_dna)
-
-x16s             <- phyloseq(OTU, TAX, samples, physeq)
-x16s
-#x16s is your phyloseq object
-
-# phyloseq-class experiment-level object
-# otu_table()   OTU Table:         [ 41394 taxa and 37 samples ]
-# sample_data() Sample Data:       [ 37 samples by 23 sample variables ]
-# tax_table()   Taxonomy Table:    [ 41394 taxa by 8 taxonomic ranks ]
-# refseq()      DNAStringSet:      [ 41394 reference sequences ]
-
-#save progress
-save.image("rdata_files/dada2_anita_initial_dada2_output_ps.RData")
-
-#-------------------------------------------------------------------------------
-# 2. cluster by Genus (taxon name) (slowish)
-
-# 41,394 bacteria ASVs > 1,555 'OTUs'
-clust_x16s <- tax_glom(x16s, taxrank="Genus", NArm=F)
-clust_x16s
-
-# phyloseq-class experiment-level object
-# otu_table()   OTU Table:         [ 1555 taxa and 37 samples ]
-# sample_data() Sample Data:       [ 37 samples by 23 sample variables ]
-# tax_table()   Taxonomy Table:    [ 1555 taxa by 8 taxonomic ranks ]
-# refseq()      DNAStringSet:      [ 1555 reference sequences ]
-
-save.image("rdata_files/dada2_anita_clust_x16s_ps.RData")
-
-#-------------------------------------------------------------------------------
-# 3. filter
-
-# get clustered otu table out of phyloseq
-#clust_x16s_otu <- data.frame(otu_table(clust_x16s)) %>% t()
-clust_x16s_otu <- data.frame(clust_x16s@otu_table) %>% t()
-# select just the taxa, sequences and asv names from the allthedata file
-taxa_seq       <- x16s_allthedata %>% 
-  subset(select = c('seq',"Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species", "taxon"))
-# make a new all the data file for the clustered seqs by merging the taxa_seq file with the clustered otu table
-clust_x16s_allthedata <- merge(taxa_seq, clust_x16s_otu, by='row.names')
-rownames(clust_x16s_allthedata) <- clust_x16s_allthedata$Row.names
-
-write.csv(clust_x16s_allthedata, "output_files/2_clustered_output/clust_x16s_allthedata.csv")
-
-#----------------------------------------------
-# checking sequence length
-
-clust_x16s_allthedata$seq_len   <- nchar(clust_x16s_allthedata$seq) #add sequence length variable
-
-# Check for Alignment, If sequences directly correspond to indices in taxa_seq, Perform the merge Again, validate and recalculate
-rownames(taxa_seq) <- sprintf("X%s", 1:nrow(taxa_seq))
-clust_x16s_allthedata <- merge(taxa_seq, clust_x16s_otu, by="row.names", all.x=TRUE)
-clust_x16s_allthedata$seq_len <- nchar(clust_x16s_allthedata$seq)
-summary(clust_x16s_allthedata$seq_len)
-
-#plot distribution of seq length
-ggplot(clust_x16s_allthedata, aes(x = seq_len))+
-  geom_histogram()+
-  xlab("Sequence length (bp)")+
-  theme_classic()
-
-#find mode
-Mode <- function(x) {
-  ux <- unique(x)
-  ux[which.max(tabulate(match(x, ux)))]
-}
-
-Mode(clust_x16s_allthedata$seq_len) #253bp
-
-#----------------------------------------------
-# Filtering step
-
-#filter out sequences not registered as bacteria
-#remove mitochondria and chloroplast seqs
-#remove the Thermus
-#remove contaminants
-#allow 252-254bp (ie. 1bp lower/higher)
-filt_clust_x16s_allthedata <- clust_x16s_allthedata %>% 
-  subset(Kingdom=="Bacteria") %>% 
-  subset(Family!="Mitochondria"|is.na(Family)) %>% 
-  subset(Order!="Chloroplast"|is.na(Order)) %>% 
-  subset(Genus!="Thermus"|is.na(Genus)) %>% 
-  subset(Row.names!="ASV14843") %>% 
-  subset(Row.names!="ASV37115") %>% 
-  subset(Row.names!="ASV13912") %>%
-  subset(Row.names!="ASV15088") %>%
-  subset(seq_len > 251) %>% 
-  subset(seq_len < 255)
-
-filt_clust_x16s_allthedata<- within(filt_clust_x16s_allthedata, 
-                                    rm("Row.names"))
-
-write.csv(filt_clust_x16s_allthedata, 
-          "output_files/3_filt_clust_output/clust_x16s_allthedata.csv")
-
+final_tax       <- as.data.frame(agg_tax[keep, tax_ranks, drop = FALSE],
+                                 stringsAsFactors = FALSE)
+final_tax$seq   <- rep_seq[keep]
+final_tax$taxon <- apply(final_tax[, tax_ranks, drop = FALSE], 1, function(x)
+  paste(ifelse(is.na(x), 'NA', x), collapse = '_'))
+final_counts    <- agg_otu[keep, target_samples, drop = FALSE]
+# Keep exact column names expected by downstream scripts, including 'Code' IDs.
+final <- cbind(final_tax[, c('Kingdom', 'Phylum', 'Class', 'Order',
+                             'Family', 'Genus', 'Species', 'taxon', 'seq'), drop = FALSE],
+               as.data.frame(final_counts, check.names = FALSE))
+# Stable, unique identifiers per processed table (NOT guaranteed across reruns).
+rownames(final) <- paste0('ASV', seq_len(nrow(final)))
+utils::write.csv(final, final_file, row.names = TRUE, na = '')
+
+# Representative FASTA with exactly the same identifiers.
+fasta <- data.frame(ASV_ID = rownames(final), seq = final$seq)
+writeFasta(fasta, file.path(output_dir, 'final_genus_representatives.fasta'))
+
+# Diagnostics for detecting unexpected changes across reruns.
+summary <- data.frame(Stage = c('Nonchim_ASVs', 'Genus_clusters', 'Final_genus_clusters'),
+                      Features = c(nrow(asv_table), nrow(agg_otu), nrow(final)))
+utils::write.csv(summary, file.path(output_dir, 'feature_counts.csv'), row.names = FALSE)
+utils::write.csv(data.frame(Package = c('R', required_packages),
+                            Version = c(as.character(getRversion()),
+                                        vapply(required_packages, function(p)
+                                          as.character(utils::packageVersion(p)), character(1)))),
+                 file.path(output_dir, 'package_versions.csv'), row.names = FALSE)
+writeLines(capture.output(sessionInfo()), file.path(output_dir, 'sessionInfo.txt'))
+message('Saved ', final_file, ' with ', nrow(final), ' genus-level taxa and ',
+        length(target_samples), ' experimental samples.')
