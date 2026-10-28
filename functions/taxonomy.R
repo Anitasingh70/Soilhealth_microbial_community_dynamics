@@ -1,22 +1,65 @@
 
-taxonomy<- function(taxa, subname, seqtab.nochim){
+# Combine DADA2's sample x sequence count table
+# and SILVA taxonomy reliably.
 
-colnames(taxa)
-taxa = as.data.frame(taxa)
-taxa$taxon = paste(taxa$Kingdom,"_",taxa$Phylum,"_",taxa$Class,"_",taxa$Order,"_",taxa$Family,"_",taxa$Genus,"_",taxa$Species)
-
-write.csv(taxa, file =paste(subname,"taxonomy.csv",sep="_")) #this then becomes your repset, complete will all taxonomy info and the sequences.
-
-
-tmp = as.data.frame(t(seqtab.nochim))
-tmp$seq = rownames(tmp) #this has to come first to preserve the sequence
-rownames(tmp) = NULL   # then remove the rowname
-tmp$rank = rownames(tmp) 
-taxa$seq = rownames(taxa)
-
-combo = merge(taxa,tmp,by="seq") #this takes each ASV in both tables and pastes them together. 
-
-write.csv(combo, file = paste(subname,"allthedata.csv", sep="_"))
-result= combo
-return(result)
+taxonomy <- function(taxa, seqtab.nochim) {
+  
+  # Check and align sequence identifiers
+  if (!identical(rownames(taxa), colnames(seqtab.nochim))) {
+    
+    if (!setequal(rownames(taxa), colnames(seqtab.nochim))) {
+      stop("Taxonomy and ASV sequence identifiers do not match.")
+    }
+    
+    taxa <- taxa[colnames(seqtab.nochim), , drop = FALSE]
+  }
+  
+  ranks <- c(
+    "Kingdom", "Phylum", "Class", "Order",
+    "Family", "Genus", "Species"
+  )
+  
+  result <- as.data.frame(
+    taxa,
+    stringsAsFactors = FALSE
+  )
+  
+  # Add missing taxonomy ranks
+  for (rank in setdiff(ranks, names(result))) {
+    result[[rank]] <- NA_character_
+  }
+  
+  result <- result[, ranks, drop = FALSE]
+  
+  # Preserve the representative sequence
+  result$seq <- rownames(result)
+  
+  # Generate a taxonomic lineage label
+  result$taxon <- apply(
+    result[, ranks, drop = FALSE],
+    1,
+    function(x) {
+      paste(ifelse(is.na(x), "NA", x), collapse = "_")
+    }
+  )
+  
+  # Assign ASV identifiers
+  result$ASV_ID <- sprintf(
+    "ASV%d",
+    seq_len(nrow(result))
+  )
+  
+  # Match count data by nucleotide sequence
+  count <- t(
+    seqtab.nochim[, result$seq, drop = FALSE]
+  )
+  
+  result <- cbind(
+    result,
+    as.data.frame(count, check.names = FALSE)
+  )
+  
+  rownames(result) <- result$ASV_ID
+  
+  return(result)
 }

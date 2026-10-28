@@ -1,65 +1,180 @@
-thdada2 <- function(fnFs, fnRs, subname){
-# Extract sample names, assuming filenames have format: SAMPLENAME_XXX.fastq
-#NEED TO REDO THIS BECAUSE WE HAVE A NEW fnFS/Rs objects NB  removed because I have a setup outside the function for this
-sample.names <- sapply(strsplit(basename(fnFs), "_"), `[`, 1) #resets to base sample name
-sample.names = paste(sample.names,subname, sep = "_") #adds subname specified in function to all aoutput files
 
-#no plots in the function - you can get them from the mainscript if you want
-# Place filtered files in filtered/ subdirectory THIS TAKES A WHILEY< DON"T PANIC
-filtFs = file.path(path, "filtered", paste0(sample.names, "_F_filt.fastq.gz"))
-filtRs = file.path(path, "filtered", paste0(sample.names, "_R_filt.fastq.gz"))
-names(filtFs) = sample.names
-names(filtRs) = sample.names
+# Paired-end DADA2 processing.
+# No global paths or implicit filename parsing.
 
-out <- filterAndTrim(fnFs, filtFs, fnRs, filtRs,
-                     maxN=0, maxEE=c(2,2),
-                     truncQ=2, rm.phix=TRUE,
-                     compress=TRUE, multithread=TRUE)
-
-write.csv(out, file = paste(subname,"out.csv", sep="_"))
-
-#checks for and deals with files with no reads
-exists <- file.exists(filtFs) & file.exists(filtRs)
-filtFs <- filtFs[exists]
-filtRs <- filtRs[exists]
-names(filtFs) <- sample.names[exists]
-names(filtFs) <- sample.names[exists]
-
-#error check 
-errF = learnErrors(filtFs, multithread = TRUE)
-errR = learnErrors(filtRs, multithread = TRUE)
-
-#This is the actual ASV calling bit. 
-dadaFs <- dada(filtFs, err=errF, multithread=FALSE)
-dadaRs <- dada(filtRs, err=errR, multithread=FALSE)
-print(dadaFs)
-
-mergers <- mergePairs(dadaFs, filtFs, dadaRs, filtRs, verbose=TRUE)
-# Inspect the merger data.frame from the first sample
-head(mergers[[1]])
-
-seqtab <- makeSequenceTable(mergers)
-dim(seqtab)
-seqtab.nochim <- removeBimeraDenovo(seqtab, method="consensus", multithread=TRUE, verbose=TRUE)
-write.csv(seqtab.nochim, file = paste(subname,"seqtabnochim.csv", sep="_"))
-dim(seqtab.nochim)
-
-
-#ASV length variation
-table = table(nchar(getSequences(seqtab)))
-write.csv(table, file = paste(subname,"table.csv", sep="_"))
-
-#track sequences through
-getN <- function(x) sum(getUniques(x))
-track <- cbind(out, sapply(dadaFs, getN), sapply(dadaRs, getN), sapply(mergers, getN), rowSums(seqtab.nochim))
-# If processing a single sample, remove the sapply calls: e.g. replace sapply(dadaFs, getN) with getN(dadaFs)
-colnames(track) <- c("input", "filtered", "denoisedF", "denoisedR", "merged", "nonchim")
-rownames(track) <- sample.names
-head(track)
-
-write.csv(track, file = paste(subname,"track.csv", sep="_"))
-beep(sound = 1)
-result = seqtab.nochim
-return(seqtab.nochim)#because that's what goes in to taxa
+thdada2 <- function(fnFs, fnRs, sample_ids, output_dir,
+                    maxEE = c(2, 2), truncQ = 2, multithread = FALSE) {
+  
+  stopifnot(
+    length(fnFs) == length(fnRs),
+    length(fnFs) == length(sample_ids),
+    length(sample_ids) > 0L,
+    !anyDuplicated(sample_ids),
+    all(file.exists(fnFs)),
+    all(file.exists(fnRs))
+  )
+  
+  dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+  
+  filt_dir <- file.path(output_dir, "filtered")
+  dir.create(filt_dir, recursive = TRUE, showWarnings = FALSE)
+  
+  filtFs <- setNames(
+    file.path(filt_dir, paste0(sample_ids, "_R1_filtered.fastq.gz")),
+    sample_ids
+  )
+  
+  filtRs <- setNames(
+    file.path(filt_dir, paste0(sample_ids, "_R2_filtered.fastq.gz")),
+    sample_ids
+  )
+  
+  # Quality filtering
+  filt <- dada2::filterAndTrim(
+    fnFs, filtFs,
+    fnRs, filtRs,
+    maxN = 0,
+    maxEE = maxEE,
+    truncQ = truncQ,
+    rm.phix = TRUE,
+    compress = TRUE,
+    multithread = multithread
+  )
+  
+  rownames(filt) <- sample_ids
+  
+  utils::write.csv(
+    filt,
+    file.path(output_dir, "dada2_filtering.csv")
+  )
+  
+  good <- filt[, "reads.out"] > 0 &
+    file.exists(filtFs) &
+    file.exists(filtRs)
+  
+  if (!all(good)) {
+    stop(
+      "No reads retained for: ",
+      paste(sample_ids[!good], collapse = ", "),
+      ". Inspect DADA2 filtering report."
+    )
+  }
+  
+  # Learn error rates
+  errF <- dada2::learnErrors(
+    unname(filtFs),
+    multithread = multithread
+  )
+  
+  errR <- dada2::learnErrors(
+    unname(filtRs),
+    multithread = multithread
+  )
+  
+  # Denoise forward and reverse reads
+  # Explicitly process each sample to ensure that dadaF and dadaR
+  # are always lists, even when only one sample is present.
+  
+  dadaF <- lapply(
+    unname(filtFs),
+    function(f) {
+      dada2::dada(
+        f,
+        err = errF,
+        multithread = multithread
+      )
+    }
+  )
+  
+  dadaR <- lapply(
+    unname(filtRs),
+    function(f) {
+      dada2::dada(
+        f,
+        err = errR,
+        multithread = multithread
+      )
+    }
+  )
+  
+  names(dadaF) <- sample_ids
+  names(dadaR) <- sample_ids
+  
+  # Merge paired reads
+  mergers <- dada2::mergePairs(
+    dadaF,
+    unname(filtFs),
+    dadaR,
+    unname(filtRs),
+    verbose = FALSE
+  )
+  
+  # Ensure mergers is a named list
+  if (inherits(mergers, "data.frame")) {
+    mergers <- list(mergers)
+  }
+  
+  names(mergers) <- sample_ids
+  
+  # Merge paired reads
+  mergers <- dada2::mergePairs(
+    dadaF, unname(filtFs),
+    dadaR, unname(filtRs),
+    verbose = FALSE
+  )
+  
+  names(mergers) <- sample_ids
+  
+  # Construct ASV table
+  seqtab <- dada2::makeSequenceTable(mergers)
+  seqtab <- seqtab[sample_ids, , drop = FALSE]
+  
+  # Remove chimeras
+  nochim <- dada2::removeBimeraDenovo(
+    seqtab,
+    method = "consensus",
+    multithread = multithread,
+    verbose = TRUE
+  )
+  
+  if (!ncol(nochim)) {
+    stop("No non-chimeric ASVs remain.")
+  }
+  
+  # Track reads through each processing stage
+  getN <- function(x) {
+    sum(dada2::getUniques(x))
+  }
+  
+  track <- data.frame(
+    SampleID = sample_ids,
+    Input = filt[sample_ids, "reads.in"],
+    Filtered = filt[sample_ids, "reads.out"],
+    Denoised_F = vapply(dadaF[sample_ids], getN, numeric(1)),
+    Denoised_R = vapply(dadaR[sample_ids], getN, numeric(1)),
+    Merged = vapply(mergers[sample_ids], getN, numeric(1)),
+    Nonchim = rowSums(nochim)[sample_ids],
+    check.names = FALSE
+  )
+  
+  utils::write.csv(
+    track,
+    file.path(output_dir, "read_tracking.csv"),
+    row.names = FALSE
+  )
+  
+  # ASV sequence-length distribution
+  utils::write.csv(
+    as.data.frame(table(nchar(colnames(nochim)))),
+    file.path(output_dir, "ASV_length_distribution.csv"),
+    row.names = FALSE
+  )
+  
+  # Save non-chimeric sequence table
+  saveRDS(
+    nochim,
+    file.path(output_dir, "sequence_table_nochim.rds")
+  )
+  
+  return(nochim)
 }
-
