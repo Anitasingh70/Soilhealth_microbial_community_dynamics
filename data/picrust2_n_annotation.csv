@@ -1,0 +1,11 @@
+Function,Description,Gene
+EC:1.7.1.15,Nitrite reductase (NADH),nirB/D
+EC:1.7.2.2,Nitrite reductase (cytochrome; ammonia-forming),nrfA/H
+EC:1.7.7.2,Ferredoxin--nitrate reductase,narB
+EC:1.7.7.1,Ferredoxin--nitrite reductase,nirA
+EC:1.7.2.1,Nitrite reductase (NO-forming),nirK
+EC:1.7.2.5,Nitric-oxide reductase (cytochrome c),norB/C
+EC:1.7.2.4,Nitrous-oxide reductase,nosZ
+EC:1.18.6.1,Nitrogenase,nifD/K/H
+EC:1.14.99.39,Ammonia monooxygenase,amoA
+EC:1.7.2.6,Hydroxylamine dehydrogenase,hao
