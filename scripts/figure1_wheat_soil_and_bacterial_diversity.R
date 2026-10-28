@@ -16,8 +16,8 @@ suppressPackageStartupMessages({
 })
 
 set.seed(123)
-dir.create("Figures", recursive = TRUE, showWarnings = FALSE)
-dir.create("Tables",  recursive = TRUE, showWarnings = FALSE)
+dir.create("figures", recursive = TRUE, showWarnings = FALSE)
+dir.create("tables",  recursive = TRUE, showWarnings = FALSE)
 
 # ---- 2. Central settings -----------------------------------
 soil_levels <- c("C", "N", "O")
@@ -101,7 +101,7 @@ amendment_scale <- function() scale_shape_manual(
   breaks = amendment_levels, labels = unname(amendment_labels))
 
 save_figure <- function(plot, filename, width, height) {
-  ggsave(file.path("Figures", filename), plot = plot,
+  ggsave(file.path("figures", filename), plot = plot,
          width = width, height = height, units = "in",
          dpi = 600, bg = "white", limitsize = FALSE)
 }
@@ -332,8 +332,8 @@ alpha_df$Rarefied_reads <- min_depth
 alpha <- meta %>% tibble::rownames_to_column('SampleID') %>%
   left_join(alpha_df,by='SampleID')
 stopifnot(nrow(alpha)==nrow(comm),!anyNA(alpha$Observed),!anyNA(alpha$Shannon))
-write.csv(alpha_all,'Tables/alpha_diversity_100_iterations.csv',row.names=FALSE)
-write.csv(alpha,'Tables/alpha_diversity_indices.csv',row.names=FALSE)
+write.csv(alpha_all,'tables/alpha_diversity_100_iterations.csv',row.names=FALSE)
+write.csv(alpha,'tables/alpha_diversity_indices.csv',row.names=FALSE)
 
 # Preserve original intermediate summaries (not exported by source scripts).
 alpha_rarefaction_sd <- alpha_all %>% group_by(SampleID) %>%
@@ -361,7 +361,7 @@ anova_results <- alpha_long %>% group_by(Metric) %>%
     result %>% filter(Effect!='Residuals') %>%
       transmute(Effect,Df,F_value=`F value`,p_value=`Pr(>F)`)
   }) %>% ungroup()
-write.csv(anova_results,'Tables/alpha_diversity_ANOVA.csv',row.names=FALSE)
+write.csv(anova_results,'tables/alpha_diversity_ANOVA.csv',row.names=FALSE)
 
 # Nine-group Tukey comparisons and compact letter displays.
 alpha <- alpha %>% mutate(Group=factor(paste(Soiltype,Treatment,sep="_"),levels=group_order))
@@ -380,9 +380,9 @@ letter_results <- lapply(alpha_metrics,function(metric) {
 }) %>% dplyr::bind_rows() %>%
   mutate(Soiltype=factor(Soiltype,levels=soil_levels),
          Treatment=factor(Treatment,levels=amendment_levels))
-write.csv(letter_results,'Tables/alpha_pairwise_letters.csv',row.names=FALSE)
+write.csv(letter_results,'tables/alpha_pairwise_letters.csv',row.names=FALSE)
 write.csv(dplyr::bind_rows(pairwise_results),
-          'Tables/alpha_pairwise_comparisons.csv',row.names=FALSE)
+          'tables/alpha_pairwise_comparisons.csv',row.names=FALSE)
 
 # Inferential results are exported; compact letters are not drawn on the plot.
 alpha_plot <- alpha %>% pivot_longer(cols=all_of(alpha_metrics),
@@ -417,7 +417,7 @@ stopifnot(all(sample_depth>0))
 
 class_rel <- sweep(class_counts,2,sample_depth,'/')*100
 stopifnot(all(abs(colSums(class_rel)-100)<1e-6))
-write.csv(class_rel,'Tables/1b_Class_Relative_Abundance_Samples.csv')
+write.csv(class_rel,'tables/1b_Class_Relative_Abundance_Samples.csv')
 
 group_means <- sapply(group_order,function(g) {
   samples <- rownames(meta)[meta$Group==g]
@@ -427,10 +427,10 @@ group_means <- sapply(group_order,function(g) {
 
 group_means <- as.matrix(group_means)
 stopifnot(all(abs(colSums(group_means)-100)<1e-6))
-write.csv(group_means,'Tables/1b_Class_Relative_Abundance_GroupMean.csv')
+write.csv(group_means,'tables/1b_Class_Relative_Abundance_GroupMean.csv')
 
 bc_dist <- vegan::vegdist(t(group_means),method='bray')
-write.csv(as.matrix(bc_dist),'Tables/1b_BrayCurtis_GroupMean.csv')
+write.csv(as.matrix(bc_dist),'tables/1b_BrayCurtis_GroupMean.csv')
 
 hc         <- hclust(bc_dist,method='average')
 ddata      <- ggdendro::dendro_data(as.dendrogram(hc),type='rectangle')
@@ -499,7 +499,7 @@ tax_genus[is.na(tax_genus) | tax_genus==''] <- 'Unclassified'
 genus_counts <- rowsum(as.matrix(asv),group=tax_genus,reorder=FALSE)
 genus_rel    <- vegan::decostand(t(genus_counts),method='total')
 stopifnot(all(abs(rowSums(genus_rel)-1)<1e-6))
-write.csv(genus_rel,'Tables/1c_Genus_Relative_Abundance.csv')
+write.csv(genus_rel,'tables/1c_Genus_Relative_Abundance.csv')
 stopifnot(all(env_vars %in% names(meta)))
 
 env_data   <- meta[,env_vars,drop=FALSE]
@@ -518,9 +518,9 @@ anova_overall <- anova(rda_obj, permutations = n_perm)
 anova_terms   <- anova(rda_obj, by = 'margin', permutations = n_perm)
 anova_axes    <- anova(rda_obj, by = 'axis', permutations = n_perm)
 print(anova_overall);print(anova_terms);print(anova_axes)
-write.csv(as.data.frame(anova_overall),'Tables/1c_dbRDA_ANOVA_overall.csv')
-write.csv(as.data.frame(anova_terms),'Tables/1c_dbRDA_ANOVA.csv')
-write.csv(as.data.frame(anova_axes),'Tables/1c_dbRDA_ANOVA_axes.csv')
+write.csv(as.data.frame(anova_overall),'tables/1c_dbRDA_ANOVA_overall.csv')
+write.csv(as.data.frame(anova_terms),'tables/1c_dbRDA_ANOVA.csv')
+write.csv(as.data.frame(anova_axes),'tables/1c_dbRDA_ANOVA_axes.csv')
 
 envfit_res <- vegan::envfit(rda_obj, env_data, permutations = n_perm, choices = 1:2)
 env_scores <- as.data.frame(vegan::scores(envfit_res, display = 'vectors', choices = 1:2))
@@ -528,7 +528,7 @@ env_scores$Variable <- rownames(env_scores)
 env_scores$r2 <- envfit_res$vectors$r
 env_scores$p_value <- envfit_res$vectors$pvals
 env_scores$q_value <- p.adjust(env_scores$p_value,method='BH')
-write.csv(env_scores,'Tables/1c_Environmental_Vectors.csv',row.names=FALSE)
+write.csv(env_scores,'tables/1c_Environmental_Vectors.csv',row.names=FALSE)
 
 sig_env          <- env_scores %>% filter(q_value < 0.05)
 site_scores      <- as.data.frame(vegan::scores(rda_obj, display = 'sites', 

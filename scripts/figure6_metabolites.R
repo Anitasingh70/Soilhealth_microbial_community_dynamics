@@ -18,8 +18,8 @@ infile   <- 'data/metabolomics.csv'
 metafile <- 'data/meta.csv'
 annfile  <- 'data/metabolite_annotation.csv'
 for (f in c(infile, metafile, annfile)) if (!file.exists(f)) stop('Missing input: ', f)
-dir.create('Tables',  showWarnings = FALSE, recursive = TRUE)
-dir.create('Figures', showWarnings = FALSE, recursive = TRUE)
+dir.create('tables',  showWarnings = FALSE, recursive = TRUE)
+dir.create('figures', showWarnings = FALSE, recursive = TRUE)
 
 soil_levels  <- c('C', 'N', 'O')
 amend_levels <- c('R', 'J', 'V')
@@ -253,7 +253,7 @@ sample_qc <- pot_meta %>%
   dplyr::mutate(Total_raw_area = rowSums(feature_mat),
                 Median_log_area = apply(log_mat, 1, median),
                 N_detected_features = rowSums(feature_mat > 0))
-write.csv(sample_qc, 'Tables/Metabolomics_sample_QC.csv', row.names = FALSE)
+write.csv(sample_qc, 'tables/Metabolomics_sample_QC.csv', row.names = FALSE)
 
 qc_long <- data.frame(Code = rownames(log_mat), 
                       log_mat, 
@@ -278,7 +278,7 @@ p_qc <- ggplot(qc_long, aes(x = Group, y = Log10_area, fill = Soiltype)) +
   theme(axis.text.x = element_text(angle = 45,hjust = 1))
 print(p_qc)
 
-# ggsave('Figures/Metabolomics_signal_QC.png',
+# ggsave('figures/Metabolomics_signal_QC.png',
 #        p_qc, width = 12, height = 7, dpi = 400, bg = 'white')
 
 # ---- 5. PCA: log-transformed and feature-autoscaled --------------------------
@@ -302,7 +302,7 @@ p_pca <- ggplot(pca_scores,
   coord_equal() + plot_theme
 print(p_pca)
 
-ggsave('Figures/6a_Metabolomics_PCA.png', 
+ggsave('figures/6a_Metabolomics_PCA.png', 
        p_pca, width = 10, height = 8, dpi = 600, bg = 'white')
 
 # ---- 6. Per-feature two-way ANOVA -------------------------------------------
@@ -375,8 +375,8 @@ contrast_res <- contrast_res %>%
 # Save only TWO feature-level result tables: full ANOVA and C_R contrasts.
 all_stats <- feature_qc %>% dplyr::left_join(anova_res, 
                                              by = 'FeatureID')
-write.csv(all_stats,    'Tables/Metabolomics_feature_ANOVA.csv', row.names = FALSE)
-write.csv(contrast_res, 'Tables/Metabolomics_CR_contrasts.csv',  row.names = FALSE)
+write.csv(all_stats,    'tables/Metabolomics_feature_ANOVA.csv', row.names = FALSE)
+write.csv(contrast_res, 'tables/Metabolomics_CR_contrasts.csv',  row.names = FALSE)
 
 # ---- 8. Figure 5A-style heatmap: C_R-relative feature signals ---------------
 # Rank by minimum BH-adjusted factorial q-value. Rankings are descriptive:
@@ -577,7 +577,7 @@ heat_gtable <- gtable::gtable_add_grob(heat_gtable,
 # ---- 9. Export the standalone heatmap and the combined Figure 6 -------------
 # Draw the heatmap without a fold-change legend as an optional standalone.
 # The combined figure carries the fold-change legend to the right of Panel B.
-grDevices::png('Figures/6b_Metabolomics_CR_heatmap.png',
+grDevices::png('figures/6b_Metabolomics_CR_heatmap.png',
                width = heatmap_width, height = heatmap_height,
                units = 'in', res = 400, bg = 'white')
 grid::grid.newpage()
@@ -655,7 +655,7 @@ figure_6 <- cowplot::ggdraw() +
 
 # Export before printing: small RStudio plotting devices may not allocate
 # enough room for the 35-feature heatmap and long compound names.
-ggplot2::ggsave('Figures/Figure_6.png',
+ggplot2::ggsave('figures/Figure_6.png',
                 plot = figure_6,
                 width = combined_width, height = combined_height,
                 dpi = combined_dpi, bg = 'white', limitsize = FALSE)

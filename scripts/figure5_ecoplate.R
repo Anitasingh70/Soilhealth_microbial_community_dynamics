@@ -12,8 +12,8 @@ suppressPackageStartupMessages({
 })
 
 set.seed(123)
-dir.create("Figures", recursive = TRUE, showWarnings = FALSE)
-dir.create("Tables",  recursive = TRUE, showWarnings = FALSE)
+dir.create("figures", recursive = TRUE, showWarnings = FALSE)
+dir.create("tables",  recursive = TRUE, showWarnings = FALSE)
 
 # ---- 0. Settings ------------------------------------------------------------
 
@@ -117,10 +117,8 @@ required_od <- c("Days", "OD", "Treatment", "Replicate",
                  "Substrate", "Group", "Code")
 
 if (!all(required_od %in% names(od))) {
-  stop(
-    "OD file missing columns: ",
-    paste(setdiff(required_od, names(od)), collapse = ", ")
-  )
+  stop("OD file missing columns: ",
+    paste(setdiff(required_od, names(od)), collapse = ", "))
 }
 
 od <- od %>%
@@ -166,16 +164,12 @@ if (anyDuplicated(substrate_info$Code) || anyDuplicated(substrate_info$Substrate
   stop("Substrate labels/codes are not uniquely mapped.")
 }
 if (!all(substrate_info$Substrate_group %in% names(substrate_colours))) {
-  stop(
-    "Unrecognised substrate classes: ",
-    paste(
-      setdiff(unique(substrate_info$Substrate_group), names(substrate_colours)),
-      collapse = ", "
-    )
-  )
+  stop("Unrecognised substrate classes: ",
+    paste(setdiff(unique(substrate_info$Substrate_group), names(substrate_colours)),
+      collapse = ", " ))
 }
 
-write.csv(substrate_info, "Tables/Figure_5_substrate_lookup.csv", row.names = FALSE)
+write.csv(substrate_info, "tables/Figure_5_substrate_lookup.csv", row.names = FALSE)
 
 plate_info <- od %>%
   dplyr::distinct(Plate_ID, Treatment_group, EcoReplicate, Soiltype, Amendment) %>%
@@ -192,26 +186,20 @@ curve_qc <- od %>%
 
 if (nrow(curve_qc) != nrow(plate_info) * nrow(substrate_info) ||
     !all(curve_qc$timepoints_complete)) {
-  write.csv(curve_qc, "Tables/Figure_5_OD_curve_QC.csv", row.names = FALSE)
-  stop("Incomplete or irregular time series. See Tables/Figure_5_OD_curve_QC.csv")
+  write.csv(curve_qc, "tables/Figure_5_OD_curve_QC.csv", row.names = FALSE)
+  stop("Incomplete or irregular time series. See tables/Figure_5_OD_curve_QC.csv")
 }
 
 # ---- 3. Calculate observed AUC per plate x substrate ------------------------
 
 auc_long <- od %>%
-  dplyr::group_by(
-    Plate_ID, Treatment_group, Soiltype, Amendment,
-    EcoReplicate, Substrate_group, Substrate, Code
-  ) %>%
-  dplyr::summarise(
-    AUC = trapezoid_auc(Days, OD),
-    max_OD = max(OD),
-    .groups = "drop"
-  ) %>%
-  dplyr::left_join(
-    curve_qc %>% dplyr::select(Plate_ID, Code, od_range),
-    by = c("Plate_ID", "Code")
-  ) %>%
+  dplyr::group_by(Plate_ID, Treatment_group, Soiltype, Amendment,
+                  EcoReplicate, Substrate_group, Substrate, Code) %>%
+  dplyr::summarise(AUC     = trapezoid_auc(Days, OD),
+                   max_OD  = max(OD),
+                   .groups = "drop") %>%
+  dplyr::left_join(curve_qc %>% dplyr::select(Plate_ID, Code, od_range),
+                   by = c("Plate_ID", "Code")) %>%
   dplyr::mutate(Constant_curve = od_range == 0)
 
 if (anyNA(auc_long$AUC) || any(auc_long$AUC < 0)) {
@@ -241,7 +229,7 @@ auc_summary <- auc_long %>%
   dplyr::mutate(Soiltype  = factor(Soiltype,  levels = soil_levels),
                 Amendment = factor(Amendment, levels = amendment_levels_panel_a))
 
-write.csv(auc_summary, "Tables/Figure_5A_AUC_summary_95CI.csv", row.names = FALSE)
+write.csv(auc_summary, "tables/Figure_5A_AUC_summary_95CI.csv", row.names = FALSE)
 
 # Rank substrates WITHIN each soil history using mean AUC across the 3 amendments
 substrate_rank <- auc_long %>%
@@ -257,7 +245,7 @@ substrate_rank <- auc_long %>%
                                       "__", Substrate)) %>%
   dplyr::ungroup()
 
-write.csv(substrate_rank,"Tables/Figure_5A_substrate_order_by_soil.csv",
+write.csv(substrate_rank,"tables/Figure_5A_substrate_order_by_soil.csv",
   row.names = FALSE)
 
 # Make a factor that gives a DIFFERENT substrate order for each soil history row
@@ -288,8 +276,8 @@ substrate_label_lookup <- stats::setNames(
 # left-most (RDF) facet, adjacent to its y-axis substrate labels.
 panel_a_labels <- substrate_rank %>%
   dplyr::mutate(
-    Soiltype = factor(Soiltype, levels = soil_levels),
-    Amendment = factor("R", levels = amendment_levels_panel_a),
+    Soiltype     = factor(Soiltype, levels = soil_levels),
+    Amendment    = factor("R", levels = amendment_levels_panel_a),
     SubstrateRow = factor(SubstrateRow, levels = row_levels)
   )
 
@@ -305,24 +293,27 @@ if (any(auc_summary$ci_lower < x_axis_left)) {
 class_strip_x     <- -7.55
 class_strip_width <- 0.7
 
-p_a <- ggplot2::ggplot(auc_summary,
-                       ggplot2::aes(y = SubstrateRow)) +
-  ggplot2::geom_segment(ggplot2::aes(x = ci_lower, xend = ci_upper,
-                                     yend = SubstrateRow),
-                        linewidth = 0.43, colour = "grey35") +
-  ggplot2::geom_point(ggplot2::aes(x = mean),
-                      shape = 21, size = 1.75, stroke = 0.3,
-                      fill = "black", colour = "black") +
-  ggplot2::geom_tile(data = panel_a_labels,
-                     ggplot2::aes(x = class_strip_x, fill = Substrate_group),
-                     inherit.aes = TRUE,
-                     width = class_strip_width, height = 0.78,
-                     colour = "grey85", linewidth = 0.2) +
-  ggplot2::facet_grid(Soiltype ~ Amendment,
-                      scales = "free_y", space = "free_y",
-                      labeller = ggplot2::labeller(
-                        Soiltype = c(C = "Conventional", N = "Natural", O = "Organic"),
-                        Amendment = c(R = "RDF", J = "Jeevamrit", V = "Vermicompost"))) +
+p_a <- ggplot2::ggplot(
+  auc_summary,
+  ggplot2::aes(y = SubstrateRow)) +
+  ggplot2::geom_segment(
+    ggplot2::aes(x = ci_lower, xend = ci_upper, yend = SubstrateRow),
+    linewidth = 0.43, colour = "grey35") +
+  ggplot2::geom_point(
+    ggplot2::aes(x = mean),
+    shape = 21, size = 1.75, stroke = 0.3,
+    fill = "black", colour = "black") +
+  ggplot2::geom_tile(
+    data = panel_a_labels,
+    ggplot2::aes(x = class_strip_x, fill = Substrate_group),
+    inherit.aes = TRUE,
+    width = class_strip_width, height = 0.78, colour = "grey85", linewidth = 0.2) +
+  ggplot2::facet_grid(
+    Soiltype ~ Amendment,
+    scales = "free_y", space = "free_y",
+    labeller = ggplot2::labeller(
+      Soiltype  = c(C = "Conventional", N = "Natural", O = "Organic"),
+      Amendment = c(R = "RDF", J = "Jeevamrit", V = "Vermicompost"))) +
   ggplot2::scale_y_discrete(
     labels = function(x) unname(substrate_label_lookup[as.character(x)]),
     expand = ggplot2::expansion(add = 0.65)) +
@@ -337,21 +328,22 @@ p_a <- ggplot2::ggplot(auc_summary,
     x = expression("Substrate utilisation (AUC, OD"[590] * " × days)"),
     y = NULL) +
   figure_theme +
-  ggplot2::theme(axis.text.y = ggplot2::element_text(size = 17, colour = "black",
-                                                     margin = ggplot2::margin(r = 5)),
-                 axis.ticks.y = ggplot2::element_blank(),
-                 legend.position = "bottom",
-                 legend.box = "horizontal",
-                 legend.direction = "horizontal",
-                 panel.spacing.x = grid::unit(0.14, "in"),
-                 panel.spacing.y = grid::unit(0.08, "in"),
-                 plot.margin = ggplot2::margin(t = 8, r = 6, b = 8, l = 6),
-                 strip.text = ggplot2::element_text(size = 20)) +
-  ggplot2::guides(fill = ggplot2::guide_legend(ncol = 1,
-                                               title.position = "top",
-                                               title.hjust = 0,
-                                               override.aes = list(colour = "grey80", 
-                                                                   linewidth = 0.2)))
+  ggplot2::theme(
+    axis.text.y = ggplot2::element_text(size = 17, colour = "black",
+                                        margin = ggplot2::margin(r = 5)),
+    axis.ticks.y = ggplot2::element_blank(),
+    legend.position = "bottom",
+    legend.box = "horizontal",
+    legend.direction = "horizontal",
+    panel.spacing.x = grid::unit(0.14, "in"),
+    panel.spacing.y = grid::unit(0.08, "in"),
+    plot.margin = ggplot2::margin(t = 8, r = 6, b = 8, l = 6),
+    strip.text = ggplot2::element_text(size = 20)) +
+  ggplot2::guides(fill = ggplot2::guide_legend(
+    ncol = 1,
+    title.position = "top",
+    title.hjust = 0,
+    override.aes = list(colour = "grey80", linewidth = 0.2)))
 
 # ---- 6. Prepare matrix for Panel B ------------------------------------------
 
@@ -374,11 +366,8 @@ if (any(rowSums(auc_matrix) <= 0)) {
 auc_relative   <- sweep(auc_matrix, 1, rowSums(auc_matrix), "/")
 auc_hellinger  <- sqrt(auc_relative)
 
-write.csv(
-  as.data.frame(auc_hellinger) %>% tibble::rownames_to_column("Plate_ID"),
-  "Tables/Figure_5B_plate_hellinger_profiles.csv",
-  row.names = FALSE
-)
+write.csv(as.data.frame(auc_hellinger) %>% tibble::rownames_to_column("Plate_ID"),
+          "tables/Figure_5B_plate_hellinger_profiles.csv", row.names = FALSE)
 
 # ---- 7. Panel B: PCA of Hellinger-transformed AUC profiles ------------------
 
@@ -388,17 +377,13 @@ percent <- 100 * pca$sdev^2 / sum(pca$sdev^2)
 scores <- as.data.frame(pca$x[, 1:2, drop = FALSE]) %>%
   tibble::rownames_to_column("Plate_ID") %>%
   dplyr::left_join(plate_info, by = "Plate_ID") %>%
-  dplyr::mutate(
-    Soiltype = factor(Soiltype, levels = soil_levels),
-    Amendment = factor(Amendment, levels = amendment_levels_panel_b)
-  )
+  dplyr::mutate(Soiltype  = factor(Soiltype, levels = soil_levels),
+                Amendment = factor(Amendment, levels = amendment_levels_panel_b))
 
 loading_tbl <- as.data.frame(pca$rotation[, 1:2, drop = FALSE]) %>%
   tibble::rownames_to_column("Code") %>%
-  dplyr::left_join(
-    substrate_info %>% dplyr::select(Code, Substrate_group),
-    by = "Code"
-  )
+  dplyr::left_join(substrate_info %>% dplyr::select(Code, Substrate_group),
+                   by = "Code")
 
 if (anyNA(loading_tbl$Substrate_group)) {
   stop("Missing PCA substrate-group mapping.")
@@ -406,14 +391,12 @@ if (anyNA(loading_tbl$Substrate_group)) {
 
 class_loadings <- loading_tbl %>%
   dplyr::group_by(Substrate_group) %>%
-  dplyr::summarise(
-    PC1 = mean(PC1),
-    PC2 = mean(PC2),
-    n_substrates = dplyr::n(),
-    .groups = "drop"
-  )
+  dplyr::summarise(PC1 = mean(PC1),
+                   PC2 = mean(PC2),
+                   n_substrates = dplyr::n(),
+                   .groups = "drop")
 
-score_extent <- max(abs(c(scores$PC1, scores$PC2)))
+score_extent   <- max(abs(c(scores$PC1, scores$PC2)))
 loading_extent <- max(sqrt(class_loadings$PC1^2 + class_loadings$PC2^2))
 
 if (!is.finite(loading_extent) || loading_extent <= 0) {
@@ -432,22 +415,16 @@ class_loadings <- class_loadings %>%
     unit_y = dplyr::if_else(arrow_length > 0, yend / arrow_length, 0),
     label_x = xend + label_gap * unit_x,
     label_y = yend + label_gap * unit_y,
-    label_hjust = dplyr::case_when(
-      unit_x >  0.25 ~ 0,
-      unit_x < -0.25 ~ 1,
-      TRUE ~ 0.5
-    ),
-    label_vjust = dplyr::case_when(
-      abs(unit_x) <= 0.25 & unit_y > 0 ~ 0,
-      abs(unit_x) <= 0.25 & unit_y < 0 ~ 1,
-      TRUE ~ 0.5
-    ),
+    label_hjust = dplyr::case_when(unit_x >  0.25 ~ 0,
+                                   unit_x < -0.25 ~ 1,
+                                   TRUE ~ 0.5),
+    label_vjust = dplyr::case_when(abs(unit_x) <= 0.25 & unit_y > 0 ~ 0,
+                                   abs(unit_x) <= 0.25 & unit_y < 0 ~ 1,
+                                   TRUE ~ 0.5),
     Substrate_group_label = dplyr::if_else(
       Substrate_group == "Carboxylic and acetic acids",
       "Carboxylic &\nacetic acids",
-      Substrate_group
-    )
-  )
+      Substrate_group))
 
 p_b <- ggplot(scores, ggplot2::aes(PC1, PC2, colour = Soiltype, shape = Amendment)) +
   ggplot2::geom_hline(yintercept = 0, linewidth = 0.3, colour = "grey75") +
@@ -459,8 +436,7 @@ p_b <- ggplot(scores, ggplot2::aes(PC1, PC2, colour = Soiltype, shape = Amendmen
     inherit.aes = FALSE,
     colour = "black",
     linewidth = 0.4,
-    arrow = grid::arrow(length = grid::unit(0.25, "cm"))
-  ) +
+    arrow = grid::arrow(length = grid::unit(0.25, "cm"))) +
   ggplot2::geom_text(
     data = class_loadings,
     mapping = ggplot2::aes(
@@ -468,44 +444,36 @@ p_b <- ggplot(scores, ggplot2::aes(PC1, PC2, colour = Soiltype, shape = Amendmen
       y = label_y,
       label = Substrate_group_label,
       hjust = label_hjust,
-      vjust = label_vjust
-    ),
+      vjust = label_vjust),
     inherit.aes = FALSE,
     colour = "black",
     size = 6,
-    show.legend = FALSE
-  ) +
+    show.legend = FALSE) +
   ggplot2::scale_colour_manual(
     values = soil_colours,
     breaks = soil_levels,
     labels = c(
       C = "Conventional",
       N = "Natural",
-      O = "Organic"
-    )
-  ) +
+      O = "Organic")) +
   ggplot2::scale_shape_manual(
     values = amendment_shapes,
     breaks = amendment_levels_panel_b,
     labels = c(
       J = "Jeevamrit",
       R = "RDF",
-      V = "Vermicompost"
-    )
-  ) +
+      V = "Vermicompost")) +
   ggplot2::coord_cartesian(clip = "off") +
   ggplot2::labs(
     x = sprintf("PC1 (%.1f%%)", percent[1]),
     y = sprintf("PC2 (%.1f%%)", percent[2]),
     colour = "Soil Type",
-    shape = "Treatment"
-  ) +
+    shape = "Treatment") +
   figure_theme +
   ggplot2::theme(
     legend.position = "right",
     legend.spacing.x = grid::unit(0.6, "cm"),
-    legend.margin = ggplot2::margin(t = 0, b = 0)
-  )
+    legend.margin = ggplot2::margin(t = 0, b = 0))
 
 # Optional multivariate summary retained from the earlier workflow
 profile_dist <- stats::dist(auc_hellinger, method = "euclidean")
@@ -519,22 +487,18 @@ profile_perm <- vegan::adonis2(
   profile_dist ~ Soiltype * Amendment,
   data = profile_meta,
   permutations = 9999,
-  by = "terms"
-)
+  by = "terms")
 
 writeLines(
-  c(
-    "PERMANOVA: Hellinger-transformed EcoPlate AUC profiles",
+  c("PERMANOVA: Hellinger-transformed EcoPlate AUC profiles",
     capture.output(profile_perm),
     "",
     "Dispersion by soil history:",
     capture.output(anova(vegan::betadisper(profile_dist, profile_meta$Soiltype))),
     "",
     "Dispersion by amendment:",
-    capture.output(anova(vegan::betadisper(profile_dist, profile_meta$Amendment)))
-  ),
-  "Tables/Figure_5B_AUC_profile_statistics.txt"
-)
+    capture.output(anova(vegan::betadisper(profile_dist, profile_meta$Amendment)))),
+  "tables/Figure_5B_AUC_profile_statistics.txt")
 
 # ---- 8. Combined Figure 5 -------------------------------------------------
 # Full-width top row: PCA (left), PCA key (centre), substrate-class key (right).
@@ -545,17 +509,16 @@ writeLines(
 pca_legend_plot <- p_b +
   ggplot2::guides(
     colour = ggplot2::guide_legend(ncol = 1, title.position = "top", title.hjust = 0),
-    shape  = ggplot2::guide_legend(ncol = 1, title.position = "top", title.hjust = 0)
-  ) +
+    shape  = ggplot2::guide_legend(ncol = 1, title.position = "top", title.hjust = 0)) +
   ggplot2::theme(
-    legend.position = "right",
+    legend.position  = "right",
     legend.direction = "vertical",
     legend.box = "vertical",
     legend.title = ggplot2::element_text(size = 22, hjust = 0),
     legend.text = ggplot2::element_text(size = 18),
     legend.margin = ggplot2::margin(0, 0, 0, 0),
-    legend.box.margin = ggplot2::margin(0, 0, 0, 0)
-  )
+    legend.box.margin = ggplot2::margin(0, 0, 0, 0))
+
 pca_legend <- cowplot::get_legend(pca_legend_plot)
 if (is.null(pca_legend)) stop("Unable to extract PCA legend.")
 
@@ -563,9 +526,7 @@ substrate_legend_plot <- p_a +
   ggplot2::guides(
     fill = ggplot2::guide_legend(
       ncol = 1, title.position = "top", title.hjust = 0,
-      override.aes = list(colour = "grey80", linewidth = 0.2)
-    )
-  ) +
+      override.aes = list(colour = "grey80", linewidth = 0.2))) +
   ggplot2::theme(
     legend.position = "right",
     legend.direction = "vertical",
@@ -573,23 +534,18 @@ substrate_legend_plot <- p_a +
     legend.title = ggplot2::element_text(size = 22, hjust = 0),
     legend.text = ggplot2::element_text(size = 18),
     legend.margin = ggplot2::margin(0, 0, 0, 0),
-    legend.box.margin = ggplot2::margin(0, 0, 0, 0)
-  )
+    legend.box.margin = ggplot2::margin(0, 0, 0, 0))
 substrate_legend <- cowplot::get_legend(substrate_legend_plot)
 if (is.null(substrate_legend)) stop("Unable to extract substrate-class legend.")
 
 # No fixed aspect ratio: this frees the PCA to use the available top-row width.
 pca_panel <- p_b +
-  ggplot2::theme(
-    legend.position = "none",
-    plot.margin = ggplot2::margin(15, 25, 10, 12)
-  )
+  ggplot2::theme(legend.position = "none",
+                 plot.margin = ggplot2::margin(15, 25, 10, 12))
 
 auc_panel <- p_a +
-  ggplot2::theme(
-    legend.position = "none",
-    plot.margin = ggplot2::margin(t = 8, r = 12, b = 8, l = 8)
-  )
+  ggplot2::theme(legend.position = "none",
+                 plot.margin = ggplot2::margin(t = 8, r = 12, b = 8, l = 8))
 
 # Coordinates are fractions of the FULL figure width, not nested columns.
 # Adjust these four settings to fine-tune widths and horizontal positions.
@@ -619,28 +575,20 @@ bottom_row <- cowplot::ggdraw() +
                       hjust = 0, vjust = 1, size = 30, fontface = "bold")
 
 # Retain ample vertical space for three sets of 31 ranked substrates.
-combined <- cowplot::plot_grid(
-  top_row, bottom_row,
-  ncol = 1, rel_heights = c(5.7, 20.3)
-)
+combined <- cowplot::plot_grid(top_row, bottom_row,
+                               ncol = 1, rel_heights = c(5.7, 20.3))
 
 # ---- 9. Export -------------------------------------------------------------
-ggplot2::ggsave(
-  "Figures/5a_EcoPlate_PCA.png",
-  pca_panel, width = 10, height = 7, units = "in",
-  dpi = 400, limitsize = FALSE, bg = "white"
-)
+ggplot2::ggsave("figures/5a_EcoPlate_PCA.png",
+                pca_panel, width = 10, height = 7, units = "in",
+                dpi = 400, limitsize = FALSE, bg = "white")
 
-ggplot2::ggsave(
-  "Figures/5b_substrate_preferences.png",
-  auc_panel, width = 20, height = 20.3, units = "in",
-  dpi = 400, limitsize = FALSE, bg = "white"
-)
+ggplot2::ggsave("figures/5b_substrate_preferences.png",
+                auc_panel, width = 20, height = 20.3, units = "in",
+                dpi = 400, limitsize = FALSE, bg = "white")
 
-ggplot2::ggsave(
-  "Figures/Figure_5.png",
-  combined, width = 20, height = 26, units = "in",
-  dpi = 400, limitsize = FALSE, bg = "white"
-)
+ggplot2::ggsave("figures/Figure_5.png",
+                combined, width = 20, height = 26, units = "in",
+                dpi = 400, limitsize = FALSE, bg = "white")
 
 print(combined)

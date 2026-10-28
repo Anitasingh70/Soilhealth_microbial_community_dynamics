@@ -10,8 +10,8 @@ suppressPackageStartupMessages({
   library(gtable)
 })
 
-dir.create('Figures', recursive = TRUE, showWarnings = FALSE)
-dir.create('Tables',  recursive = TRUE, showWarnings = FALSE)
+dir.create('figures', recursive = TRUE, showWarnings = FALSE)
+dir.create('tables',  recursive = TRUE, showWarnings = FALSE)
 
 # Source data, curated enzyme selection, and authoritative sample key.
 ec_path   <- 'data/picrust2.csv'
@@ -258,15 +258,15 @@ cnp_samples <- sample_cols
 # ---- Export reproducibility tables ----------------------------------------
 
 utils::write.csv(cnp[, c('Function', 'Description', 'Pathway'), drop = FALSE],
-                 'Tables/Figure_3_selected_EC_lookup.csv', row.names = FALSE)
+                 'tables/Figure_3_selected_EC_lookup.csv', row.names = FALSE)
 
 utils::write.csv(metadata[, c('sample_id', 'Soiltype', 'Treatment', 'Group'),
                           drop = FALSE],
-                 'Tables/Figure_3_EC_sample_key.csv', row.names = FALSE)
+                 'tables/Figure_3_EC_sample_key.csv', row.names = FALSE)
 
 utils::write.csv(data.frame(sample_id          = sample_cols,
                             total_EC_abundance = column_totals),
-                 'Tables/Figure_3_EC_sample_totals.csv', row.names = FALSE)
+                 'tables/Figure_3_EC_sample_totals.csv', row.names = FALSE)
 
 # ---- Relative abundances and C_R fold changes -----------------------------
 
@@ -525,7 +525,7 @@ if (
   stop('Could not measure the heatmap layout for tight export.')
 }
 
-outfile <- 'Figures/Figure_3.png'
+outfile <- 'figures/Figure_3.png'
 
 grDevices::png(outfile,
                width  = plot_width_in +  export_left_margin_in +

@@ -10,8 +10,8 @@ suppressPackageStartupMessages({
   library(rcompanion)
   library(ggimage)
 })
-dir.create('Figures', recursive = TRUE, showWarnings = FALSE)
-dir.create('Tables',  recursive = TRUE, showWarnings = FALSE)
+dir.create('figures', recursive = TRUE, showWarnings = FALSE)
+dir.create('tables',  recursive = TRUE, showWarnings = FALSE)
 set.seed(123)
 
 # PICRUSt2 output, curated EC annotations and authoritative sample metadata.
@@ -59,15 +59,15 @@ n_pathway_order <- c('Dissimilatory nitrate reduction',
 pathway_images <- tibble::tribble(
   ~Pathway, ~x_pos, ~y_pos, ~img_size, ~image_path,
   'Dissimilatory nitrate reduction', 1.5, -0.75, 0.36,
-    'Figures/Dissimilatory nitrate reduction.png',
+    'figures/Dissimilatory nitrate reduction.png',
   'Assimilatory nitrate reduction',  1.5, -0.75, 0.36,
-    'Figures/Assimilatory nitrate reduction.png',
+    'figures/Assimilatory nitrate reduction.png',
   'Denitrification',                 2.0, -0.75, 0.585,
-    'Figures/Denitrification.png',
+    'figures/Denitrification.png',
   'Nitrogen fixation',               1.0, -0.75, 0.218,
-    'Figures/Nitrogen fixation.png',
+    'figures/Nitrogen fixation.png',
   'Nitrification',                   1.5,  0.49, 0.32,
-    'Figures/Nitrification.png')
+    'figures/Nitrification.png')
 
 missing_images <- pathway_images$image_path[!file.exists(pathway_images$image_path)]
 if (length(missing_images)) stop('Missing nitrogen schematic PNG(s):\n',
@@ -181,14 +181,14 @@ if (anyNA(nitrogen_long$Group) || anyNA(nitrogen_long$Pathway) ||
 }
 
 utils::write.csv(annotation %>% dplyr::mutate(Gene = as.character(Gene)),
-                 'Tables/Figure_4_selected_EC_annotation.csv',
+                 'tables/Figure_4_selected_EC_annotation.csv',
                  row.names = FALSE)
-utils::write.csv(metadata, 'Tables/Figure_4_sample_metadata.csv',
+utils::write.csv(metadata, 'tables/Figure_4_sample_metadata.csv',
                  row.names = FALSE)
 utils::write.csv(data.frame(sample_id = sample_cols,
                             total_EC_abundance = sample_totals),
-                 'Tables/Figure_4_total_EC_abundance.csv', row.names = FALSE)
-utils::write.csv(nitrogen_long, 'Tables/Figure_4_selected_EC_abundances.csv',
+                 'tables/Figure_4_total_EC_abundance.csv', row.names = FALSE)
+utils::write.csv(nitrogen_long, 'tables/Figure_4_selected_EC_abundances.csv',
                  row.names = FALSE)
 
 # The original non-parametric tests below are applied to the chosen
@@ -200,7 +200,7 @@ kw_results <- nitrogen_long %>%
   dplyr::summarise(kw_pvalue = stats::kruskal.test(gene_count ~ Group)$p.value,
                    .groups = 'drop') %>%
   dplyr::mutate(p_adj = stats::p.adjust(kw_pvalue, method = 'BH'))
-utils::write.csv(kw_results, 'Tables/Figure_4_KruskalWallis_BH.csv', row.names = FALSE)
+utils::write.csv(kw_results, 'tables/Figure_4_KruskalWallis_BH.csv', row.names = FALSE)
 
 dunn_results <- nitrogen_long %>%
   dplyr::group_by(Pathway, Gene) %>%
@@ -208,8 +208,8 @@ dunn_results <- nitrogen_long %>%
                                       method = 'bh')$res) %>%
   dplyr::ungroup()
 dunn_sig <- dunn_results %>% dplyr::filter(P.adj < 0.05)
-utils::write.csv(dunn_results, 'Tables/Figure_4_Dunn_all.csv', row.names = FALSE)
-utils::write.csv(dunn_sig, 'Tables/Figure_4_Dunn_significant.csv', row.names = FALSE)
+utils::write.csv(dunn_results, 'tables/Figure_4_Dunn_all.csv', row.names = FALSE)
+utils::write.csv(dunn_sig, 'tables/Figure_4_Dunn_significant.csv', row.names = FALSE)
 
 letter_df <- dunn_results %>%
   dplyr::mutate(Comparison = gsub(' - ', '-', Comparison, fixed = TRUE)) %>%
@@ -287,8 +287,8 @@ p_nitrogen <- ggplot2::ggplot(n_summary,
     strip.text = ggplot2::element_text(face = 'bold'))
 
 # ---- Export Figure 4 -------------------------------------------------------
-ggplot2::ggsave('Figures/Figure_4.png', p_nitrogen,
+ggplot2::ggsave('figures/Figure_4.png', p_nitrogen,
                 width = 20, height = 10, dpi = 600, bg = 'white')
 print(p_nitrogen)
 
-writeLines(capture.output(sessionInfo()), 'Tables/Figure_4_sessionInfo.txt')
+writeLines(capture.output(sessionInfo()), 'tables/Figure_4_sessionInfo.txt')

@@ -17,8 +17,8 @@ library(geomtextpath)
 library(tidyr)
 library(cowplot)
 
-dir.create("Figures", recursive = TRUE, showWarnings = FALSE)
-dir.create("Tables",  recursive = TRUE, showWarnings = FALSE)
+dir.create("figures", recursive = TRUE, showWarnings = FALSE)
+dir.create("tables",  recursive = TRUE, showWarnings = FALSE)
 
 set.seed(123)
 
@@ -337,7 +337,7 @@ if (!all(required_results %in%
 
 # Save complete results
 write.csv(lefse_results,
-          "Tables/2_LEfSe_results_all.csv",
+          "tables/2_LEfSe_results_all.csv",
           row.names = FALSE)
 
 # ==========================================================
@@ -419,7 +419,7 @@ if (nrow(unmatched) > 0) {
   
   warning(nrow(unmatched), " significant taxa could not be mapped uniquely.")
   
-  write.csv(unmatched, "Tables/2_LEfSe_unmatched_taxa.csv", row.names = FALSE)
+  write.csv(unmatched, "tables/2_LEfSe_unmatched_taxa.csv", row.names = FALSE)
 }
 
 significant <- significant %>%
@@ -552,7 +552,7 @@ significant <- significant %>%
 
 # Save mapped significant taxa
 write.csv(significant,
-          "Tables/2_LEfSe_significant_taxa.csv",
+          "tables/2_LEfSe_significant_taxa.csv",
           row.names = FALSE)
 
 # ==========================================================
@@ -1004,7 +1004,7 @@ print(p_tree)
 # 20. Export
 # ==========================================================
 
-# ggsave("Figures/2a_circular_cladogram_lefse.png",
+# ggsave("figures/2a_circular_cladogram_lefse.png",
 #        plot   = p_tree,
 #        width  = fig_width,
 #        height = fig_height,
@@ -1152,7 +1152,7 @@ if (nrow(sig_genera) == 0) {
                                    levels = rev(unique(genus_label_order)))
   
   # Save underlying data
-  utils::write.csv(bubble_data, "Tables/2b_LEfSe_genus_foldchange_data.csv",
+  utils::write.csv(bubble_data, "tables/2b_LEfSe_genus_foldchange_data.csv",
                    row.names = FALSE)
   
   # ========================================================
@@ -1287,7 +1287,7 @@ if (nrow(sig_genera) == 0) {
   # 25. Save Figure 2b
   # ========================================================
   
-  ggplot2::ggsave("Figures/S_lefse_foldchange_bubbleplot.png",
+  ggplot2::ggsave("figures/S_lefse_foldchange_bubbleplot.png",
                   plot   = p_bubble,
                   width  = bubble_width,
                   height = bubble_height,
@@ -1299,7 +1299,7 @@ if (nrow(sig_genera) == 0) {
 }
 
 # ==========================================================
-# 26. Combine Figures 2a and 2b
+# 26. Combine figures 2a and 2b
 # ==========================================================
 
 # Extract the original legend
@@ -1339,7 +1339,7 @@ p_tree_larger_solo <- cowplot::ggdraw() +
 print(p_tree_larger)
 
 # Save PNG
-ggsave("Figures/Figure_2.png",
+ggsave("figures/Figure_2.png",
        plot = p_tree_larger_solo,
        width = 18,
        height = 14,
@@ -1361,7 +1361,7 @@ fig3_combined <- cowplot::plot_grid(p_tree_larger,
 
 print(fig3_combined)
 
-# ggsave("Figures/Figure_3_combined.png",
+# ggsave("figures/Figure_3_combined.png",
 #        plot   = fig3_combined,
 #        width  = 18,
 #        height = 26,
