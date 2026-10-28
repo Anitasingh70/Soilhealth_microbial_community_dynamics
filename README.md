@@ -27,6 +27,11 @@ The experiment compares soils from conventional (C), natural (N) and organic (O)
 │   ├── meta.csv
 │   ├── allthedata_16s.csv
 │   └── ... other analysis inputs and annotation tables
+├── data_raw_16s/
+│   ├── T1R1_R1_combined.fq.gz
+│   ├── T1R1_R2_combined.fq.gz
+│   ├── ... 
+│   └── silva_nr99_v138.2_toSpecies_trainset.fa.gz
 └── Figures/
     └── ... nitrogen-cycling schematic PNGs
 ```
