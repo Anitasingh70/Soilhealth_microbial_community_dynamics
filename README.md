@@ -15,8 +15,7 @@ The experiment compares soils from conventional (C), natural (N) and organic (O)
 │   ├── taxonomy.R                 # custom taxonomy/export helper
 │   └── writeFasta.R               # custom FASTA export helper
 ├── scripts/
-│   ├── report_package_versions.R  # generate installed dependency versions
-│   ├── Amplicon sequencing script.R
+│   ├── amplicon_sequencing.R
 │   ├── figure1_wheat_soil_and_bacterial_diversity.R
 │   ├── figure2_LEfSe.R
 │   ├── figure3_picrust2_cnp.R
@@ -50,7 +49,7 @@ Raw 16S rRNA gene amplicon sequencing data are available from the **NCBI Sequenc
 4. Genus-level agglomeration using **phyloseq** (`tax_glom`).
 5. Filtering of non-bacterial, chloroplast, mitochondrial, potential contaminant and unexpected-length sequences.
 
-**Re-running the raw-read workflow:** The reproducible 16S amplicon sequencing pipeline (`scripts/Amplicon_sequencing_reproducible.R`) processes paired-end FASTQ files from `data_raw_16s/` using Cutadapt for primer trimming, DADA2 for sequence processing and SILVA v138.2 for taxonomic assignment. Custom helper functions (`functions/thdada2.R`, `functions/taxonomy.R` and `functions/writeFasta.R`) are loaded using project-relative paths. To reproduce the workflow, users must obtain the raw sequencing data from [NCBI SRA BioProject PRJNA1469821](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1469821), download the SILVA reference database and install Cutadapt and the required R packages. The pipeline performs genus-level aggregation and sequence filtering before exporting the final dataset to `data/allthedata_16s.csv`. This processed file is also provided in the repository, allowing downstream analyses to be reproduced without reprocessing the raw sequencing reads.
+**Re-running the raw-read workflow:** The reproducible 16S amplicon sequencing pipeline (`scripts/amplicon_sequencing.R`) processes paired-end FASTQ files from `data_raw_16s/` using Cutadapt for primer trimming, DADA2 for sequence processing and SILVA v138.2 for taxonomic assignment. Custom helper functions (`functions/thdada2.R`, `functions/taxonomy.R` and `functions/writeFasta.R`) are loaded using project-relative paths. To reproduce the workflow, users must obtain the raw sequencing data from [NCBI SRA BioProject PRJNA1469821](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1469821), download the SILVA reference database and install Cutadapt and the required R packages. The pipeline performs genus-level aggregation and sequence filtering before exporting the final dataset to `data/allthedata_16s.csv`. This processed file is also provided in the repository, allowing downstream analyses to be reproduced without reprocessing the raw sequencing reads.
 
 ## Downstream analyses
 
