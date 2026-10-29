@@ -14,7 +14,7 @@ metadata_file <- 'data/meta.csv'
 
 # Download SILVA v138.2 DADA2-formatted training FASTA and place it here.
 # This external reference is not supplied in this package.
-silva_train <- 'data_raw_16s/silva_nr99_v138.2_toSpecies_trainset.fa.gz'
+silva_train    <- 'data_raw_16s/silva_nr99_v138.2_toSpecies_trainset.fa.gz'
 
 # FASTQ naming expected: SAMPLE_R1_combined.fq.gz and SAMPLE_R2_combined.fq.gz
 forward_suffix <- '_1.fq.gz'
@@ -23,9 +23,10 @@ forward_primer <- 'GTGYCAGCMGCCGCGGTAA'   # 515F
 reverse_primer <- 'GGACTACNVGGGTWTCTAAT'  # 806R
 
 # Filtering
-min_length <- 252L
-max_length <- 254L
+min_length     <- 252L
+max_length     <- 254L
 exclude_genera <- c('Thermus') 
+
 # Optional contaminants identified by exact sequence (recommended; ASV numbers
 # are not stable across independent DADA2 runs): one 'seq' column in this CSV.
 contaminants_file <- 'data_raw_16s/contaminant_sequences.csv'
@@ -96,6 +97,7 @@ trim_dir <- file.path(output_dir, 'cutadapt')
 dir.create(trim_dir, recursive = TRUE, showWarnings = FALSE)
 trim_F <- file.path(trim_dir, paste0(ids, '_R1_trimmed.fastq.gz'))
 trim_R <- file.path(trim_dir, paste0(ids, '_R2_trimmed.fastq.gz'))
+
 for (i in seq_along(ids)) {
   args <- c('-g', forward_primer, '-a', rc(reverse_primer),
             '-G', reverse_primer, '-A', rc(forward_primer),
@@ -139,6 +141,7 @@ storage.mode(otu) <- 'integer'
 tax_ranks         <- c('Kingdom', 'Phylum', 'Class', 'Order', 'Family', 'Genus', 'Species')
 tax_mat           <- as.matrix(asv_table[, tax_ranks, drop = FALSE])
 rownames(tax_mat) <- asv_table$ASV_ID
+
 ps       <- phyloseq::phyloseq(phyloseq::otu_table(otu, taxa_are_rows = TRUE),
                          phyloseq::tax_table(tax_mat))
 ps_genus <- phyloseq::tax_glom(ps, taxrank = 'Genus', NArm = FALSE)
@@ -190,10 +193,12 @@ final_tax$seq   <- rep_seq[keep]
 final_tax$taxon <- apply(final_tax[, tax_ranks, drop = FALSE], 1, function(x)
   paste(ifelse(is.na(x), 'NA', x), collapse = '_'))
 final_counts    <- agg_otu[keep, target_samples, drop = FALSE]
+
 # Keep exact column names expected by downstream scripts, including 'Code' IDs.
 final <- cbind(final_tax[, c('Kingdom', 'Phylum', 'Class', 'Order',
                              'Family', 'Genus', 'Species', 'taxon', 'seq'), drop = FALSE],
                as.data.frame(final_counts, check.names = FALSE))
+
 # Stable, unique identifiers per processed table (NOT guaranteed across reruns).
 rownames(final) <- paste0('ASV', seq_len(nrow(final)))
 utils::write.csv(final, final_file, row.names = TRUE, na = '')
@@ -211,6 +216,7 @@ utils::write.csv(data.frame(Package = c('R', required_packages),
                                         vapply(required_packages, function(p)
                                           as.character(utils::packageVersion(p)), character(1)))),
                  file.path(output_dir, 'package_versions.csv'), row.names = FALSE)
+
 writeLines(capture.output(sessionInfo()), file.path(output_dir, 'sessionInfo.txt'))
 message('Saved ', final_file, ' with ', nrow(final), ' genus-level taxa and ',
         length(target_samples), ' experimental samples.')
