@@ -5,6 +5,7 @@
 # ============================================================================
 
 # ---- Configuration -----------------------------------------------------------
+
 raw_dir       <- 'data_raw_16s'
 functions_dir <- 'functions'
 output_dir    <- 'outputs/16S'
@@ -35,6 +36,7 @@ require_metadata <- TRUE
 multithread      <- FALSE # portable across operating systems; set TRUE if supported
 
 # ---- Requirements and helpers ------------------------------------------------
+
 required_packages <- c('dada2', 'Biostrings', 'phyloseq')
 missing_packages <- required_packages[!vapply(required_packages, requireNamespace,
                                                logical(1), quietly = TRUE)]
@@ -51,6 +53,7 @@ dir.create(output_dir,          recursive = TRUE, showWarnings = FALSE)
 dir.create(dirname(final_file), recursive = TRUE, showWarnings = FALSE)
 
 # ---- Identify and validate paired FASTQs -------------------------------------
+
 files <- list.files(raw_dir, full.names = TRUE, recursive = FALSE)
 files <- files[file.info(files)$isdir == FALSE]
 fwd   <- files[endsWith(basename(files), forward_suffix)]
@@ -67,6 +70,7 @@ fnRs <- rev[match(ids, ids_r)]
 message('Found ', length(ids), ' matched FASTQ pairs.')
 
 # ---- Preliminary N filtering for cutadapt ---------
+
 pre_dir <- file.path(output_dir, 'pre_filter_N')
 dir.create(pre_dir, recursive = TRUE, showWarnings = FALSE)
 pre_F <- file.path(pre_dir, paste0(ids, '_R1_noN.fastq.gz'))
@@ -82,11 +86,11 @@ if (any(pre_counts[, 'reads.out'] == 0))
 
 # ---- Cutadapt primer trimming -----------------------------------------------
 
-# ---- Cutadapt primer trimming -----------------------------------------------
-cutadapt <- "/full/path/to/cutadapt"
-if (!file.exists(cutadapt)) {stop("Cutadapt executable not found at: ", cutadapt)}
+cutadapt <- Sys.which("cutadapt")
+if (!nzchar(cutadapt)) {stop("Cutadapt not found. Install it or add its location to PATH.")}
 cut_ver <- system2(cutadapt, '--version', stdout = TRUE, stderr = TRUE)
 message('Cutadapt version: ', paste(cut_ver, collapse = ' '))
+
 rc <- function(x) as.character(Biostrings::reverseComplement(Biostrings::DNAString(x)))
 trim_dir <- file.path(output_dir, 'cutadapt')
 dir.create(trim_dir, recursive = TRUE, showWarnings = FALSE)
@@ -107,6 +111,7 @@ for (i in seq_along(ids)) {
 }
 
 # ---- DADA2, chimera removal and taxonomy -------------------------------------
+
 seqtab_nochim <- thdada2(trim_F, 
                          trim_R, 
                          ids, 
@@ -126,6 +131,7 @@ utils::write.csv(asv_table,
 # agglomerate by Genus prior to downstream filtering.
 # Preserve representative sequences by keeping row names as identifiers,
 # rather than merging arbitrary row positions after tax_glom().
+
 sample_cols       <- ids
 otu               <- as.matrix(asv_table[, sample_cols, drop = FALSE])
 rownames(otu)     <- asv_table$ASV_ID
@@ -151,6 +157,7 @@ if (!identical(rownames(agg_otu), rep_ids))
   stop('Unexpected tax_glom feature ordering.')
 
 # ---- Final filtering and output ---------------------------------------------
+
 sequence_lengths <- nchar(rep_seq)
 keep <- !is.na(agg_tax[, 'Kingdom']) & agg_tax[, 'Kingdom'] == 'Bacteria' &
         (is.na(agg_tax[, 'Family']) |  agg_tax[, 'Family'] != 'Mitochondria') &
