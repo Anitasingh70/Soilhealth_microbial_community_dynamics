@@ -76,20 +76,20 @@ The following versions were recorded from the supplied `R_package_versions.csv` 
 | `ape` | `5.8.1` | Phylogenetic tree structure (Figure 2) |
 | `BiocManager` | `1.30.27` | Bioconductor package installation |
 | `Biostrings` | `2.80.1` | Sequence and primer handling |
+| `car` | `3.1.5` | Regression analysis |
+| `circlize` | `0.4.18` | Graphics functions |
+| `ComplexHeatmap` | `3.24.0` | Heatmaps |
 | `cowplot` | `1.2.0` | Figure assembly and legends |
 | `dada2` | `1.40.0` | ASV inference and filtering |
 | `dplyr` | `1.2.1` | Data manipulation |
 | `emmeans` | `2.0.4` | Estimated marginal means and contrasts |
 | `FSA` | `0.10.1` | Dunn post hoc tests |
-| `geomtextpath` | `0.2.0` | Curved cladogram labels |
-| `ggdendro` | `0.2.0` | Dendrogram plotting |
-| `ggimage` | `0.3.8` | Nitrogen-cycle schematics |
+| `ggh4x` | `0.3.1` | Plotting |
 | `ggplot2` | `4.0.3` | Data visualisation |
 | `ggrepel` | `0.9.8` | Non-overlapping ordination labels |
-| `ggtree` | `4.2.0` | Taxonomic cladogram |
-| `ggtreeExtra` | `1.22.1` | Cladogram annotation rings |
+| `grDevices` | `4.6.1` | Graphics devices (bundled) |
+| `grid` | `4.6.1` | Graphics layout (bundled) |
 | `gtable` | `0.3.6` | Heatmap layout manipulation |
-| `microeco` | `2.4.0` | LEfSe analysis |
 | `multcomp` | `1.4.32` | Post hoc inference and letter displays |
 | `multcompView` | `0.1.12` | Compact letter displays |
 | `patchwork` | `1.3.2` | Figure assembly |
@@ -104,8 +104,6 @@ The following versions were recorded from the supplied `R_package_versions.csv` 
 | `beepr` | `2.0` | Completion notifications |
 | `stats` | `4.6.1` | R statistical functions (bundled) |
 | `utils` | `4.6.1` | R utilities (bundled) |
-| `grid` | `4.6.1` | Graphics layout (bundled) |
-| `grDevices` | `4.6.1` | Graphics devices (bundled) |
 
 **External software and databases:** The analysis also uses PICRUSt2 **2.5.2**, Cutadapt **4.9** and SILVA **v138.2**.
 
