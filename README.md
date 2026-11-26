@@ -22,7 +22,8 @@ The experiment compares soils from conventional (C), natural (N) and organic (O)
 │   ├── 03_figure3_bacteria.R
 │   ├── 04_figure4_picrust2.R
 │   ├── 05_figure5_ecoplate.R
-│   └── 06_figure6_metabolomics.R
+│   ├── 06_figure6_metabolomics.R
+│   └── 07_figure7_convergence_analysis.R
 ├── data/
 │   ├── meta.csv
 │   ├── allthedata_16s.csv
@@ -62,6 +63,7 @@ Raw 16S rRNA gene amplicon sequencing data are available from the **NCBI Sequenc
 | `04_figure4_picrust2.R` | PICRUSt2-predicted carbon-, nitrogen- and phosphorus-related EC functions and fold-change heatmap  |
 | `05_figure5_ecoplate.R` | Biolog EcoPlate substrate-specific area under the curve (AUC), substrate rankings and multivariate profiles |
 | `06_figure6_metabolomics.R` | LC–MS feature filtering, PCA, factorial analysis and metabolite heatmap |
+| `07_figure7_convergence_analysis.R` | Convergence analysis and figure |
 
 PICRUSt2 analyses use predicted enzyme commission (EC) abundances and curated annotation files in `data/`. The scripts match sample identifiers to the experimental groups using `data/meta.csv`. Predicted functions represent **inferred functional potential**, not direct measurements of functional gene expression or enzyme activity.
 
