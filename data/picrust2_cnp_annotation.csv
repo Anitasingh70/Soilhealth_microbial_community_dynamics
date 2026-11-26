@@ -1,39 +1,49 @@
-Function,Description,Pathway,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:2.4.1.20,Cellobiose phosphorylase,Cellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.4,Cellulase,Cellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.91,"Cellulose 1,4-beta-cellobiosidase (non-reducing end)",Cellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.8,"Endo-1,4-beta-xylanase",Xylan,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.37,"Xylan 1,4-beta-xylosidase",Xylan,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:4.2.2.10,Pectin lyase,Pectin,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.1.1.11,Pectinesterase,Pectin,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.51,Alpha-L-fucosidase,Hemicellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.22,Alpha-galactosidase,Hemicellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.23,Beta-galactosidase,Hemicellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.78,"Mannan endo-1,4-beta-mannosidase",Hemicellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.24,Alpha-mannosidase,Hemicellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.25,Beta-mannosidase,Hemicellulose,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.5.1.41,Chitin deacetylase,Chitin,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.14,Chitinase,Chitin,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.50,Alpha-N-acetylglucosaminidase,Chitin,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.1,Alpha-amylase,Starch,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.3,"Glucan 1,4-alpha-glucosidase",Starch,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.2.1.20,Alpha-glucosidase,Starch,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:1.2.1.12,Glyceraldehyde-3-phosphate dehydrogenase (phosphorylating),Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:1.2.1.9,Glyceraldehyde-3-phosphate dehydrogenase (NADP(+)),Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:2.7.1.1,Hexokinase,Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:2.7.1.40,Pyruvate kinase,Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:2.7.2.3,Phosphoglycerate kinase,Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:4.1.2.13,Fructose-bisphosphate aldolase,Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:5.3.1.9,Glucose-6-phosphate isomerase,Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:1.2.5.1,Pyruvate dehydrogenase (quinone),Central carbon metabolism,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.1.3.2,Acid phosphatase,Organic phosphorous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.1.3.1,Alkaline phosphatase,Organic phosphorous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.1.3.26,4-phytase,Organic phosphorous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.1.3.8,3-phytase,Organic phosphorous,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.5.1.4,Amidase,Organic nitrogen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.5.1.5,Urease,Organic nitrogen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.5.99.6,Glucosamine-6-phosphate deaminase,Organic nitrogen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.5.99.7,1-aminocyclopropane-1-carboxylate deaminase,Organic nitrogen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:4.3.1.12,Ornithine cyclodeaminase,Organic nitrogen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.5.99.10,2-iminobutanoate/2-iminopropanoate deaminase,Organic nitrogen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-EC:3.5.99.5,2-aminomuconate deaminase,Organic nitrogen,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Function,Description,Pathway
+EC:2.4.1.20,Cellobiose phosphorylase,Cellulose
+EC:3.2.1.4,Cellulase,Cellulose
+EC:3.2.1.91,"Cellulose 1,4-beta-cellobiosidase",Cellulose
+EC:3.2.1.8,"Endo-1,4-beta-xylanase",Xylan
+EC:3.2.1.37,"Xylan 1,4-beta-xylosidase",Xylan
+EC:4.2.2.10,Pectin lyase,Pectin
+EC:3.1.1.11,Pectinesterase,Pectin
+EC:3.2.1.51,Alpha-L-fucosidase,Hemicellulose
+EC:3.2.1.22,Alpha-galactosidase,Hemicellulose
+EC:3.2.1.23,Beta-galactosidase,Hemicellulose
+EC:3.2.1.78,"Mannan endo-1,4-beta-mannosidase",Hemicellulose
+EC:3.2.1.24,Alpha-mannosidase,Hemicellulose
+EC:3.2.1.25,Beta-mannosidase,Hemicellulose
+EC:3.5.1.41,Chitin deacetylase,Chitin
+EC:3.2.1.14,Chitinase,Chitin
+EC:3.2.1.50,Alpha-N-acetylglucosaminidase,Chitin
+EC:3.2.1.1,Alpha-amylase,Starch
+EC:3.2.1.3,"Glucan 1,4-alpha-glucosidase",Starch
+EC:3.2.1.20,Alpha-glucosidase,Starch
+EC:1.2.1.12,Glyceraldehyde-3-phosphate dehydrogenase (phosphorylating),Central carbon metabolism
+EC:1.2.1.9,Glyceraldehyde-3-phosphate dehydrogenase (NADP(+)),Central carbon metabolism
+EC:2.7.1.1,Hexokinase,Central carbon metabolism
+EC:2.7.1.40,Pyruvate kinase,Central carbon metabolism
+EC:2.7.2.3,Phosphoglycerate kinase,Central carbon metabolism
+EC:4.1.2.13,Fructose-bisphosphate aldolase,Central carbon metabolism
+EC:5.3.1.9,Glucose-6-phosphate isomerase,Central carbon metabolism
+EC:1.2.5.1,Pyruvate dehydrogenase (quinone),Central carbon metabolism
+EC:3.1.3.2,Acid phosphatase,Organic phosphorus
+EC:3.1.3.1,Alkaline phosphatase,Organic phosphorus
+EC:3.1.3.26,4-phytase,Organic phosphorus
+EC:3.1.3.8,3-phytase,Organic phosphorus
+EC:3.5.1.4,Amidase,Organic nitrogen
+EC:3.5.1.5,Urease,Organic nitrogen
+EC:3.5.99.6,Glucosamine-6-phosphate deaminase,Organic nitrogen
+EC:3.5.99.7,1-aminocyclopropane-1-carboxylate deaminase,Organic nitrogen
+EC:4.3.1.12,Ornithine cyclodeaminase,Organic nitrogen
+EC:3.5.99.10,2-iminobutanoate/2-iminopropanoate deaminase,Organic nitrogen
+EC:3.5.99.5,2-aminomuconate deaminase,Organic nitrogen
+EC:1.7.1.15,Nitrite reductase (NADH),Inorganic nitrogen
+EC:1.7.2.2,Nitrite reductase (cytochrome; ammonia-forming),Inorganic nitrogen
+EC:1.7.7.2,Ferredoxin--nitrate reductase,Inorganic nitrogen
+EC:1.7.7.1,Ferredoxin--nitrite reductase,Inorganic nitrogen
+EC:1.7.2.1,Nitrite reductase (NO-forming),Inorganic nitrogen
+EC:1.7.2.5,Nitric-oxide reductase (cytochrome c),Inorganic nitrogen
+EC:1.7.2.4,Nitrous-oxide reductase,Inorganic nitrogen
+EC:1.18.6.1,Nitrogenase,Inorganic nitrogen
+EC:1.14.99.39,Ammonia monooxygenase,Inorganic nitrogen
+EC:1.7.2.6,Hydroxylamine dehydrogenase,Inorganic nitrogen
