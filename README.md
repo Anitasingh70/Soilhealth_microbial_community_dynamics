@@ -16,23 +16,23 @@ The experiment compares soils from conventional (C), natural (N) and organic (O)
 │   └── writeFasta.R               # custom FASTA export helper
 ├── scripts/
 │   ├── amplicon_sequencing.R
-│   ├── figure1_wheat_soil_and_bacterial_diversity.R
-│   ├── figure2_LEfSe.R
-│   ├── figure3_picrust2_cnp.R
-│   ├── figure4_picrust2_n_transformations.R
-│   ├── figure5_ecoplate.R
-│   └── figure6_metabolites.R
+│   ├── 00_common.R
+│   ├── 01_figure1_plant_and_soil.R
+│   ├── 02_figure2_variance_explained.R
+│   ├── 03_figure3_bacteria.R
+│   ├── 04_figure4_picrust2.R
+│   ├── 05_figure5_ecoplate.R
+│   └── 06_figure6_metabolomics.R
 ├── data/
 │   ├── meta.csv
 │   ├── allthedata_16s.csv
 │   └── ... other analysis inputs and annotation tables
 ├── data_raw_16s/
-│   ├── T1R1_R1_combined.fq.gz
-│   ├── T1R1_R2_combined.fq.gz
-│   ├── ... 
-│   └── silva_nr99_v138.2_toSpecies_trainset.fa.gz
-└── Figures/
-    └── ... nitrogen-cycling schematic PNGs
+    ├── T1R1_R1_combined.fq.gz
+    ├── T1R1_R2_combined.fq.gz
+    ├── ... 
+    └── silva_nr99_v138.2_toSpecies_trainset.fa.gz
+
 ```
 
 The `scripts/` directory contains the analysis code, `functions/` is intended to hold the three original custom bioinformatics helpers, `data/` contains the processed data and annotation tables used as inputs, and `Figures/` contains the nitrogen-cycling schematic images required by Figure 4. The figure scripts create output files in `Figures/` and `Tables/` when run. File names shown above are the principal figure scripts; consult the repository for the complete contents of each directory.
@@ -55,12 +55,13 @@ Raw 16S rRNA gene amplicon sequencing data are available from the **NCBI Sequenc
 
 | Script | Principal analyses |
 | --- | --- |
-| `figure1_wheat_soil_and_bacterial_diversity.R` | Wheat growth, soil properties, bacterial alpha diversity, class-level composition and genus-level dbRDA |
-| `figure2_LEfSe.R` | LEfSe differential-abundance analysis and taxonomic visualisation |
-| `figure3_picrust2_cnp.R` | PICRUSt2-predicted carbon-, nitrogen- and phosphorus-related EC functions and fold-change heatmap |
-| `figure4_picrust2_n_transformations.R` | Selected nitrogen-cycling functions, between-group comparisons and nitrogen-cycle schematics |
-| `figure5_ecoplate.R` | Biolog EcoPlate substrate-specific area under the curve (AUC), substrate rankings and multivariate profiles |
-| `figure6_metabolites.R` | LC–MS feature filtering, PCA, factorial analysis and metabolite heatmap |
+| `00_common.R` | Configuration for all scripts |
+| `01_figure1_plant_and_soil.R` | Wheat growth and soil properties |
+| `02_figure2_variance_explained.R` | Variance partitioned from all analyses and Figure 7 convergence analysis |
+| `03_figure3_bacteria.R` | Bacteria alpha and beta diversity|
+| `04_figure4_picrust2.R` | PICRUSt2-predicted carbon-, nitrogen- and phosphorus-related EC functions and fold-change heatmap  |
+| `05_figure5_ecoplate.R` | Biolog EcoPlate substrate-specific area under the curve (AUC), substrate rankings and multivariate profiles |
+| `06_figure6_metabolomics.R` | LC–MS feature filtering, PCA, factorial analysis and metabolite heatmap |
 
 PICRUSt2 analyses use predicted enzyme commission (EC) abundances and curated annotation files in `data/`. The scripts match sample identifiers to the experimental groups using `data/meta.csv`. Predicted functions represent **inferred functional potential**, not direct measurements of functional gene expression or enzyme activity.
 
